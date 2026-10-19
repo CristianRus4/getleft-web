@@ -3,106 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<!-- left:analytics:start -->
-<script>
-(function () {
-  // Inserted by the build only when site.config.json has a GA4 measurement ID.
-  // Trust boundary: invite codes and OAuth parameters must never reach analytics,
-  // so the handoff paths load nothing and every URL sent to Google is rebuilt
-  // from an allowlist instead of being read from location.href.
-  var EXCLUDED = ["/invite","/todoist","/friends","/public"];
-  var LOCALE_PREFIX = /^\/[a-z]{2}(?:-[A-Za-z0-9]{2,4})?(?=\/)/;
-  function isExcluded(path) {
-    var p = String(path || '/').toLowerCase();
-    var bare = p.replace(LOCALE_PREFIX, '');
-    for (var i = 0; i < EXCLUDED.length; i++) {
-      var x = String(EXCLUDED[i]).toLowerCase();
-      for (var j = 0, c = [p, bare]; j < c.length; j++) {
-        if (c[j] === x || c[j].indexOf(x + '/') === 0 || c[j].indexOf(x + '.') === 0) return true;
-      }
-    }
-    return false;
-  }
-  // The language-detect script is about to load the localized page; count that one instead.
-  if (window.__leftLangRedirect) return;
-  if (location.hostname !== 'getleft.app' || isExcluded(location.pathname)) return;
-
-  function cleanQuery(search) {
-    var kept = [];
-    try {
-      new URLSearchParams(search).forEach(function (value, key) {
-        var k = key.toLowerCase();
-        if (k.indexOf('utm_') === 0 || k === 'ref') kept.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
-      });
-    } catch (e) {}
-    return kept.length ? '?' + kept.join('&') : '';
-  }
-  function cleanReferrer(ref) {
-    if (!ref) return '';
-    try {
-      var u = new URL(ref);
-      var own = u.hostname === 'getleft.app' || /\.getleft\.app$/.test(u.hostname);
-      if (own && (u.hostname !== 'getleft.app' || isExcluded(u.pathname))) return u.origin + '/';
-      return u.origin + u.pathname;
-    } catch (e) { return ''; }
-  }
-
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  var gtag = window.gtag;
-
-  gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'denied',
-    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
-             'GF','GP','MQ','RE','YT','MF','IS','LI','NO','GB','CH'],
-    wait_for_update: 500
-  });
-  gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'granted'
-  });
-  try {
-    var stored = localStorage.getItem('left.consent');
-    if (stored === 'granted' || stored === 'denied') gtag('consent', 'update', { analytics_storage: stored });
-  } catch (e) {}
-
-  gtag('set', 'ads_data_redaction', true);
-  gtag('set', 'url_passthrough', false);
-  gtag('js', new Date());
-  gtag('config', 'G-YJKL80Z8DP', {
-    page_location: location.origin + location.pathname + cleanQuery(location.search),
-    page_referrer: cleanReferrer(document.referrer),
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
-
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJKL80Z8DP';
-  (document.head || document.documentElement).appendChild(s);
-})();
-</script>
-<script defer src="/analytics.js"></script>
-<!-- left:analytics:end -->
-<!-- left:smart-banner:start -->
-  <meta name="apple-itunes-app" content="app-id=6740155884" />
-<!-- left:smart-banner:end -->
-  <meta name="left:content-type" content="tool" />
   <title>How Many Days Until My Birthday - Countdown | Left</title>
   <meta name="description" content="How many days until your next birthday? Enter your birthdate for a live countdown in days, hours, and minutes. Free birthday countdown calculator." />
   <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://getleft.app/tools/days-until-birthday" />
-  <!-- i18n:hreflang:start -->
-  <link rel="alternate" hreflang="x-default" href="https://getleft.app/tools/days-until-birthday" />
-  <link rel="alternate" hreflang="en" href="https://getleft.app/tools/days-until-birthday" />
-  <!-- i18n:hreflang:end -->
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
@@ -112,7 +18,6 @@
   <meta property="og:description" content="How many days until your next birthday? Enter your birthdate for a live countdown in days, hours, and minutes. Free birthday countdown calculator." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://getleft.app/tools/days-until-birthday" />
-  <meta property="og:locale" content="en_US" />
   <meta property="og:image" content="https://getleft.app/images/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -205,20 +110,90 @@
         <button data-unit="hours">Hours</button>
       </div>
       <div class="tool-result" id="bday-result" aria-live="polite"></div>
+      <p class="tool-cta" style="margin:20px 0 0;">
+        <a class="dl-btn" data-cta="result" href="https://apps.apple.com/app/id6740155884" target="_blank" rel="noopener" style="white-space:normal;height:auto;min-height:48px;text-align:center;">
+          <svg class="dl-btn-apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.925-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          Put this countdown on your Home Screen
+        </a>
+      </p>
     </div>
 
     <div class="tool-prose">
       <h2>How the birthday countdown works</h2>
-      <p>Enter your date of birth and the tool calculates the next anniversary of that date in the current or next calendar year. If today is your birthday, the countdown resets to 365 (or 366) days for next year automatically.</p>
-      <p>The countdown counts to midnight at the start of your birthday - so when it hits zero, it's officially your birthday in your local time zone.</p>
-
-      <h2>Track someone else's birthday too</h2>
-      <p>This tool works for any birthdate - not just yours. Enter a friend or family member's birthday to see how long until their next celebration. In Left, you can add multiple birthday countdowns and see them all side by side on your Home Screen.</p>
-
-      <h2>Make it a tradition</h2>
-      <p>Pin a birthday countdown widget to your Lock Screen and you'll naturally think about upcoming celebrations weeks in advance - giving you time to plan, book, and make it special rather than scrambling the day before.</p>
+      <p>Enter a date of birth and the tool finds the next time that month and day comes round, this year or next. It counts to midnight at the start of that day in your time zone, so when it reaches zero it is officially the birthday where you are. On the birthday itself, it moves on to the following year. It also shows the current age in years, months and days.</p>
+      <p>The date stays on your device: the calculation happens in your browser.</p>
+      <h2>Birthdays on February 29</h2>
+      <p>If you were born on a leap day, your birthday only appears on the calendar every four years or so. In other years this tool counts to March 1, the day after February 28. Some people celebrate on February 28 instead; both are common, and the official rule for legal age varies by country.</p>
+      <h2>Make it a habit to remember</h2>
+      <p>The easiest way not to miss a birthday is to see it coming. A few weeks of notice gives you time to order a gift, book a table or plan a call, rather than scrambling the day before.</p>
+      <h2>Put this countdown on your Home Screen</h2>
+      <ol>
+        <li>Install Left on your iPhone, open <strong>Ahead</strong> and tap <strong>Add a date ahead</strong>, then <strong>New date</strong>.</li>
+        <li>Name it, set <strong>Starts</strong> to the next birthday and set <strong>Repeat</strong> to <strong>Yearly</strong>.</li>
+        <li>Turn on <strong>Get a reminder</strong>, for example 2 weeks before.</li>
+        <li>Add Left’s <strong>Ahead</strong> widget to your Home Screen or Lock Screen and pick the birthday in <strong>Edit Widget</strong>.</li>
+      </ol>
+      <p>The free plan includes 2 countdowns; Left Premium removes the limit for a whole family’s birthdays. Your own birthday also powers Left’s <a href="/life-calendar">life calendar</a>.</p>
+      <h2>Questions</h2>
+      <div class="tool-faq">
+        <details class="faq-item">
+          <summary>How many days until my birthday?</summary>
+          <div class="faq-answer"><p>Enter your date of birth above and the live counter shows the exact days, hours, minutes and seconds until your next birthday in your time zone.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What if my birthday is on February 29?</summary>
+          <div class="faq-answer"><p>In years without a February 29, this tool counts to March 1. In leap years it counts to February 29.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I count down to someone else’s birthday?</summary>
+          <div class="faq-answer"><p>Yes. Enter any date of birth. The tool works the same way for friends and family.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I get a birthday countdown widget on my iPhone?</summary>
+          <div class="faq-answer"><p>Yes. Add the birthday in Left as an Ahead date that repeats yearly, then show it in an Ahead widget on your Home Screen or Lock Screen.</p></div>
+        </details>
+      </div>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many days until my birthday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your date of birth above and the live counter shows the exact days, hours, minutes and seconds until your next birthday in your time zone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my birthday is on February 29?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In years without a February 29, this tool counts to March 1. In leap years it counts to February 29."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I count down to someone else’s birthday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter any date of birth. The tool works the same way for friends and family."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a birthday countdown widget on my iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add the birthday in Left as an Ahead date that repeats yearly, then show it in an Ahead widget on your Home Screen or Lock Screen."
+      }
+    }
+  ]
+}
+      </script>
     </div>
-
     <div class="tool-related">
       <h2>Related tools</h2>
       <div class="tool-related-items">
