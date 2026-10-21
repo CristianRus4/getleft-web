@@ -667,26 +667,33 @@ function jsonLdGenerator(kind, data, locale, pagePath) {
 
   if (kind === 'app') {
     const meta = (data.index && data.index.meta) || {};
+    const appId = `${origin}${langPrefix}/#app`;
     return {
       '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'Left',
-      url: `${origin}${langPrefix}/`,
-      inLanguage,
-      about: {
-        '@type': 'MobileApplication',
-        name: 'Left',
-        description: meta.description || '',
-        applicationCategory: 'ProductivityApplication',
-        operatingSystem: 'iOS 26.0 or later',
-        downloadUrl: 'https://apps.apple.com/app/id6740155884',
-        image: `${origin}/images/hero.webp`,
-        screenshot: `${origin}/images/left-feature.webp`,
-        author: { '@type': 'Person', name: 'Cristian Rus' },
-        publisher: { '@type': 'Organization', name: 'Cntxt Labs' },
-        inLanguage,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      },
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: 'Left',
+          url: `${origin}${langPrefix}/`,
+          inLanguage,
+          about: { '@id': appId },
+        },
+        {
+          '@type': 'MobileApplication',
+          '@id': appId,
+          name: 'Left',
+          description: meta.description || '',
+          applicationCategory: 'ProductivityApplication',
+          operatingSystem: 'iOS 26.0 or later',
+          downloadUrl: 'https://apps.apple.com/app/id6740155884',
+          image: `${origin}/images/hero.webp`,
+          screenshot: `${origin}/images/left-feature.webp`,
+          author: { '@type': 'Person', name: 'Cristian Rus' },
+          publisher: { '@type': 'Organization', name: 'Cntxt Labs' },
+          inLanguage,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+      ],
     };
   }
 
