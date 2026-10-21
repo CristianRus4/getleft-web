@@ -296,7 +296,7 @@ const LEFT_TOOL_STRINGS_EN = {
     pregFirst: 'First trimester',
     pregSecond: 'Second trimester',
     pregThird: 'Third trimester',
-    pregWeekDay: '{weeks} weeks {days} days',
+    pregWeekDay: '{weeks}w {days}d',
     dueWas: 'Due date was {date} - congratulations!',
     yearDays: 'Year {year} - {days} days total',
     easterDates: 'Western - {western}; Orthodox - {orthodox}',
