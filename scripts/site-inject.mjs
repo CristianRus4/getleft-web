@@ -180,6 +180,12 @@ function setFooterApps(html) {
   const links = CNTXT_APPS.map(([name, href]) => `<a href="${href}">${name}</a>`).join('\n              ');
   const block = [
     '<!-- left:footer-apps:start -->',
+    // The list's own styles travel with the markup, so a visitor with an older style.css still sees a list.
+    '          <style>',
+    '          .apps-menu .lang-switcher__menu { width: min(200px, calc(100vw - 32px)); }',
+    '          .apps-menu .lang-switcher__menu a { display: flex; align-items: center; width: 100%; min-height: 36px; padding: 8px 10px; border-radius: 6px; color: var(--text); font-size: 14px; text-align: left; text-decoration: none; }',
+    '          .apps-menu .lang-switcher__menu a:hover { background: var(--bg-muted); color: var(--text); }',
+    '          </style>',
     '          <div class="lang-switcher apps-menu" data-apps-menu translate="no">',
     '            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="true" aria-expanded="false" data-apps-button>Other apps</a>',
     '            <div class="lang-switcher__menu" hidden data-apps-list>',
@@ -199,6 +205,13 @@ function setFooterApps(html) {
     '            function setOpen(open) {',
     '              menu.hidden = !open;',
     "              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');",
+    '              if (!open) return;',
+    '              // Keep the list on the screen whichever side of the row the item ends up on.',
+    "              menu.style.left = menu.style.right = '';",
+    '              var box = menu.getBoundingClientRect();',
+    '              var width = document.documentElement.clientWidth;',
+    "              if (box.right > width - 8) { menu.style.left = 'auto'; menu.style.right = '0'; }",
+    "              else if (box.left < 8) { menu.style.left = '0'; menu.style.right = 'auto'; }",
     '            }',
     "            trigger.addEventListener('click', function (event) {",
     '              event.preventDefault();',
