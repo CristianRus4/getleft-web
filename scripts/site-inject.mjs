@@ -155,6 +155,25 @@ function setFooterExtras(html) {
     (full, before, tail) => `${before}\n          <!-- left:footer-extra:start -->\n          ${links}\n          <!-- left:footer-extra:end -->${tail}`);
 }
 
+// Links to the other Cntxt Labs apps, one row under the footer columns. "Cntxt Labs" itself is
+// the existing link in the footer tagline. translate="no": app names are never translated.
+const CNTXT_APPS = [
+  ['txtpod', 'https://txtpod.app/'],
+  ['NoSnus', 'https://nosnus.app/'],
+  ['ftnss', 'https://ftnss.app/'],
+  ['AussieCamps', 'https://aussiecamps.app/'],
+  ['KiwiCamping', 'https://campingapp.nz/'],
+  ['Levo', 'https://omggg.wtf/levo/'],
+];
+
+function setFooterApps(html) {
+  if (!/<nav\s+class="footer-links"/i.test(html)) return html;
+  const links = CNTXT_APPS.map(([name, href]) => `<a href="${href}">${name}</a>`).join('\n          ');
+  html = removeBlock(html, 'footer-apps');
+  return html.replace(/(<nav\s+class="footer-links"[^>]*>[\s\S]*?<\/nav>\s*<\/div>)/i,
+    (full, head) => `${head}\n      <!-- left:footer-apps:start -->\n      <nav class="footer-apps" aria-label="Cntxt Labs" translate="no">\n          ${links}\n      </nav>\n      <!-- left:footer-apps:end -->`);
+}
+
 function dedupeHreflang(html) {
   // Stray copies of en/x-default left outside the managed hreflang block.
   return html.replace(/(<!-- i18n:hreflang:end -->)((?:\s*<link\s+rel="alternate"\s+hreflang="[^"]+"\s+href="[^"]+"\s*\/?>)+)/g, '$1');
@@ -202,6 +221,7 @@ export async function run({ quiet = false } = {}) {
     html = dedupeHreflang(html);
     if (/<div\s+class="nav-links"/i.test(html)) html = setPrimaryNav(html, page);
     html = setFooterExtras(html);
+    html = setFooterApps(html);
     html = setMeta(html, 'left:content-type', contentType(page));
     if (config.naverSiteVerification) html = setMeta(html, 'naver-site-verification', config.naverSiteVerification); // Naver Search Advisor (ko)
 
