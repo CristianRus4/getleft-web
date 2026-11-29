@@ -434,6 +434,45 @@
           <a href="/ko/blog/">블로그</a>
           <a href="#" data-consent-open>쿠키 설정</a>
           <!-- left:footer-extra:end -->
+          <!-- left:footer-apps:start -->
+          <div class="lang-switcher apps-menu" data-apps-menu translate="no">
+            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="true" aria-expanded="false" data-apps-button>Other apps</a>
+            <div class="lang-switcher__menu" hidden data-apps-list>
+              <a href="https://txtpod.app/">txtpod</a>
+              <a href="https://nosnus.app/">NoSnus</a>
+              <a href="https://ftnss.app/">ftnss</a>
+              <a href="https://aussiecamps.app/">AussieCamps</a>
+              <a href="https://campingapp.nz/">KiwiCamping</a>
+              <a href="https://omggg.wtf/levo/">Levo</a>
+            </div>
+          </div>
+          <script>
+          (function () {
+            var root = document.querySelector('[data-apps-menu]');
+            if (!root) return;
+            var trigger = root.querySelector('[data-apps-button]');
+            var menu = root.querySelector('[data-apps-list]');
+            if (!trigger || !menu) return;
+            var LABELS = {"de":"Weitere Apps","es":"Otras apps","es-419":"Otras apps","fr":"Autres apps","hi":"अन्य ऐप्स","id":"Aplikasi lainnya","it":"Altre app","ja":"その他のアプリ","ko":"다른 앱","nl":"Andere apps","pl":"Inne aplikacje","pt":"Outras apps","pt-BR":"Outros apps","ro":"Alte aplicații","ru":"Другие приложения","tr":"Diğer uygulamalar","zh-Hans":"其他应用","zh-Hant":"其他 App"};
+            var label = LABELS[document.documentElement.lang];
+            if (label) trigger.textContent = label;
+            function setOpen(open) {
+              menu.hidden = !open;
+              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              setOpen(menu.hidden);
+            });
+            document.addEventListener('click', function (event) {
+              if (!root.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') setOpen(false);
+            });
+          })();
+          </script>
+          <!-- left:footer-apps:end -->
           <!-- i18n:switcher:start -->
           <div class="lang-switcher" data-lang-switcher>
             <a class="lang-switcher__button" href="#" role="button" aria-haspopup="listbox" aria-expanded="false" data-lang-switcher-button>
@@ -520,16 +559,6 @@
           <!-- i18n:switcher:end -->
 </nav>
       </div>
-      <!-- left:footer-apps:start -->
-      <nav class="footer-apps" aria-label="Cntxt Labs" translate="no">
-          <a href="https://txtpod.app/">txtpod</a>
-          <a href="https://nosnus.app/">NoSnus</a>
-          <a href="https://ftnss.app/">ftnss</a>
-          <a href="https://aussiecamps.app/">AussieCamps</a>
-          <a href="https://campingapp.nz/">KiwiCamping</a>
-          <a href="https://omggg.wtf/levo/">Levo</a>
-      </nav>
-      <!-- left:footer-apps:end -->
     </div>
   </footer>
   <script defer src="/index.js"></script>

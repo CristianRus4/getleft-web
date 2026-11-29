@@ -155,8 +155,10 @@ function setFooterExtras(html) {
     (full, before, tail) => `${before}\n          <!-- left:footer-extra:start -->\n          ${links}\n          <!-- left:footer-extra:end -->${tail}`);
 }
 
-// Links to the other Cntxt Labs apps, one row under the footer columns. "Cntxt Labs" itself is
-// the existing link in the footer tagline. translate="no": app names are never translated.
+// Links to the other Cntxt Labs apps: one "Other apps" item in the footer links that opens a list,
+// built like the language switcher beside it. "Cntxt Labs" itself is the link in the footer tagline.
+// translate="no": app names are never translated, and the block stays out of the translation
+// catalogues. The item's label is set from the page's language by the script below.
 const CNTXT_APPS = [
   ['txtpod', 'https://txtpod.app/'],
   ['NoSnus', 'https://nosnus.app/'],
@@ -166,12 +168,55 @@ const CNTXT_APPS = [
   ['Levo', 'https://omggg.wtf/levo/'],
 ];
 
+const OTHER_APPS_LABELS = {
+  de: 'Weitere Apps', es: 'Otras apps', 'es-419': 'Otras apps', fr: 'Autres apps', hi: 'अन्य ऐप्स',
+  id: 'Aplikasi lainnya', it: 'Altre app', ja: 'その他のアプリ', ko: '다른 앱', nl: 'Andere apps',
+  pl: 'Inne aplikacje', pt: 'Outras apps', 'pt-BR': 'Outros apps', ro: 'Alte aplicații',
+  ru: 'Другие приложения', tr: 'Diğer uygulamalar', 'zh-Hans': '其他应用', 'zh-Hant': '其他 App',
+};
+
 function setFooterApps(html) {
   if (!/<nav\s+class="footer-links"/i.test(html)) return html;
-  const links = CNTXT_APPS.map(([name, href]) => `<a href="${href}">${name}</a>`).join('\n          ');
+  const links = CNTXT_APPS.map(([name, href]) => `<a href="${href}">${name}</a>`).join('\n              ');
+  const block = [
+    '<!-- left:footer-apps:start -->',
+    '          <div class="lang-switcher apps-menu" data-apps-menu translate="no">',
+    '            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="true" aria-expanded="false" data-apps-button>Other apps</a>',
+    '            <div class="lang-switcher__menu" hidden data-apps-list>',
+    `              ${links}`,
+    '            </div>',
+    '          </div>',
+    '          <script>',
+    '          (function () {',
+    "            var root = document.querySelector('[data-apps-menu]');",
+    '            if (!root) return;',
+    "            var trigger = root.querySelector('[data-apps-button]');",
+    "            var menu = root.querySelector('[data-apps-list]');",
+    '            if (!trigger || !menu) return;',
+    `            var LABELS = ${JSON.stringify(OTHER_APPS_LABELS)};`,
+    '            var label = LABELS[document.documentElement.lang];',
+    '            if (label) trigger.textContent = label;',
+    '            function setOpen(open) {',
+    '              menu.hidden = !open;',
+    "              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');",
+    '            }',
+    "            trigger.addEventListener('click', function (event) {",
+    '              event.preventDefault();',
+    '              setOpen(menu.hidden);',
+    '            });',
+    "            document.addEventListener('click', function (event) {",
+    '              if (!root.contains(event.target)) setOpen(false);',
+    '            });',
+    "            document.addEventListener('keydown', function (event) {",
+    "              if (event.key === 'Escape') setOpen(false);",
+    '            });',
+    '          })();',
+    '          </script>',
+    '          <!-- left:footer-apps:end -->',
+  ].join('\n');
   html = removeBlock(html, 'footer-apps');
-  return html.replace(/(<nav\s+class="footer-links"[^>]*>[\s\S]*?<\/nav>\s*<\/div>)/i,
-    (full, head) => `${head}\n      <!-- left:footer-apps:start -->\n      <nav class="footer-apps" aria-label="Cntxt Labs" translate="no">\n          ${links}\n      </nav>\n      <!-- left:footer-apps:end -->`);
+  return html.replace(/(<nav\s+class="footer-links"[^>]*>[\s\S]*?)(\s*(?:<!-- i18n:switcher:start -->|<\/nav>))/i,
+    (full, before, tail) => `${before}\n          ${block}${tail}`);
 }
 
 function dedupeHreflang(html) {
