@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="naver-site-verification" content="7e309968ea81d03d0474bafa651eb286f54030f3" />
+<!-- left:analytics:start -->
+<script>
+(function () {
+  // Inserted by the build only when site.config.json has a GA4 measurement ID.
+  // Trust boundary: invite codes and OAuth parameters must never reach analytics,
+  // so the handoff paths load nothing and every URL sent to Google is rebuilt
+  // from an allowlist instead of being read from location.href.
+  var EXCLUDED = ["/invite","/todoist","/friends","/public"];
+  var LOCALE_PREFIX = /^\/[a-z]{2}(?:-[A-Za-z0-9]{2,4})?(?=\/)/;
+  function isExcluded(path) {
+    var p = String(path || '/').toLowerCase();
+    var bare = p.replace(LOCALE_PREFIX, '');
+    for (var i = 0; i < EXCLUDED.length; i++) {
+      var x = String(EXCLUDED[i]).toLowerCase();
+      for (var j = 0, c = [p, bare]; j < c.length; j++) {
+        if (c[j] === x || c[j].indexOf(x + '/') === 0 || c[j].indexOf(x + '.') === 0) return true;
+      }
+    }
+    return false;
+  }
+  // The language-detect script is about to load the localized page; count that one instead.
+  if (window.__leftLangRedirect) return;
+  if (location.hostname !== 'getleft.app' || isExcluded(location.pathname)) return;
+
+  function cleanQuery(search) {
+    var kept = [];
+    try {
+      new URLSearchParams(search).forEach(function (value, key) {
+        var k = key.toLowerCase();
+        if (k.indexOf('utm_') === 0 || k === 'ref') kept.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+      });
+    } catch (e) {}
+    return kept.length ? '?' + kept.join('&') : '';
+  }
+  function cleanReferrer(ref) {
+    if (!ref) return '';
+    try {
+      var u = new URL(ref);
+      var own = u.hostname === 'getleft.app' || /\.getleft\.app$/.test(u.hostname);
+      if (own && (u.hostname !== 'getleft.app' || isExcluded(u.pathname))) return u.origin + '/';
+      return u.origin + u.pathname;
+    } catch (e) { return ''; }
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  var gtag = window.gtag;
+
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+             'GF','GP','MQ','RE','YT','MF','IS','LI','NO','GB','CH'],
+    wait_for_update: 500
+  });
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  try {
+    var stored = localStorage.getItem('left.consent');
+    if (stored === 'granted' || stored === 'denied') gtag('consent', 'update', { analytics_storage: stored });
+  } catch (e) {}
+
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', false);
+  gtag('js', new Date());
+  gtag('config', 'G-YJKL80Z8DP', {
+    page_location: location.origin + location.pathname + cleanQuery(location.search),
+    page_referrer: cleanReferrer(document.referrer),
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJKL80Z8DP';
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<script defer src="/analytics.js"></script>
+<!-- left:analytics:end -->
+<!-- left:smart-banner:start -->
+  <meta name="apple-itunes-app" content="app-id=6740155884, affiliate-data=pt=127436485&amp;ct=w-tim-mgmt-wdg-1bd3-b-ja&amp;mt=8" />
+<!-- left:smart-banner:end -->
+  <meta name="left:content-type" content="blog" />
+  <title>iPhone向け時間管理ウィジェット：設定ガイド | Left</title>
+  <meta name="description" content="本当に役立つiPhone向け時間管理ウィジェット：今日の残り時間、次に何があるか、フォーカスタイマー。うまくいくホーム画面のレイアウトつき。"  />
+  <link rel="canonical" href="https://getleft.app/ja/blog/time-management-widget-iphone" />
+  <!-- i18n:hreflang:start -->
+  <link rel="alternate" hreflang="x-default" href="https://getleft.app/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="en" href="https://getleft.app/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="id" href="https://getleft.app/id/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="de" href="https://getleft.app/de/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="hi" href="https://getleft.app/hi/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es" href="https://getleft.app/es/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-ES" href="https://getleft.app/es/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-MX" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-US" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-AR" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-CO" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-CL" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-PE" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-VE" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-EC" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-GT" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-CU" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-BO" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-DO" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-HN" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-PY" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-SV" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-NI" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-CR" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-PA" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-UY" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="es-PR" href="https://getleft.app/es-419/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="fr" href="https://getleft.app/fr/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="it" href="https://getleft.app/it/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="nl" href="https://getleft.app/nl/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="pl" href="https://getleft.app/pl/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="pt" href="https://getleft.app/pt/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="pt-PT" href="https://getleft.app/pt/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="pt-BR" href="https://getleft.app/pt-BR/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="ro" href="https://getleft.app/ro/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="ru" href="https://getleft.app/ru/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="tr" href="https://getleft.app/tr/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="ko" href="https://getleft.app/ko/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="ja" href="https://getleft.app/ja/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getleft.app/zh-Hans/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="zh-CN" href="https://getleft.app/zh-Hans/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="zh-SG" href="https://getleft.app/zh-Hans/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://getleft.app/zh-Hant/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="zh-TW" href="https://getleft.app/zh-Hant/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="zh-HK" href="https://getleft.app/zh-Hant/blog/time-management-widget-iphone" />
+  <link rel="alternate" hreflang="zh-MO" href="https://getleft.app/zh-Hant/blog/time-management-widget-iphone" />
+  <!-- i18n:hreflang:end -->
+  <meta property="og:title" content="iPhone向け時間管理ウィジェット：設定ガイド"  />
+  <meta property="og:description" content="本当に役立つiPhone向け時間管理ウィジェット：今日の残り時間、次に何があるか、フォーカスタイマー。うまくいくホーム画面のレイアウトつき。"  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://getleft.app/ja/blog/time-management-widget-iphone" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="id_ID" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="hi_IN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="es_LA" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta property="og:locale:alternate" content="pl_PL" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:locale:alternate" content="ro_RO" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:locale:alternate" content="tr_TR" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:image" content="https://getleft.app/images/blog/time-management-best-practices-hero.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:site_name" content="Left" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="iPhone向け時間管理ウィジェット：設定ガイド"  />
+  <meta name="twitter:description" content="本当に役立つiPhone向け時間管理ウィジェット：今日の残り時間、次に何があるか、フォーカスタイマー。うまくいくホーム画面のレイアウトつき。"  />
+  <meta name="twitter:image" content="https://getleft.app/images/blog/time-management-best-practices-hero.webp" />
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+  <link rel="manifest" href="/favicon/site.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <style data-post-style>
+    .article .post-hero { margin: 24px 0 28px; }
+    .article .post-hero img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 0; }
+    .article .post-hero figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+    .article .post-hero figcaption a { color: inherit; text-decoration: underline; }
+    .article .app-heading { display: flex; align-items: center; gap: 14px; }
+    .article .app-icon { display: inline-block; width: 48px; height: 48px; border-radius: 22%; flex: none; margin: 0; vertical-align: middle; }
+    .article td .app-icon { width: 40px; height: 40px; }
+    .article td .app-name { display: inline-flex; align-items: center; gap: 10px; }
+    .article .post-cta { margin: 28px 0; }
+    .article .post-cta .dl-btn, .article .post-cta .dl-btn:hover { color: var(--bg); font-weight: 700; text-decoration: none; }
+    .article .post-cta .dl-btn:hover { color: #fff; }
+    .article .post-shot { margin: 28px 0; }
+    .article .post-shot img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0; border-radius: 0; }
+    .article .post-shot figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--text-secondary); max-width: 300px; }
+    .article table { border-collapse: collapse; width: 100%; margin: 16px 0 24px; font-size: 16px; line-height: 1.5; }
+    .article th, .article td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--hairline); }
+    .article th { font-weight: 700; }
+    .article .table-wrap { overflow-x: auto; }
+  </style>
+  <script type="application/ld+json" data-ld="article">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "iPhone向け時間管理ウィジェット：役立つものと設定方法",
+  "description": "本当に役立つiPhone向け時間管理ウィジェット：今日の残り時間、次に何があるか、フォーカスタイマー。うまくいくホーム画面のレイアウトつき。",
+  "image": "https://getleft.app/images/og-image.png",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://getleft.app/blog/time-management-widget-iphone",
+  "author": {
+    "@type": "Organization",
+    "name": "Left",
+    "url": "https://getleft.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Left",
+    "url": "https://getleft.app/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getleft.app/favicon/apple-touch-icon.png"
+    }
+  }
+}
+</script>
+  <script type="application/ld+json" data-ld="breadcrumb">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Left",
+      "item": "https://getleft.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://getleft.app/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "iPhone向け時間管理ウィジェット：役立つものと設定方法",
+      "item": "https://getleft.app/blog/time-management-widget-iphone"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json" data-ld="faq">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "時間管理ウィジェットとは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "アプリを開かずに時間を管理するのに役立つ、ホーム画面やロック画面のウィジェットです。今日の残り時間、次の予定、今取り組んでいるタスクのタイマーなどを表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "iPhoneには、標準の時間管理ウィジェットがありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "部分的にはあります。カレンダー、リマインダー、時計には、それぞれ、今後の予定、リスト、世界時計のウィジェットがあります。1日、1週間、1年がどれだけ過ぎたかを表示する標準ウィジェットはiPhoneにはなく、Leftのようなアプリがそれを補います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ウィジェットから、フォーカスタイマーを開始できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。操作できるタイマーウィジェットのあるアプリなら可能です。LeftのFocusウィジェットには「開始」ボタンと「一時停止」または「再開」ボタンがあり、ホーム画面から、アプリを開かずに使えます。FocusはLeft Premiumに含まれます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "時間管理に使うウィジェットは、いくつがよい？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "たいてい3つです。残り時間用、次に何があるか用、今何をしているか用に1つずつ。それより多いと、背景のノイズになりがちです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ロック画面に、時間管理ウィジェットを置けますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。iPhoneは、小さな円形と長方形のロック画面ウィジェットに対応しています。カウントダウンやフォーカスタイマーは、スマートフォンを手に取るたびに目に入るので、ここにぴったりです。"
+      }
+    }
+  ],
+  "inLanguage": "ja"
+}
+</script>
+</head>
+<body>
+  <nav class="top-nav top-nav--visible" aria-label="メイン">
+    <div class="container nav-inner">
+      <a href="/ja/" class="brand">Left</a>
+      <div class="nav-trailing">
+        <div class="nav-links">
+          <!-- left:nav:start -->
+          <a href="/ja/#features" class="nav-link">機能</a>
+          <a href="/ja/tools/" class="nav-link">ツール</a>
+          <a href="/ja/blog/" class="nav-link">ブログ</a>
+          <!-- left:nav:end -->
+        </div>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tim-mgmt-wdg-1bd3-n-ja&amp;mt=8" target="_blank" rel="noopener" data-cta="nav">ダウンロード</a>
+      </div>
+    </div>
+  </nav>
+  <article class="article container">
+<h1>iPhone向け時間管理ウィジェット：役立つものと設定方法</h1>
+<p class="article-meta">更新：<time datetime="2026-12-01">2026年12月1日</time>・7分</p>
+<p>時間管理のアドバイスの多くは、手帳を開いて見てくれることを前提にしています。問題は、見ないことです。少なくとも、ウサギの穴に落ちて1時間を失った午後2時40分には。そんなときでも、スマートフォンのロック解除なら、1日に100回ほどします。ウィジェットは、そのロック解除を、小さなチェックインに変えてくれます。今日はあとどれくらい残っているか、次は何か、そして、やるつもりだったことをやれているか。</p>
+<p>このガイドでは、iPhoneの時間管理ウィジェットを3つの役割に分け、標準のウィジェットとサードパーティのウィジェットのどれがそれぞれを担うかを示し、そのまま真似できるホーム画面のレイアウトを3つ紹介します。</p>
+<figure class="post-hero"><img src="/images/blog/time-management-best-practices-hero.webp" alt="" width="1200" height="675" fetchpriority="high" decoding="async" /><figcaption><a href="https://unsplash.com/photos/a-close-up-of-a-sundial-on-a-building-am7MoACtjt8" rel="noopener">boris misevic / Unsplash</a></figcaption></figure>
+
+<h2>時間管理ウィジェットにできる3つの役割</h2>
+<p>すべてをやろうとするウィジェットは、結局、何もはっきり見せられません。ウィジェットは、次の3つの役割のうち1つを担うものと考えましょう。</p>
+<ol>
+  <li><strong>気づき：どれだけ時間が残っているか。</strong>今日、今週、今月、今年の残り。多くの設定が飛ばしがちな役割ですが、「午後はどこへ行った？」に対して、いちばん効果があります。</li>
+  <li><strong>約束：何が控えているか。</strong>次の会議、今日のタスク、9日後の締め切り。</li>
+  <li><strong>実行：今、何をしているか。</strong>フォーカスタイマー、今日の習慣、取り組んでいる1つのこと。</li>
+</ol>
+<p>良いホーム画面には、同じ役割のウィジェットを5つ並べるのではなく、役割ごとに1つずつウィジェットがあります。</p>
+
+<h2>気づきのウィジェット：時間が過ぎていくのを見る</h2>
+<p>時計は、今何時かを教えてくれますが、仕事の1日の70%がもう過ぎたことは教えてくれません。<a href="/ja/blog/progress-bar-examples">進捗</a>ウィジェットは教えてくれます。そのささやかな違いが、判断を変えます。「午後3時」はただの事実ですが、「仕事はあと2時間」なら、何が大事かを選ぶことになります。</p>
+<ul>
+  <li><strong>日の進捗：</strong>今日がどれだけ過ぎたかを、グリッド、リング、バーで表示します。LeftのTime Leftウィジェットは、日、時間、週、月、年について、これを表示します。日と時間のグリッドは、仕事のブロックに特に向いています。</li>
+  <li><strong>週と<a href="/ja/blog/monthly-countdown-iphone">月の進捗</a>：</strong>月曜の朝や、月の最終週、「時間はたっぷりある」が、いつのまにかなくなっていく時期に役立ちます。</li>
+  <li><strong>年の進捗：</strong>長期的な視点です。11月中旬に「86%経過」と表示される<a href="/ja/year-progress-widget">年の進捗ウィジェット</a>は、どんな目標リストよりも良いきっかけになります。</li>
+</ul>
+<p>時間の感覚を見失いがちな人には、<a href="/ja/blog/adhd-time-blindness-iphone">iPhoneで時間を見えるようにする</a>方法で、さらに詳しく紹介しています。</p>
+
+<h2>約束のウィジェット：次に何があるかを見る</h2>
+<ul>
+  <li><strong>カレンダー（標準）：</strong>Appleのカレンダーのウィジェットは、次の予定を表示します。中サイズがちょうどよく、次の2、3件が見えて、ほかの余白も残せます。</li>
+  <li><strong>リマインダー（標準）：</strong>リストを表示し、ウィジェットからそのまま項目にチェックを入れられます。</li>
+  <li><strong>カウントダウン：</strong>日数や週数で測る締め切りには、日付ではなく残りの間隔が見えるので、カレンダーの予定よりカウントダウンが向いています。「報告書の期限まであと9日」は、「11月18日」とは違った響きがあります。Leftの「これから」ウィジェットが、これをします。<a href="/ja/countdown-widget">カウントダウンウィジェット</a>のページをご覧ください。</li>
+  <li><strong>Plannerビュー：</strong>今日の予定、リマインダー、習慣を1つのウィジェットにまとめるアプリもあります。Left Premiumに含まれるLeftのPlannerがこれに当たり、Todoistのタスクも取り込めます。</li>
+</ul>
+
+<h2>実行のウィジェット：タスクに集中し続ける</h2>
+<ul>
+  <li><strong>フォーカスタイマー：</strong>ホーム画面から開始できるポモドーロ式のタイマーです。LeftのFocusウィジェット（FocusはLeft Premiumに含まれます）には、「開始」ボタンと「一時停止」または「再開」ボタンがあり、現在のフェーズとカウントダウン、今日のセッションを示すバーが表示されます。使い方は、<a href="/ja/pomodoro-timer-iphone">ポモドーロタイマー</a>のページで紹介しています。</li>
+  <li><strong>今日の習慣：</strong>1日をうまく回すルーティン（昼の散歩、6時のきっぱりとした終業など）。Leftの習慣リストウィジェットは、複数を一度に表示します。</li>
+  <li><strong>時計のタイマー（標準）：</strong>1回きりのタイマーには十分ですが、時計アプリの中にあるもので、ホーム画面で使うツールではありません。</li>
+</ul>
+<p class="post-cta"><a class="dl-btn" data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tim-mgmt-wdg-1bd3-i-ja&amp;mt=8" target="_blank" rel="noopener">Leftの時間ウィジェットを入手する</a></p>
+
+<h2>真似できるホーム画面のレイアウト3つ</h2>
+<h3>仕事の日</h3>
+<ul>
+  <li>上：中サイズのカレンダーウィジェット（次に何があるか）。</li>
+  <li>中：小サイズのTime Leftの日のウィジェット（今日がどれだけ過ぎたか）と、小サイズのFocusウィジェット（ワンタップでセッションを開始）を並べます。</li>
+  <li>ロック画面：作業中は、長方形のFocusウィジェット。</li>
+</ul>
+<h3>学生</h3>
+<ul>
+  <li>上：次の試験や締め切りまでの中サイズのカウントダウン。</li>
+  <li>中：小サイズの週の進捗ウィジェットと、勉強ブロック用の小サイズの習慣リスト。</li>
+  <li>ロック画面：試験のカウントダウン。スマートフォンを手に取るたびに、そこにあります。<a href="/ja/blog/time-management-tips-students">学生のための時間管理のコツ</a>と相性がいいです。</li>
+</ul>
+<h3>長期戦</h3>
+<ul>
+  <li>上：中サイズの年の進捗ウィジェット。</li>
+  <li>中：小サイズの月の進捗ウィジェットと、今四半期のメイン目標のAimウィジェット。</li>
+  <li>ロック画面：<a href="/ja/blog/left-wallpaper-guide">Left壁紙</a>で設定する、1年を表示する自動更新の壁紙。</li>
+</ul>
+
+<h2>ウィジェットを追加して配置する方法</h2>
+<ol>
+  <li>ホーム画面の何もない場所を、アイコンが揺れるまで長押しして、<strong>編集</strong>、<strong>ウィジェットを追加</strong>の順にタップします。</li>
+  <li>アプリ（カレンダー、Left）を検索し、ウィジェットとサイズを選んで、<strong>ウィジェットを追加</strong>をタップします。</li>
+  <li>ウィジェットを長押しして<strong>ウィジェットを編集</strong>をタップし、表示する内容（どのカウントダウン、どの習慣、どの時間グリッドか）を選びます。</li>
+  <li>同じサイズのウィジェットは、1つをもう1つの上にドラッグしてスタックにできます。スワイプで切り替えたいときに便利です。</li>
+</ol>
+<p>すべての画面での手順は、<a href="/ja/blog/how-to-add-widgets-iphone">iPhoneにウィジェットを追加する方法</a>をご覧ください。</p>
+
+<h2>役立つ状態を保つルール</h2>
+<ul>
+  <li><strong>1ページ目だけ。</strong>3ページ目の時間ウィジェットは、見てもらえません。</li>
+  <li><strong>役割ごとに1つのウィジェット。</strong>カレンダーが2つにタイマーが3つでは、ノイズです。</li>
+  <li><strong>大事なものは、スマートスタックの切り替えに任せない。</strong>iOSが切り替えて隠してしまうと、必要なときにそこにありません。</li>
+  <li><strong>見なくなったら変える。</strong>数週間たつと、見慣れたウィジェットは目が飛ばしてしまいます。サイズや位置を変えれば、また目に入ります。</li>
+</ul>
+<p>良い時間管理の裏にある習慣については、<a href="/ja/blog/time-management-best-practices">時間管理のベストプラクティス</a>で、ウィジェットが見せてくれる時間をどう使うかを紹介しています。</p>
+
+<h2>質問</h2>
+<h3>時間管理ウィジェットとは？</h3>
+<p>アプリを開かずに時間を管理するのに役立つ、ホーム画面やロック画面のウィジェットです。今日の残り時間、次の予定、今取り組んでいるタスクのタイマーなどを表示します。</p>
+<h3>iPhoneには、標準の時間管理ウィジェットがありますか？</h3>
+<p>部分的にはあります。カレンダー、リマインダー、時計には、それぞれ、今後の予定、リスト、世界時計のウィジェットがあります。1日、1週間、1年がどれだけ過ぎたかを表示する標準ウィジェットはiPhoneにはなく、Leftのようなアプリがそれを補います。</p>
+<h3>ウィジェットから、フォーカスタイマーを開始できますか？</h3>
+<p>はい。操作できるタイマーウィジェットのあるアプリなら可能です。LeftのFocusウィジェットには「開始」ボタンと「一時停止」または「再開」ボタンがあり、ホーム画面から、アプリを開かずに使えます。FocusはLeft Premiumに含まれます。</p>
+<h3>時間管理に使うウィジェットは、いくつがよい？</h3>
+<p>たいてい3つです。残り時間用、次に何があるか用、今何をしているか用に1つずつ。それより多いと、背景のノイズになりがちです。</p>
+<h3>ロック画面に、時間管理ウィジェットを置けますか？</h3>
+<p>はい。iPhoneは、小さな円形と長方形のロック画面ウィジェットに対応しています。カウントダウンやフォーカスタイマーは、スマートフォンを手に取るたびに目に入るので、ここにぴったりです。</p>
+
+      <!-- left:related:start -->
+      <section class="support-related">
+        <h2 class="support-related-h2">関連ガイド</h2>
+        <div class="support-related-items">
+          <a class="support-related-item" href="/ja/blog/date-tracker-app-iphone">iPhone向け日付トラッカーアプリおすすめ：あと何日・何日経過</a>
+          <a class="support-related-item" href="/ja/blog/home-screen-timer-iphone">iPhoneのホーム画面にカウントダウンタイマーを置く</a>
+          <a class="support-related-item" href="/ja/blog/project-timeline-visualization">プロジェクト・タイムラインの可視化：ガントからひと目のウィジェットへ</a>
+          <a class="support-related-item" href="/ja/blog/monthly-countdown-iphone">iPhoneの月間カウントダウンタイマー：月の残り日数と月の進捗</a>
+        </div>
+      </section>
+      <!-- left:related:end -->
+
+      <section class="download-block">
+        <div class="section-head">
+          <span class="eyebrow">Leftをダウンロード</span>
+          <h2>大切なことに、気づきはじめよう。</h2>
+          <p>iPhoneにLeftをダウンロードして、残された時間を見て、楽しみな日を数え、続けたい習慣を築き、なりたい自分に近づいていこう。</p>
+        </div>
+        <div class="download-actions">
+          <div class="download-group">
+            <div class="qr-flip bento-cell" tabindex="0" role="button" aria-label="QRコード - タップで詳細">
+              <div class="bento-inner">
+                <div class="bento-face qr-face-front">
+                  <div class="qr-mask"></div>
+                </div>
+                <div class="bento-face bento-face-back">
+                  <p class="qr-face-back-text">スキャンするか、App Storeで<strong>「Left」</strong>を検索。</p>
+                </div>
+              </div>
+            </div>
+            <a class="dl-btn" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tim-mgmt-wdg-1bd3-e-ja&amp;mt=8" target="_blank" rel="noopener" aria-label="App Storeでダウンロード" data-cta="end">
+              <svg class="dl-btn-apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.925-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              iOS版をダウンロード
+            </a>
+          </div>
+        </div>
+      </section>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="footer-counter-inline"><span id="userCounter">525,000</span>人が、一瞬一瞬を大切にしています。</span>
+          <span>Left – © <time data-current-year></time> <a href="https://cntxtlabs.co">Cntxt Labs</a></span>
+        </div>
+        <nav class="footer-links" aria-label="フッター">
+          <a href="/ja/support">サポート</a>
+          <a href="/terms">利用規約</a>
+          <a href="/ja/privacy">プライバシー</a>
+          <a href="/ja/press">プレス</a>
+          <a href="/ja/contact">お問い合わせ</a>
+          <a href="/ja/tools/">ツール</a>
+          <!-- left:footer-extra:start -->
+          <a href="/ja/blog/">ブログ</a>
+          <a href="#" data-consent-open>Cookieの設定</a>
+          <!-- left:footer-extra:end -->
+          <!-- left:footer-apps:start -->
+          <style>
+          .apps-menu .lang-switcher__menu { width: min(200px, calc(100vw - 32px)); }
+          .apps-menu .lang-switcher__menu a { display: flex; align-items: center; width: 100%; min-height: 36px; padding: 8px 10px; border-radius: 6px; color: var(--text); font-size: 14px; text-align: left; text-decoration: none; }
+          .apps-menu .lang-switcher__menu a:hover { background: var(--bg-muted); color: var(--text); }
+          </style>
+          <div class="lang-switcher apps-menu" data-apps-menu translate="no">
+            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="true" aria-expanded="false" data-apps-button>Other apps</a>
+            <div class="lang-switcher__menu" hidden data-apps-list>
+              <a href="https://txtpod.app/">txtpod</a>
+              <a href="https://nosnus.app/">NoSnus</a>
+              <a href="https://ftnss.app/">ftnss</a>
+              <a href="https://aussiecamps.app/">AussieCamps</a>
+              <a href="https://campingapp.nz/">KiwiCamping</a>
+              <a href="https://omggg.wtf/levo/">Levo</a>
+            </div>
+          </div>
+          <script>
+          (function () {
+            var root = document.querySelector('[data-apps-menu]');
+            if (!root) return;
+            var trigger = root.querySelector('[data-apps-button]');
+            var menu = root.querySelector('[data-apps-list]');
+            if (!trigger || !menu) return;
+            var LABELS = {"de":"Weitere Apps","es":"Otras apps","es-419":"Otras apps","fr":"Autres apps","hi":"अन्य ऐप्स","id":"Aplikasi lainnya","it":"Altre app","ja":"その他のアプリ","ko":"다른 앱","nl":"Andere apps","pl":"Inne aplikacje","pt":"Outras apps","pt-BR":"Outros apps","ro":"Alte aplicații","ru":"Другие приложения","tr":"Diğer uygulamalar","zh-Hans":"其他应用","zh-Hant":"其他 App"};
+            var label = LABELS[document.documentElement.lang];
+            if (label) trigger.textContent = label;
+            function setOpen(open) {
+              menu.hidden = !open;
+              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+              if (!open) return;
+              // Keep the list on the screen whichever side of the row the item ends up on.
+              menu.style.left = menu.style.right = '';
+              var box = menu.getBoundingClientRect();
+              var width = document.documentElement.clientWidth;
+              if (box.right > width - 8) { menu.style.left = 'auto'; menu.style.right = '0'; }
+              else if (box.left < 8) { menu.style.left = '0'; menu.style.right = 'auto'; }
+            }
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              setOpen(menu.hidden);
+            });
+            document.addEventListener('click', function (event) {
+              if (!root.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') setOpen(false);
+            });
+          })();
+          </script>
+          <!-- left:footer-apps:end -->
+          <!-- i18n:switcher:start -->
+          <div class="lang-switcher" data-lang-switcher>
+            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="listbox" aria-expanded="false" data-lang-switcher-button>
+              <span data-current-language>JA</span>
+            </a>
+            <div class="lang-switcher__menu" role="listbox" aria-label="Language" hidden data-lang-switcher-menu>
+              <button type="button" role="option" data-lang-option="id" aria-selected="false">Bahasa Indonesia</button>
+              <button type="button" role="option" data-lang-option="de" aria-selected="false">Deutsch</button>
+              <button type="button" role="option" data-lang-option="en" aria-selected="false">English</button>
+              <button type="button" role="option" data-lang-option="es" aria-selected="false">Español (España)</button>
+              <button type="button" role="option" data-lang-option="es-419" aria-selected="false">Español (Latinoamérica)</button>
+              <button type="button" role="option" data-lang-option="fr" aria-selected="false">Français</button>
+              <button type="button" role="option" data-lang-option="it" aria-selected="false">Italiano</button>
+              <button type="button" role="option" data-lang-option="nl" aria-selected="false">Nederlands</button>
+              <button type="button" role="option" data-lang-option="pl" aria-selected="false">Polski</button>
+              <button type="button" role="option" data-lang-option="pt-BR" aria-selected="false">Português (Brasil)</button>
+              <button type="button" role="option" data-lang-option="pt" aria-selected="false">Português (Portugal)</button>
+              <button type="button" role="option" data-lang-option="ro" aria-selected="false">Română</button>
+              <button type="button" role="option" data-lang-option="tr" aria-selected="false">Türkçe</button>
+              <button type="button" role="option" data-lang-option="ru" aria-selected="false">Русский</button>
+              <button type="button" role="option" data-lang-option="hi" aria-selected="false">हिन्दी</button>
+              <button type="button" role="option" data-lang-option="ko" aria-selected="false">한국어</button>
+              <button type="button" role="option" data-lang-option="ja" aria-selected="true">日本語</button>
+              <button type="button" role="option" data-lang-option="zh-Hans" aria-selected="false">简体中文</button>
+              <button type="button" role="option" data-lang-option="zh-Hant" aria-selected="false">繁體中文</button>
+            </div>
+          </div>
+          <script>
+          (function () {
+            var root = document.querySelector('[data-lang-switcher]');
+            if (!root) return;
+            var trigger = root.querySelector('[data-lang-switcher-button]');
+            var menu = root.querySelector('[data-lang-switcher-menu]');
+            var label = root.querySelector('[data-current-language]');
+            var options = Array.prototype.slice.call(root.querySelectorAll('[data-lang-option]'));
+            if (!trigger || !menu || !label || !options.length) return;
+            // Filled per page by scripts/build-i18n.mjs from i18n/locales.json.
+            var LOCALES = {"en":{"name":"English","abbr":"EN"},"id":{"name":"Bahasa Indonesia","abbr":"ID"},"de":{"name":"Deutsch","abbr":"DE"},"hi":{"name":"हिन्दी","abbr":"HI"},"es":{"name":"Español (España)","abbr":"ES"},"es-419":{"name":"Español (Latinoamérica)","abbr":"LAT"},"fr":{"name":"Français","abbr":"FR"},"it":{"name":"Italiano","abbr":"IT"},"nl":{"name":"Nederlands","abbr":"NL"},"pl":{"name":"Polski","abbr":"PL"},"pt":{"name":"Português (Portugal)","abbr":"PT"},"pt-BR":{"name":"Português (Brasil)","abbr":"BR"},"ro":{"name":"Română","abbr":"RO"},"ru":{"name":"Русский","abbr":"RU"},"tr":{"name":"Türkçe","abbr":"TR"},"ko":{"name":"한국어","abbr":"KO"},"ja":{"name":"日本語","abbr":"JA"},"zh-Hans":{"name":"简体中文","abbr":"ZH"},"zh-Hant":{"name":"繁體中文","abbr":"ZH"}};
+            var AVAILABLE = ["en","id","de","hi","es","es-419","fr","it","nl","pl","pt","pt-BR","ro","ru","tr","ko","ja","zh-Hans","zh-Hant"];
+            var SUPPORTED = Object.keys(LOCALES);
+            var m = location.pathname.match(/^\/([a-zA-Z0-9-]+)\//);
+            var current = (m && SUPPORTED.indexOf(m[1]) >= 0) ? m[1] : 'en';
+            var currentLoc = LOCALES[current] || LOCALES.en;
+            label.textContent = currentLoc.abbr || currentLoc.name;
+            options.forEach(function (option) {
+              var selected = option.getAttribute('data-lang-option') === current;
+              option.setAttribute('aria-selected', selected ? 'true' : 'false');
+            });
+            function setOpen(open) {
+              menu.hidden = !open;
+              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              setOpen(menu.hidden);
+            });
+            options.forEach(function (option) {
+              option.addEventListener('click', function () {
+                var v = option.getAttribute('data-lang-option');
+                if (!v) return;
+                setOpen(false);
+                var newLoc = LOCALES[v] || { name: v, abbr: v.toUpperCase() };
+                label.textContent = newLoc.abbr || newLoc.name;
+                options.forEach(function (item) {
+                  item.setAttribute('aria-selected', item === option ? 'true' : 'false');
+                });
+                try { localStorage.setItem('left.lang', v); } catch (e) {}
+                var bare = location.pathname.replace(/^\/([a-zA-Z0-9-]+)\//, function (match, prefix) {
+                  return SUPPORTED.indexOf(prefix) >= 0 ? '/' : match;
+                });
+                // A page that has no version in the chosen language opens that language's home page.
+                var newPath = v === 'en' ? bare : (AVAILABLE.indexOf(v) >= 0 ? '/' + v + bare : '/' + v + '/');
+                location.href = newPath + (v === 'en' || AVAILABLE.indexOf(v) >= 0 ? location.search + location.hash : '');
+              });
+            });
+            document.addEventListener('click', function (event) {
+              if (!root.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') setOpen(false);
+            });
+          })();
+          </script>
+          <!-- i18n:switcher:end -->
+</nav>
+      </div>
+    </div>
+  </footer>
+  <script defer src="/index.js"></script>
+<!-- left:consent:start -->
+<div class="left-consent" id="left-consent" hidden role="region" aria-label="Cookieの同意">
+  <p class="left-consent__text">Google Analyticsを使って、役立っているページを把握しています。広告やサイト間のトラッキングは行いません。</p>
+  <div class="left-consent__actions">
+    <button type="button" class="left-consent__btn left-consent__btn--primary" data-consent-accept>分析を許可</button>
+    <button type="button" class="left-consent__btn" data-consent-decline>許可しない</button>
+    <a class="left-consent__link" href="/ja/privacy#website" data-consent-privacy>プライバシー</a>
+  </div>
+</div>
+<!-- left:consent:end -->
+</body>
+</html>
