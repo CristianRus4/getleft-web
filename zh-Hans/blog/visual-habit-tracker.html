@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="naver-site-verification" content="7e309968ea81d03d0474bafa651eb286f54030f3" />
+<!-- left:analytics:start -->
+<script>
+(function () {
+  // Inserted by the build only when site.config.json has a GA4 measurement ID.
+  // Trust boundary: invite codes and OAuth parameters must never reach analytics,
+  // so the handoff paths load nothing and every URL sent to Google is rebuilt
+  // from an allowlist instead of being read from location.href.
+  var EXCLUDED = ["/invite","/todoist","/friends","/public"];
+  var LOCALE_PREFIX = /^\/[a-z]{2}(?:-[A-Za-z0-9]{2,4})?(?=\/)/;
+  function isExcluded(path) {
+    var p = String(path || '/').toLowerCase();
+    var bare = p.replace(LOCALE_PREFIX, '');
+    for (var i = 0; i < EXCLUDED.length; i++) {
+      var x = String(EXCLUDED[i]).toLowerCase();
+      for (var j = 0, c = [p, bare]; j < c.length; j++) {
+        if (c[j] === x || c[j].indexOf(x + '/') === 0 || c[j].indexOf(x + '.') === 0) return true;
+      }
+    }
+    return false;
+  }
+  // The language-detect script is about to load the localized page; count that one instead.
+  if (window.__leftLangRedirect) return;
+  if (location.hostname !== 'getleft.app' || isExcluded(location.pathname)) return;
+
+  function cleanQuery(search) {
+    var kept = [];
+    try {
+      new URLSearchParams(search).forEach(function (value, key) {
+        var k = key.toLowerCase();
+        if (k.indexOf('utm_') === 0 || k === 'ref') kept.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+      });
+    } catch (e) {}
+    return kept.length ? '?' + kept.join('&') : '';
+  }
+  function cleanReferrer(ref) {
+    if (!ref) return '';
+    try {
+      var u = new URL(ref);
+      var own = u.hostname === 'getleft.app' || /\.getleft\.app$/.test(u.hostname);
+      if (own && (u.hostname !== 'getleft.app' || isExcluded(u.pathname))) return u.origin + '/';
+      return u.origin + u.pathname;
+    } catch (e) { return ''; }
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  var gtag = window.gtag;
+
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+             'GF','GP','MQ','RE','YT','MF','IS','LI','NO','GB','CH'],
+    wait_for_update: 500
+  });
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  try {
+    var stored = localStorage.getItem('left.consent');
+    if (stored === 'granted' || stored === 'denied') gtag('consent', 'update', { analytics_storage: stored });
+  } catch (e) {}
+
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', false);
+  gtag('js', new Date());
+  gtag('config', 'G-YJKL80Z8DP', {
+    page_location: location.origin + location.pathname + cleanQuery(location.search),
+    page_referrer: cleanReferrer(document.referrer),
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJKL80Z8DP';
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<script defer src="/analytics.js"></script>
+<!-- left:analytics:end -->
+<!-- left:smart-banner:start -->
+  <meta name="apple-itunes-app" content="app-id=6740155884, affiliate-data=pt=127436485&amp;ct=w-vis-habi-trk-f2a6-b-zh-Hans&amp;mt=8" />
+<!-- left:smart-banner:end -->
+  <meta name="left:content-type" content="blog" />
+  <title>iPhone 可视化习惯追踪：网格、圆环与连续记录 | Left</title>
+  <meta name="description" content="可视化习惯追踪把习惯变成看得见的网格、圆环和连续记录。哪种视图适合哪类习惯，以及如何把它放到你的 iPhone 主屏幕上。"  />
+  <link rel="canonical" href="https://getleft.app/zh-Hans/blog/visual-habit-tracker" />
+  <!-- i18n:hreflang:start -->
+  <link rel="alternate" hreflang="x-default" href="https://getleft.app/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="en" href="https://getleft.app/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="id" href="https://getleft.app/id/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="de" href="https://getleft.app/de/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="hi" href="https://getleft.app/hi/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es" href="https://getleft.app/es/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-ES" href="https://getleft.app/es/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-MX" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-US" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-AR" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-CO" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-CL" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-PE" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-VE" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-EC" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-GT" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-CU" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-BO" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-DO" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-HN" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-PY" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-SV" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-NI" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-CR" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-PA" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-UY" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="es-PR" href="https://getleft.app/es-419/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="fr" href="https://getleft.app/fr/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="it" href="https://getleft.app/it/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="nl" href="https://getleft.app/nl/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="pl" href="https://getleft.app/pl/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="pt" href="https://getleft.app/pt/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="pt-PT" href="https://getleft.app/pt/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="pt-BR" href="https://getleft.app/pt-BR/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="ro" href="https://getleft.app/ro/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="ru" href="https://getleft.app/ru/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="tr" href="https://getleft.app/tr/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="ko" href="https://getleft.app/ko/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="ja" href="https://getleft.app/ja/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getleft.app/zh-Hans/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="zh-CN" href="https://getleft.app/zh-Hans/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="zh-SG" href="https://getleft.app/zh-Hans/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://getleft.app/zh-Hant/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="zh-TW" href="https://getleft.app/zh-Hant/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="zh-HK" href="https://getleft.app/zh-Hant/blog/visual-habit-tracker" />
+  <link rel="alternate" hreflang="zh-MO" href="https://getleft.app/zh-Hant/blog/visual-habit-tracker" />
+  <!-- i18n:hreflang:end -->
+  <meta property="og:title" content="iPhone 可视化习惯追踪：网格、圆环与连续记录"  />
+  <meta property="og:description" content="可视化习惯追踪把习惯变成看得见的网格、圆环和连续记录。哪种视图适合哪类习惯，以及如何把它放到你的 iPhone 主屏幕上。"  />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://getleft.app/zh-Hans/blog/visual-habit-tracker" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="id_ID" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="hi_IN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="es_LA" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta property="og:locale:alternate" content="pl_PL" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:locale:alternate" content="ro_RO" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:locale:alternate" content="tr_TR" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:image" content="https://getleft.app/images/blog/habitkit-alternatives-hero.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:site_name" content="Left" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="iPhone 可视化习惯追踪：网格、圆环与连续记录"  />
+  <meta name="twitter:description" content="可视化习惯追踪把习惯变成看得见的网格、圆环和连续记录。哪种视图适合哪类习惯，以及如何把它放到你的 iPhone 主屏幕上。"  />
+  <meta name="twitter:image" content="https://getleft.app/images/blog/habitkit-alternatives-hero.webp" />
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+  <link rel="manifest" href="/favicon/site.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <style data-post-style>
+    .article .post-hero { margin: 24px 0 28px; }
+    .article .post-hero img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 0; }
+    .article .post-hero figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+    .article .post-hero figcaption a { color: inherit; text-decoration: underline; }
+    .article .app-heading { display: flex; align-items: center; gap: 14px; }
+    .article .app-icon { display: inline-block; width: 48px; height: 48px; border-radius: 22%; flex: none; margin: 0; vertical-align: middle; }
+    .article td .app-icon { width: 40px; height: 40px; }
+    .article td .app-name { display: inline-flex; align-items: center; gap: 10px; }
+    .article .post-cta { margin: 28px 0; }
+    .article .post-cta .dl-btn, .article .post-cta .dl-btn:hover { color: var(--bg); font-weight: 700; text-decoration: none; }
+    .article .post-cta .dl-btn:hover { color: #fff; }
+    .article .post-shot { margin: 28px 0; }
+    .article .post-shot img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0; border-radius: 0; }
+    .article .post-shot figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--text-secondary); max-width: 300px; }
+    .article table { border-collapse: collapse; width: 100%; margin: 16px 0 24px; font-size: 16px; line-height: 1.5; }
+    .article th, .article td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--hairline); }
+    .article th { font-weight: 700; }
+    .article .table-wrap { overflow-x: auto; }
+  </style>
+  <script type="application/ld+json" data-ld="article">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "可视化习惯追踪：哪种视图最能让你坚持，以及如何在 iPhone 上设置",
+  "description": "可视化习惯追踪把习惯变成看得见的网格、圆环和连续记录。哪种视图适合哪类习惯，以及如何把它放到你的 iPhone 主屏幕上。",
+  "image": "https://getleft.app/images/og-image.png",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://getleft.app/blog/visual-habit-tracker",
+  "author": {
+    "@type": "Organization",
+    "name": "Left",
+    "url": "https://getleft.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Left",
+    "url": "https://getleft.app/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getleft.app/favicon/apple-touch-icon.png"
+    }
+  }
+}
+</script>
+  <script type="application/ld+json" data-ld="breadcrumb">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Left",
+      "item": "https://getleft.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "部落格",
+      "item": "https://getleft.app/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "可视化习惯追踪：哪种视图最能让你坚持，以及如何在 iPhone 上设置",
+      "item": "https://getleft.app/blog/visual-habit-tracker"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json" data-ld="faq">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "什么是可视化习惯追踪？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一种把你的进度用图像而不是列表来呈现的习惯追踪方式：填满的日子网格、逐渐填满的圆环、连续记录数字，或稳定性曲线。它让你一眼就能看出自己的规律。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "iPhone 上最好的可视化习惯追踪 App 是哪一款？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "找一款既能显示今天的进度、又能显示长期规律，并且能以小组件放到主屏幕上的。Left 提供完成情况网格、连续记录和习惯强度，还有可放在主屏幕和锁定屏幕上的习惯小组件和习惯列表小组件。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "全年网格和连续记录，哪个更能激励人？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "这取决于习惯，也取决于你。连续记录令人兴奋，但漏一次就归零。全年网格会让每一个做到的日子一直可见，大多数人觉得这样更容易坚持好几个月。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "不打开 App 也能看到我的习惯追踪吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以，用小组件。Left 的习惯小组件可以在主屏幕上显示一个习惯，并让你轻点今天的圆圈来记录，习惯列表小组件也能用在锁定屏幕上。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "我应该用纸质习惯追踪表还是 App？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两者都行。纸质的很有成就感，但大半天都合着；带小组件的 App 则让习惯一直在眼前。很多人每天用 App，再用手帐做每月复盘。"
+      }
+    }
+  ],
+  "inLanguage": "zh-Hans"
+}
+</script>
+</head>
+<body>
+  <nav class="top-nav top-nav--visible" aria-label="主要">
+    <div class="container nav-inner">
+      <a href="/zh-Hans/" class="brand">Left</a>
+      <div class="nav-trailing">
+        <div class="nav-links">
+          <!-- left:nav:start -->
+          <a href="/zh-Hans/#features" class="nav-link">功能</a>
+          <a href="/zh-Hans/tools/" class="nav-link">工具</a>
+          <a href="/zh-Hans/blog/" class="nav-link">博客</a>
+          <!-- left:nav:end -->
+        </div>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-vis-habi-trk-f2a6-n-zh-Hans&amp;mt=8" target="_blank" rel="noopener" data-cta="nav">下载</a>
+      </div>
+    </div>
+  </nav>
+  <article class="article container">
+<h1>可视化习惯追踪：哪种视图最能让你坚持，以及如何在 iPhone 上设置</h1>
+<p class="article-meta">更新于 <time datetime="2026-12-02">2026 年 12 月 2 日</time> · 阅读需 7 分钟</p>
+<p>带复选框的习惯清单只能告诉你今天的情况。而一格格填满的方块，一眼就能告诉你过去三个月的情况：状态好的几周、假期造成的空档、缓慢的重新开始，还有眼下正在持续的这一段。这就是用<a href="/zh-Hans/blog/daily-habit-tracker-iphone">可视化习惯追踪</a>的全部理由。你不用去读它，而是直接看到它，而看到自己亲手积累出来的规律，比任何提醒都更能推你一把。</p>
+<p>不过“可视化”涵盖的视图差别很大，它们激励人的方式也各不相同。每天填满的圆环适合一天要做好几次的习惯。全年网格适合要坚持好几个月的慢节奏习惯。单独一个连续记录数字，对有些人是动力，对另一些人却是打击。本指南会介绍主要的几种视图、各自适合哪类习惯，以及如何在 iPhone 上设置可视化习惯追踪，让视图出现在主屏幕上，而不是埋在 App 里。</p>
+<figure class="post-hero"><img src="/images/blog/habitkit-alternatives-hero.webp" alt="一张打印的年历，十二个月都以小日期方格的网格呈现，夹在笔记本上，放在浅灰色的桌面上，旁边是干花。" width="1200" height="675" fetchpriority="high" decoding="async"  /><figcaption><a href="https://unsplash.com/photos/text-eaeKesI3TJQ" rel="noopener">照片：Paico Oficial，来自 Unsplash</a></figcaption></figure>
+
+<h2>为什么看得见进度有效</h2>
+<ul>
+  <li><strong>它让你看到本来会忘掉的付出。</strong>三十个已记录的日子在记忆里会混成一团，三十个填满的方块则不会。</li>
+  <li><strong>它让中断变得可以接受。</strong>在几乎填满的一行里，一个空格看起来就是它本来的样子：只是一天。而归零的连续记录给人的感觉恰恰相反。</li>
+  <li><strong>它给了你记录的理由。</strong>填满下一个方块是个小小的奖励，而且就发生在行动之后，这正是奖励最有效的时刻。</li>
+  <li><strong>它一眼就能看懂。</strong>不用解读数字。你还没来得及思考，就已经知道自己做得怎么样了。</li>
+</ul>
+
+<h2>主要的几种视图，以及各自的适用场景</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>视图</th><th>显示什么</th><th>适合</th><th>需要注意</th></tr></thead>
+  <tbody>
+    <tr><td>清单</td><td>今天：完成与否</td><td>许多每日小习惯</td><td>看不出历史</td></tr>
+    <tr><td>月历</td><td>本月每一天，已填满或为空</td><td>有月度节奏的习惯、复盘</td><td>每月重置</td></tr>
+    <tr><td>全年网格（热力图）</td><td>一年中的每一天，各是一个方块</td><td>长期习惯：阅读、练习、运动</td><td>最初几周没什么可看的</td></tr>
+    <tr><td>圆环或填充</td><td>今天的次数完成了多少</td><td>一天要做好几次的习惯（喝水、休息）</td><td>看不出昨天的情况</td></tr>
+    <tr><td>连续记录数字</td><td>连续的天数</td><td>戒掉某件事；好胜的人</td><td>漏一次就归零</td></tr>
+    <tr><td>强度或稳定性曲线</td><td>这个习惯最近有多规律</td><td>会漏掉几天、需要一个公平评分的人</td><td>没那么戏剧化，所以刺激感也少一些</td></tr>
+  </tbody>
+</table>
+</div>
+<p>诀窍是搭配两种：一种看<em>今天</em>（清单或圆环），一种看<em>长期</em>（网格或强度）。今天的视图让你去记录，长期的视图让你坚持下去。</p>
+
+<h2>纸质还是 App？</h2>
+<p>手帐里的纸质追踪表很美，也确实有效：用笔把一个方格涂上颜色，是一种让人满足的小仪式。它的弱点是手帐大半天都合着。App 的弱点正好相反：它总在你身边，但除非你把它放到显眼的位置，否则就藏在一个图标里。</p>
+<p>对大多数人来说，答案是带小组件的 App。网格或圆环放在主屏幕或锁定屏幕上，一天能看到几十次，记录只需轻点一下。如果你喜欢纸笔，就把手帐留给每月复盘，让手机负责每天的部分。</p>
+
+<h2>如何在 iPhone 上设置可视化习惯追踪</h2>
+<p>下面以 Left 为例，这是我们开发的 iPhone App，用网格、连续记录和习惯强度评分来展示习惯，每一种都有对应的小组件。同样的思路也适用于任何带小组件的追踪 App。</p>
+<ol>
+  <li><strong>创建习惯。</strong>打开 Left，进入<strong>事件计时</strong>，轻点 <strong>+</strong>，输入你想做的事来查找模板，或选择<strong>从头创建</strong>。选一个颜色：方块填满时就是这个颜色，所以选一个你看着舒服的。</li>
+  <li><strong>设定次数。</strong>对于一天要做好几次的习惯（“喝水，6 次”），每轻点一下就多填满一点。对于每周或每月的习惯，选好周期和次数。</li>
+  <li><strong>查看习惯页面。</strong>你会看到当前连续记录、已完成和已错过的天数、最长连续记录、过往日期的完成情况网格，以及习惯强度。</li>
+  <li><strong>放到主屏幕上。</strong>长按空白处，轻点<strong>编辑</strong>，再轻点<strong>添加小组件</strong>，搜索 Left，添加<strong>习惯</strong>小组件。长按它，轻点<strong>编辑小组件</strong>，然后选择习惯。在<strong>文字</strong>版式中，可以直接轻点今天的圆圈来记录，无需打开 App。</li>
+  <li><strong>添加总览。</strong><strong>习惯列表</strong>小组件可以同时显示多个习惯及其进度，大尺寸最多显示 8 个。</li>
+  <li><strong>添加到锁定屏幕。</strong>锁定屏幕上的圆形或矩形习惯列表小组件，无需解锁就能显示今天的进度。</li>
+</ol>
+<p><a href="/zh-Hans/habit-tracker">习惯追踪小组件页面</a>展示了每种小组件和尺寸。</p>
+<p class="post-cta"><a class="dl-btn" data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-vis-habi-trk-f2a6-i-zh-Hans&amp;mt=8" target="_blank" rel="noopener">获取可视化习惯追踪</a></p>
+
+<h2>为习惯选对视图</h2>
+<ul>
+  <li><strong>“读 10 页”</strong>：一个你会坚持一整年的每日习惯。每周看一次网格，今天的情况交给小组件。</li>
+  <li><strong>“每天喝水 6 次”</strong>：填充的程度比历史记录更重要。把习惯小组件放在第一页，一整天里随手轻点。</li>
+  <li><strong>“每周健身 3 次”</strong>：每周习惯。连续记录按达成目标的周数计算，所以休息日不算漏掉。</li>
+  <li><strong>“不喝酒”</strong>：别把它做成复选框。一个自己往上数的连续记录，用连续记录小组件显示，是戒掉某件事最清晰的可视化方式。参见<a href="/zh-Hans/days-since-widget">已过天数小组件</a>。</li>
+  <li><strong>“存 $2,000”</strong>：这根本不是习惯。朝着一个数字前进的<a href="/zh-Hans/blog/progress-bar-examples">进度条</a>更合适，在 Left 中就是目标。参见<a href="/zh-Hans/support/aims-in-left">目标如何运作</a>。</li>
+</ul>
+
+<h2>让漏掉的日子看起来就是它本来的样子</h2>
+<p>只有在中断不会让人觉得失败时，可视化追踪才有激励作用。有几个做法会有帮助：</p>
+<ul>
+  <li><strong>看强度，而不只是连续记录。</strong>习惯强度反映的是你最近有多规律，所以漏一次只会让它小幅下降，而不会让它清零。</li>
+  <li><strong>设定现实的计划。</strong>如果你实际上每周只会跑四天，就设为每周四天。这样另外三天就不会显示为漏掉。</li>
+  <li><strong>暂停，而不是中断。</strong>要离开两周？把习惯归档。已归档的日子算作跳过，等你回来，习惯也会回来。</li>
+  <li><strong>把视野拉远。</strong>如果这一周看起来很糟，就去看过去三个月的网格。整体规律通常比这一周好看。</li>
+</ul>
+<p>着眼长远，<a href="/zh-Hans/blog/how-to-build-a-streak">如何建立连续记录</a>讲了漏掉之后该怎么办，<a href="/zh-Hans/blog/visual-goals-track-on-screens">屏幕上的可视化目标</a>则把同样的思路用到更大的目标上。</p>
+
+<h2>把时间也放进画面</h2>
+<p>习惯发生在时间之中，同时看到两者很有用。把阅读习惯的全年网格，和显示一年已过去 86% 的<a href="/zh-Hans/year-progress-widget">年度进度小组件</a>放在一起，表达的意思和任何一个单独出现都不同：这一行剩下的格子还有时间填满。Left 的“剩余时间”小组件把年、月、周或日显示为网格，与习惯网格是同一套视觉语言。</p>
+<p class="post-cta"><a class="dl-btn" data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-vis-habi-trk-f2a6-i-zh-Hans&amp;mt=8" target="_blank" rel="noopener">下载 Left</a></p>
+
+<h2>问题</h2>
+<h3>什么是可视化习惯追踪？</h3>
+<p>一种把你的进度用图像而不是列表来呈现的习惯追踪方式：填满的日子网格、逐渐填满的圆环、连续记录数字，或稳定性曲线。它让你一眼就能看出自己的规律。</p>
+<h3>iPhone 上最好的可视化习惯追踪 App 是哪一款？</h3>
+<p>找一款既能显示今天的进度、又能显示长期规律，并且能以小组件放到主屏幕上的。Left 提供完成情况网格、连续记录和习惯强度，还有可放在主屏幕和锁定屏幕上的习惯小组件和习惯列表小组件。</p>
+<h3>全年网格和连续记录，哪个更能激励人？</h3>
+<p>这取决于习惯，也取决于你。连续记录令人兴奋，但漏一次就归零。全年网格会让每一个做到的日子一直可见，大多数人觉得这样更容易坚持好几个月。</p>
+<h3>不打开 App 也能看到我的习惯追踪吗？</h3>
+<p>可以，用小组件。Left 的习惯小组件可以在主屏幕上显示一个习惯，并让你轻点今天的圆圈来记录，习惯列表小组件也能用在锁定屏幕上。</p>
+<h3>我应该用纸质习惯追踪表还是 App？</h3>
+<p>两者都行。纸质的很有成就感，但大半天都合着；带小组件的 App 则让习惯一直在眼前。很多人每天用 App，再用手帐做每月复盘。</p>
+
+      <!-- left:related:start -->
+      <section class="support-related">
+        <h2 class="support-related-h2">相关指南</h2>
+        <div class="support-related-items">
+          <a class="support-related-item" href="/zh-Hans/blog/daily-habit-tracker-iphone">iPhone 每日习惯追踪：怎样每天追踪习惯，又不让它变成负担</a>
+          <a class="support-related-item" href="/zh-Hans/blog/100-day-challenge-tracker">100 天挑战追踪：在 iPhone 上设置，并真正坚持完成</a>
+          <a class="support-related-item" href="/zh-Hans/blog/habit-schedule">如何制定一份你真正能坚持的习惯日程（附 iPhone 设置）</a>
+        </div>
+      </section>
+      <!-- left:related:end -->
+
+      <section class="download-block">
+        <div class="section-head">
+          <span class="eyebrow">下载 Left</span>
+          <h2>开始留意真正重要的事。</h2>
+          <p>在 iPhone 下载 Left，看看剩余时间、期待中的日子，养成想维持的习惯，成为更好的自己。</p>
+        </div>
+        <div class="download-actions">
+          <div class="download-group">
+            <div class="qr-flip bento-cell" tabindex="0" role="button" aria-label="QR code - 点一下看说明">
+              <div class="bento-inner">
+                <div class="bento-face qr-face-front">
+                  <div class="qr-mask"></div>
+                </div>
+                <div class="bento-face bento-face-back">
+                  <p class="qr-face-back-text">在 App Store 扫描或搜寻 <strong>「Left」</strong>。</p>
+                </div>
+              </div>
+            </div>
+            <a class="dl-btn" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-vis-habi-trk-f2a6-e-zh-Hans&amp;mt=8" target="_blank" rel="noopener" aria-label="到 App Store 下载 Left" data-cta="end">
+              <svg class="dl-btn-apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.925-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              下载 iOS 版
+            </a>
+          </div>
+        </div>
+      </section>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="footer-counter-inline"><span id="userCounter">525,000</span> 人正在珍惜每一刻。</span>
+          <span>Left – © <time data-current-year></time> <a href="https://cntxtlabs.co">Cntxt Labs</a></span>
+        </div>
+        <nav class="footer-links" aria-label="页尾">
+          <a href="/zh-Hans/support">支援</a>
+          <a href="/terms">条款</a>
+          <a href="/zh-Hans/privacy">隐私权</a>
+          <a href="/zh-Hans/press">媒体</a>
+          <a href="/zh-Hans/contact">联络</a>
+          <a href="/zh-Hans/tools/">工具</a>
+          <!-- left:footer-extra:start -->
+          <a href="/zh-Hans/blog/">博客</a>
+          <a href="#" data-consent-open>Cookie 设置</a>
+          <!-- left:footer-extra:end -->
+          <!-- left:footer-apps:start -->
+          <style>
+          .apps-menu .lang-switcher__menu { width: min(200px, calc(100vw - 32px)); }
+          .apps-menu .lang-switcher__menu a { display: flex; align-items: center; width: 100%; min-height: 36px; padding: 8px 10px; border-radius: 6px; color: var(--text); font-size: 14px; text-align: left; text-decoration: none; }
+          .apps-menu .lang-switcher__menu a:hover { background: var(--bg-muted); color: var(--text); }
+          </style>
+          <div class="lang-switcher apps-menu" data-apps-menu translate="no">
+            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="true" aria-expanded="false" data-apps-button>Other apps</a>
+            <div class="lang-switcher__menu" hidden data-apps-list>
+              <a href="https://txtpod.app/">txtpod</a>
+              <a href="https://nosnus.app/">NoSnus</a>
+              <a href="https://ftnss.app/">ftnss</a>
+              <a href="https://aussiecamps.app/">AussieCamps</a>
+              <a href="https://campingapp.nz/">KiwiCamping</a>
+              <a href="https://omggg.wtf/levo/">Levo</a>
+            </div>
+          </div>
+          <script>
+          (function () {
+            var root = document.querySelector('[data-apps-menu]');
+            if (!root) return;
+            var trigger = root.querySelector('[data-apps-button]');
+            var menu = root.querySelector('[data-apps-list]');
+            if (!trigger || !menu) return;
+            var LABELS = {"de":"Weitere Apps","es":"Otras apps","es-419":"Otras apps","fr":"Autres apps","hi":"अन्य ऐप्स","id":"Aplikasi lainnya","it":"Altre app","ja":"その他のアプリ","ko":"다른 앱","nl":"Andere apps","pl":"Inne aplikacje","pt":"Outras apps","pt-BR":"Outros apps","ro":"Alte aplicații","ru":"Другие приложения","tr":"Diğer uygulamalar","zh-Hans":"其他应用","zh-Hant":"其他 App"};
+            var label = LABELS[document.documentElement.lang];
+            if (label) trigger.textContent = label;
+            function setOpen(open) {
+              menu.hidden = !open;
+              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+              if (!open) return;
+              // Keep the list on the screen whichever side of the row the item ends up on.
+              menu.style.left = menu.style.right = '';
+              var box = menu.getBoundingClientRect();
+              var width = document.documentElement.clientWidth;
+              if (box.right > width - 8) { menu.style.left = 'auto'; menu.style.right = '0'; }
+              else if (box.left < 8) { menu.style.left = '0'; menu.style.right = 'auto'; }
+            }
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              setOpen(menu.hidden);
+            });
+            document.addEventListener('click', function (event) {
+              if (!root.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') setOpen(false);
+            });
+          })();
+          </script>
+          <!-- left:footer-apps:end -->
+          <!-- i18n:switcher:start -->
+          <div class="lang-switcher" data-lang-switcher>
+            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="listbox" aria-expanded="false" data-lang-switcher-button>
+              <span data-current-language>ZH</span>
+            </a>
+            <div class="lang-switcher__menu" role="listbox" aria-label="Language" hidden data-lang-switcher-menu>
+              <button type="button" role="option" data-lang-option="id" aria-selected="false">Bahasa Indonesia</button>
+              <button type="button" role="option" data-lang-option="de" aria-selected="false">Deutsch</button>
+              <button type="button" role="option" data-lang-option="en" aria-selected="false">English</button>
+              <button type="button" role="option" data-lang-option="es" aria-selected="false">Español (España)</button>
+              <button type="button" role="option" data-lang-option="es-419" aria-selected="false">Español (Latinoamérica)</button>
+              <button type="button" role="option" data-lang-option="fr" aria-selected="false">Français</button>
+              <button type="button" role="option" data-lang-option="it" aria-selected="false">Italiano</button>
+              <button type="button" role="option" data-lang-option="nl" aria-selected="false">Nederlands</button>
+              <button type="button" role="option" data-lang-option="pl" aria-selected="false">Polski</button>
+              <button type="button" role="option" data-lang-option="pt-BR" aria-selected="false">Português (Brasil)</button>
+              <button type="button" role="option" data-lang-option="pt" aria-selected="false">Português (Portugal)</button>
+              <button type="button" role="option" data-lang-option="ro" aria-selected="false">Română</button>
+              <button type="button" role="option" data-lang-option="tr" aria-selected="false">Türkçe</button>
+              <button type="button" role="option" data-lang-option="ru" aria-selected="false">Русский</button>
+              <button type="button" role="option" data-lang-option="hi" aria-selected="false">हिन्दी</button>
+              <button type="button" role="option" data-lang-option="ko" aria-selected="false">한국어</button>
+              <button type="button" role="option" data-lang-option="ja" aria-selected="false">日本語</button>
+              <button type="button" role="option" data-lang-option="zh-Hans" aria-selected="true">简体中文</button>
+              <button type="button" role="option" data-lang-option="zh-Hant" aria-selected="false">繁體中文</button>
+            </div>
+          </div>
+          <script>
+          (function () {
+            var root = document.querySelector('[data-lang-switcher]');
+            if (!root) return;
+            var trigger = root.querySelector('[data-lang-switcher-button]');
+            var menu = root.querySelector('[data-lang-switcher-menu]');
+            var label = root.querySelector('[data-current-language]');
+            var options = Array.prototype.slice.call(root.querySelectorAll('[data-lang-option]'));
+            if (!trigger || !menu || !label || !options.length) return;
+            // Filled per page by scripts/build-i18n.mjs from i18n/locales.json.
+            var LOCALES = {"en":{"name":"English","abbr":"EN"},"id":{"name":"Bahasa Indonesia","abbr":"ID"},"de":{"name":"Deutsch","abbr":"DE"},"hi":{"name":"हिन्दी","abbr":"HI"},"es":{"name":"Español (España)","abbr":"ES"},"es-419":{"name":"Español (Latinoamérica)","abbr":"LAT"},"fr":{"name":"Français","abbr":"FR"},"it":{"name":"Italiano","abbr":"IT"},"nl":{"name":"Nederlands","abbr":"NL"},"pl":{"name":"Polski","abbr":"PL"},"pt":{"name":"Português (Portugal)","abbr":"PT"},"pt-BR":{"name":"Português (Brasil)","abbr":"BR"},"ro":{"name":"Română","abbr":"RO"},"ru":{"name":"Русский","abbr":"RU"},"tr":{"name":"Türkçe","abbr":"TR"},"ko":{"name":"한국어","abbr":"KO"},"ja":{"name":"日本語","abbr":"JA"},"zh-Hans":{"name":"简体中文","abbr":"ZH"},"zh-Hant":{"name":"繁體中文","abbr":"ZH"}};
+            var AVAILABLE = ["en","id","de","hi","es","es-419","fr","it","nl","pl","pt","pt-BR","ro","ru","tr","ko","ja","zh-Hans","zh-Hant"];
+            var SUPPORTED = Object.keys(LOCALES);
+            var m = location.pathname.match(/^\/([a-zA-Z0-9-]+)\//);
+            var current = (m && SUPPORTED.indexOf(m[1]) >= 0) ? m[1] : 'en';
+            var currentLoc = LOCALES[current] || LOCALES.en;
+            label.textContent = currentLoc.abbr || currentLoc.name;
+            options.forEach(function (option) {
+              var selected = option.getAttribute('data-lang-option') === current;
+              option.setAttribute('aria-selected', selected ? 'true' : 'false');
+            });
+            function setOpen(open) {
+              menu.hidden = !open;
+              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              setOpen(menu.hidden);
+            });
+            options.forEach(function (option) {
+              option.addEventListener('click', function () {
+                var v = option.getAttribute('data-lang-option');
+                if (!v) return;
+                setOpen(false);
+                var newLoc = LOCALES[v] || { name: v, abbr: v.toUpperCase() };
+                label.textContent = newLoc.abbr || newLoc.name;
+                options.forEach(function (item) {
+                  item.setAttribute('aria-selected', item === option ? 'true' : 'false');
+                });
+                try { localStorage.setItem('left.lang', v); } catch (e) {}
+                var bare = location.pathname.replace(/^\/([a-zA-Z0-9-]+)\//, function (match, prefix) {
+                  return SUPPORTED.indexOf(prefix) >= 0 ? '/' : match;
+                });
+                // A page that has no version in the chosen language opens that language's home page.
+                var newPath = v === 'en' ? bare : (AVAILABLE.indexOf(v) >= 0 ? '/' + v + bare : '/' + v + '/');
+                location.href = newPath + (v === 'en' || AVAILABLE.indexOf(v) >= 0 ? location.search + location.hash : '');
+              });
+            });
+            document.addEventListener('click', function (event) {
+              if (!root.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') setOpen(false);
+            });
+          })();
+          </script>
+          <!-- i18n:switcher:end -->
+</nav>
+      </div>
+    </div>
+  </footer>
+  <script defer src="/index.js"></script>
+<!-- left:consent:start -->
+<div class="left-consent" id="left-consent" hidden role="region" aria-label="Cookie 同意">
+  <p class="left-consent__text">我们使用 Google Analytics 了解哪些页面对用户有帮助。没有广告，也没有跨站跟踪。</p>
+  <div class="left-consent__actions">
+    <button type="button" class="left-consent__btn left-consent__btn--primary" data-consent-accept>允许分析</button>
+    <button type="button" class="left-consent__btn" data-consent-decline>不用了</button>
+    <a class="left-consent__link" href="/zh-Hans/privacy#website" data-consent-privacy>隐私</a>
+  </div>
+</div>
+<!-- left:consent:end -->
+</body>
+</html>
