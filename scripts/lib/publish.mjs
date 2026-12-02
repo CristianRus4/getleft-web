@@ -5,6 +5,9 @@
 //   releases  "<family>/<locale>" for the hash families (blog, tools, pages). A locale copy of a
 //             hash-family page is published only once its release date has come; a family/locale
 //             with no date is held. The "site" family (home, support, contact) is never scheduled.
+//   translationHold  optional { "from": date, "until": date }. English pages whose own date in
+//             "pages" is on or after "from" publish in English only until "until"; their locale
+//             copies then follow with the next build. Pages that went live before "from" keep theirs.
 //
 // Dates are New Zealand dates (Pacific/Auckland). BUILD_DATE=YYYY-MM-DD overrides today.
 //
@@ -48,13 +51,21 @@ export function loadSchedule() {
   if (cached) return cached;
   const file = path.join(ROOT, SCHEDULE_FILE);
   const raw = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
-  cached = { pages: raw.pages || {}, releases: raw.releases || {} };
+  cached = { pages: raw.pages || {}, releases: raw.releases || {}, hold: raw.translationHold || null };
   return cached;
 }
 
 export function isReleased(family, loc, date = buildDate()) {
   const d = loadSchedule().releases[`${family}/${loc}`];
   return typeof d === 'string' && d <= date;
+}
+
+// True while a new English page's locale copies wait under translationHold.
+export function isTranslationHeld(page, date = buildDate()) {
+  const { hold, pages } = loadSchedule();
+  if (!hold || date >= hold.until) return false;
+  const d = pages[page];
+  return typeof d === 'string' && d >= hold.from;
 }
 
 // English pages whose date has not come yet.
@@ -123,7 +134,7 @@ const localeName = code => ALL_LOCALES.find(l => l.code === code)?.name || code;
 // docs/seo/publish-schedule.md. ready: Map "<family>/<loc>" → pages at or above the coverage threshold.
 // No build date in the file, so it only changes when an item is added, goes live or gains pages.
 export async function writeCalendar(date, ready) {
-  const { pages, releases } = loadSchedule();
+  const { pages, releases, hold } = loadSchedule();
   const rows = [
     ...Object.entries(pages).map(([p, d]) => ({ d, item: `\`${p}\``, type: 'English page' })),
     ...Object.entries(releases).map(([k, d]) => {
@@ -156,6 +167,11 @@ export async function writeCalendar(date, ready) {
     for (const [k, n] of held) lines.push(`| \`${k}\` | ${localeName(k.split('/')[1])} | ${n} |`);
   } else {
     lines.push('None.');
+  }
+  if (hold && date < hold.until) {
+    const waiting = Object.entries(pages).filter(([, d]) => d >= hold.from && d <= date).map(([p]) => p).sort();
+    lines.push('', '## Translation hold', '', `New English pages dated ${hold.from} or later publish in English only until ${hold.until}, so Google crawls the English pages first. Their translations then publish with the next build.`, '');
+    lines.push(waiting.length ? waiting.map(p => `- \`${p}\`: English only until ${hold.until}`).join('\n') : 'No page has gone live under the hold yet.');
   }
   lines.push('', '## Undated pages in `scheduled/`', '', 'These wait until they get a date in `pages`.', '');
   lines.push(undated.length ? undated.map(p => `- \`${SCHEDULED_DIR}/${p}\``).join('\n') : 'None.');

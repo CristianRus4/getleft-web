@@ -24,7 +24,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { ROOT, SITE_ORIGIN, ALL_LOCALES, SOURCE_LOCALE, FAMILIES, listFamilyPages, pageToUrlPath, pageUrl } from './lib/site.mjs';
-import { SCHEDULE_FILE, SCHEDULED_DIR, CALENDAR_FILE, buildDate, isDate, isReleased, loadSchedule, pendingPages, scheduledFiles } from './lib/publish.mjs';
+import { SCHEDULE_FILE, SCHEDULED_DIR, CALENDAR_FILE, buildDate, isDate, isReleased, isTranslationHeld, loadSchedule, pendingPages, scheduledFiles } from './lib/publish.mjs';
 import { englishPages } from './site-inject.mjs';
 import { BLOG_INDEX, listedSlugs, addCards } from './build-blog-list.mjs';
 import { hashValue } from './lib/annotate.mjs';
@@ -39,7 +39,11 @@ const HASH_FAMILIES = new Map(FAMILIES.filter(f => f.mode === 'hash').map(f => [
 
 function checkShape(raw) {
   for (const k of Object.keys(raw)) {
-    if (k !== 'pages' && k !== 'releases' && !k.startsWith('_')) fail(`${SCHEDULE_FILE}: unknown key "${k}" (use "pages" and "releases")`);
+    if (k !== 'pages' && k !== 'releases' && k !== 'translationHold' && !k.startsWith('_')) fail(`${SCHEDULE_FILE}: unknown key "${k}" (use "pages", "releases" and "translationHold")`);
+  }
+  if (raw.translationHold !== undefined) {
+    const h = raw.translationHold;
+    if (!h || !isDate(h.from) || !isDate(h.until) || h.until <= h.from) fail(`${SCHEDULE_FILE}: translationHold must be { "from": "YYYY-MM-DD", "until": "YYYY-MM-DD" } with until after from`);
   }
   for (const [key, d] of Object.entries(raw.releases || {})) {
     const [family, loc, extra] = key.split('/');
@@ -150,6 +154,16 @@ async function checkTree(date) {
           if (!isPage(entry) && !scheduledPaths.has(entry)) fail(`${file}: Related list entry ${entry} is not a page or a scheduled page`);
         }
       }
+    }
+  }
+
+  const sitemap0 = await fs.readFile(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  // Pages under translationHold: English only, no locale copies, no locale sitemap entries.
+  for (const page of Object.keys(loadSchedule().pages)) {
+    if (!isTranslationHeld(page, date)) continue;
+    for (const loc of TARGET_CODES) {
+      if (existsSync(path.join(ROOT, loc, page))) fail(`${loc}/${page} exists but ${page} is under translationHold`);
+      if (sitemap0.includes(`${pageUrl(page, loc)}<`)) fail(`sitemap.xml lists ${pageUrl(page, loc)} but ${page} is under translationHold`);
     }
   }
 

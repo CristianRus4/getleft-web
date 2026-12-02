@@ -27,7 +27,7 @@ import {
   ROOT, SITE_ORIGIN, SOURCE_LOCALE, LOCALES, TARGET_LOCALES, LOCALE_CODES, FAMILIES, HASH_MIN_COVERAGE,
   listFamilyPages, pageToUrlPath, pageUrl, hreflangBlock, lastModified, escapeText, escapeAttr, readJson,
 } from './lib/site.mjs';
-import { buildDate, isReleased, writeCalendar } from './lib/publish.mjs';
+import { buildDate, isReleased, isTranslationHeld, writeCalendar } from './lib/publish.mjs';
 import { queuedFallbacks, renderQueuedFallbacks, QUEUED_ANY_RE } from './lib/queued.mjs';
 import { localizeBlock, h1Inner } from './lib/related.mjs';
 
@@ -132,7 +132,7 @@ async function main() {
       if (ratio >= HASH_MIN_COVERAGE) {
         const key = `${f.id}/${loc.code}`;
         ready.set(key, (ready.get(key) || 0) + 1);
-        if (isReleased(f.id, loc.code, DATE)) set.add(loc.code);
+        if (isReleased(f.id, loc.code, DATE) && !isTranslationHeld(page, DATE)) set.add(loc.code);
       }
       if (done > 0) coverageReport.push(`${loc.code} ${page} ${(ratio * 100).toFixed(0)}%`);
     }
