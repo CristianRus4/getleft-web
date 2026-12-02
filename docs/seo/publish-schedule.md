@@ -179,6 +179,12 @@ Pages translated to at least 90% whose family/locale has no release date yet. Th
 
 None.
 
+## Translation hold
+
+New English pages dated 2026-12-03 or later publish in English only until 2027-01-05, so Google crawls the English pages first. Their translations then publish with the next build.
+
+No page has gone live under the hold yet.
+
 ## Undated pages in `scheduled/`
 
 These wait until they get a date in `pages`.
