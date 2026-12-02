@@ -18,7 +18,9 @@ Source: the Left app repo (`/Users/cristian/Developer/Apps/AppStore/Left-app`, r
   dates (Joint Ahead, Shared Since), custom lifespan, alternative icons, games.
 - Planner can connect Todoist.
 - Requires iOS 26 (iPhone).
-- Apple Watch app (owner confirmed 2026-11-03; superseded the 2026-10-19 "not ready" note). watchOS 26. Source:
+- Apple Watch app (owner confirmed 2026-11-03; superseded the 2026-10-19 "not ready" note). On 2026-12-02 the owner said
+  the watch app is not in a public App Store version yet, but the site may keep saying it exists, including the
+  scheduled Watch posts. watchOS 26. Source:
   `LeftWatch/Views/WatchScreens.swift`, `LeftWatch/App/ContentView.swift`, `Complications/`.
   - Screens: Time Left (year, month, week with week number, day), Ahead countdowns, Habits (log from the watch),
     Streaks, Aims, Planner (Premium), Fasting, Focus.
