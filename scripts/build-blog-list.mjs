@@ -9,8 +9,9 @@
 // Listed: blog/<slug>.html, not under scheduled/ and not the index, without a noindex robots meta,
 // not in UNLISTED, and not dated in the future in i18n/publish-schedule.json.
 // The card is built from the post: h1 (title and image alt), meta description, the
-// "N min read" in its article-meta (or words / 230, rounded up), and
-// /images/blog/<slug>-hero.webp. The release date is the post's date in the publish schedule,
+// "N min read" in its article-meta (or words / 230, rounded up), and its og:image when that is a
+// local /images/ file (many posts reuse another post's hero), else /images/blog/<slug>-hero.webp.
+// The release date is the post's date in the publish schedule,
 // else its JSON-LD datePublished.
 //
 // Locale lists come from this file through scripts/build-i18n.mjs, which keeps a card only where
@@ -63,8 +64,10 @@ export function postCard(slug, html, scheduleDate = null) {
     minutes = Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
   }
   const published = html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
+  const og = html.match(/<meta\s+property="og:image"\s+content="(?:https:\/\/getleft\.app)?(\/images\/[^"?#]+)"/i);
   return {
     slug,
+    image: og ? og[1] : `/images/blog/${slug}-hero.webp`,
     title: plain(h1[1]),
     // Drop the SEO freshness stamp ("Checked 20 October 2026.") so the card reads like the hand-written ones.
     description: plain(desc[1]).replace(/\s*(?:Checked|Updated|Reviewed)\s+\d{1,2}\s+[A-Za-z]+\s+\d{4}\.?\s*$/, ''),
@@ -77,7 +80,7 @@ export function cardHtml(c) {
   const title = escapeText(c.title);
   return [
     `    <a class="blog-card" href="/blog/${c.slug}">`,
-    `      <div class="blog-cover"><img src="/images/blog/${c.slug}-hero.webp" alt="${escapeAttr(c.title)}" width="1200" height="675" loading="lazy" decoding="async" /></div>`,
+    `      <div class="blog-cover"><img src="${c.image || `/images/blog/${c.slug}-hero.webp`}" alt="${escapeAttr(c.title)}" width="1200" height="675" loading="lazy" decoding="async" /></div>`,
     `      <div class="blog-body">`,
     `        <div class="blog-title">${title}</div>`,
     `        <div class="blog-excerpt">${escapeText(c.description)}</div>`,
@@ -113,7 +116,7 @@ export async function missingCards(root = ROOT, date = buildDate(), schedule = l
     if (isNoindex(html)) continue;
     const card = postCard(slug, html, scheduled);
     if (!card) { warnings.push(`${page} has no h1 or meta description, so it gets no card`); continue; }
-    if (!existsSync(path.join(root, 'images', 'blog', `${slug}-hero.webp`))) warnings.push(`${page}: images/blog/${slug}-hero.webp is missing`);
+    if (!existsSync(path.join(root, card.image.slice(1)))) warnings.push(`${page}: ${card.image.slice(1)} is missing`);
     cards.push(card);
   }
   return { indexHtml, cards, warnings };
