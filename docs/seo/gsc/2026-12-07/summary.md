@@ -79,3 +79,49 @@ Search 149/23, Referral 127/13.
 
 Not reachable from the cloud, so not checked: unsplash.com and pexels.com photo credits, omggg.wtf, bedfit.app, x.com,
 drive.google.com, cdn.jsdelivr.net (html2canvas on /web), left-time.app and www.getleft.app.
+
+## Second read on the Mac, 7 Dec (browser signed in to Google and Bing)
+
+App Store Connect's Campaigns page is still not read: the browser is not signed in to Apple.
+
+### GA4 download_click (Reports, Events; not sampled; modelled EEA share not shown)
+
+| Window | Events | Users |
+|---|---|---|
+| 28 days, 9 Nov to 6 Dec | 369 | 342 |
+| 7 days, 30 Nov to 6 Dec | 140 | 136 |
+
+- By placement, 28 days: nav 179, hero 93, float 74, end 16, inline 4, handoff 2, result 1.
+- By content type, 28 days: home 224, landing 120, blog 14, tool 5, support 4, legal 2. Last 7 days: home 113,
+  landing 20, blog 5.
+- By locale, 28 days: en 252, es-419 41, fr 14, ru 13, ja 11, zh-Hans 9, es-ES 5, ko 5, tr 5, de 4.
+- By page: `ga4-download-click-page-28d.tsv` (72 paths). Last 7 days: / 92, /es-419/ 12, /days-since-widget 4,
+  /habit-tracker 4, /days-left-wallpaper 2, then 23 paths with 1 or 2.
+
+### Bing Webmaster Tools (newest day 4 Dec; data starts about 17 Nov)
+
+| Window | Clicks | Impressions | CTR |
+|---|---|---|---|
+| 7 Nov to 4 Dec | 5 | 770 | 0.65% |
+| 30 Nov to 4 Dec | 2 | 310 | 0.65% |
+
+- Top queries, 30 days (impressions, position): left app 11 at 4.6, time left app 8 at 8.0, hours since calculator 6
+  at 9.7, Dutch "days until Ramadan" 9 at about 9, what was 60 days ago 5 at 9.4, how many days until thanksgiving 5
+  at 8.8. 262 queries, none with a click.
+- Top pages, 30 days (clicks / impressions / position): /tools/hours-since-date 0/109/8.0, /tools/what-was-the-date
+  0/76/7.2, /tools/days-since-date 0/72/8.3, /tools/days-until-winter 0/30/8.0, / 0/17/6.5, /tools/time-until-weekend
+  0/17/6.8, /tools/life-expectancy-calculator 1/15/6.7, /tools/fiscal-year-progress-calculator 1/11/6.6,
+  /tools/time-passed-in-year-calculator 1/6.
+- Index: 610 indexed, 0 errors, 1 warning, 269 excluded. 47 backlinks.
+- Sitemap: Success, last crawled 3 Dec, 4.5K URLs, 0 errors.
+- IndexNow: 24.3K URLs submitted since 21 Oct; latest 7 Dec. Per day, 29 Nov to 5 Dec: 425, 634, 349, 154, 306, 363,
+  118.
+- Site Scan: never run.
+
+### Search Console, indexed English pages (full indexed list, report of 30 Nov)
+
+- 696 indexed in all; 145 English (outside the 18 language folders): 62 blog posts plus the /blog/ list, 43 tools,
+  21 support pages, 17 other root pages, the home page.
+- English sitemap on 7 Dec: 244 URLs, 105 of them blog posts.
+- By language folder: de 43, es 42, es-419 40, fr 35, id 34, ja 34, zh-Hant 32, hi 31, ko 31, nl 29, zh-Hans 29, pl 28,
+  it 27, ro 27, ru 27, tr 25, pt 24, pt-BR 13.

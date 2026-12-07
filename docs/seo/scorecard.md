@@ -26,9 +26,11 @@ How each measure is read:
 | CTR / average position | 2.5% / 27.9 | 4.6% / 18.9 | (watch) | (watch) | |
 | Non-brand clicks, 28 days | about 0 | about 1 | ≥ 10 | ≥ 50 | 25 / 80 |
 | Pages indexed (all languages) | 441 | 696 (report of 30 Nov) | ≥ 850 | ≥ 1,400 | |
-| English blog posts indexed | 0 of 48 | 32 of 100 (2 Dec; not read 7 Dec) | ≥ 50 | ≥ 80 | 45 / 65 of 93 |
+| English pages indexed (of the English sitemap) | n/a | 145 of 244 (report of 30 Nov) | ≥ 175 | ≥ 220 | |
+| English blog posts indexed | 0 of 48 | 62 of 105 (report of 30 Nov) | ≥ 75 | ≥ 95 | 45 / 65 of 93 |
 | Web Referrer downloads, 28 days | 316 (to 14 Oct) | 356 (4 Nov to 1 Dec) | ≥ 380 | ≥ 550 | 550 / 650 |
 | Web Referrer downloads, latest 7 days | about 59 (14 to 20 Oct) | 72 (25 Nov to 1 Dec) | ≥ 95 | ≥ 140 | |
+| App Store clicks on the site (GA4 download_click), 28 days | n/a (GA4 started 21 Oct) | 369 (9 Nov to 6 Dec; 684 for 21 Oct to 17 Nov) | (watch) | (watch) | |
 | Campaign-tagged downloads, about 30 days | 0 (tokens not live) | not read 7 Dec; last 307 (18 Oct to 16 Nov) | ≥ 200 | ≥ 300 | |
 
 Why these targets:
@@ -36,7 +38,7 @@ Why these targets:
 - **Search.** 28-day clicks went 65 (to 8 Nov), 85 (18 Nov), 100 (26 Nov), 106 (2 Dec) and 86 now, almost all of
   them brand. Impressions are up (1,360 to 1,865) but the new ones sit low (position 19 on average, 31 in the last
   week). The 30-day targets lean on the New Year countdown season and the English-first indexing push (translations
-  paused to 5 Jan). The 90-day targets assume the blog gets past 80 indexed English posts and starts to earn non-brand
+  paused to 5 Jan). The 90-day targets assume the blog gets past 95 indexed English posts and starts to earn non-brand
   clicks. Both sit well below the 18 Nov recalibration (450 clicks and 12,000 impressions by 17 Jan), which this trend
   will not reach.
 - **Installs.** Web Referrer downloads peaked at 166 and 172 a week around the domain move (21 Oct to 3 Nov), fell to
@@ -44,7 +46,9 @@ Why these targets:
   steady 95 a week (New Year resolutions usually lift time and habit apps); the 90-day target is the 18 Nov level of
   about 550 a month.
 - **Indexing.** Indexed pages grew from 611 (18 Nov) to 696 (30 Nov), about 50 a week; 850 by 5 Jan needs that pace
-  to hold. English blog posts went from 23 to 32 in two weeks.
+  to hold. English blog posts: 62 of 105 are indexed, counted from the full indexed list on 7 Dec. The 2 Dec report's
+  "32 of 100" was counted another way and is not comparable. The CNTXT-880 blog targets (45 by 18 Dec, 65 by 17 Jan)
+  are already met or nearly met, so the targets here ask for most of the remaining English posts.
 
 Changing a target needs Cristian's yes. The weekly check proposes a change when a target is clearly beaten or out of
 reach.
@@ -58,5 +62,5 @@ used Apple's analytics report for downloads, the figure is left out because it i
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 18 Nov | GSC 19 Oct to 15 Nov; App Store 16 Oct to 12 Nov | 85 | 1,830 | 4.6% | 12.1 | about 2 | 611 / 23 | 550 | n/a | 307 (to 16 Nov) | 30-day review |
 | 26 Nov | GSC 27 Oct to 23 Nov; App Store 25 Oct to 21 Nov | 100 | 1,950 | 5.1% | 10.6 | about 1 | 616 / n/a | 513 | n/a | n/a | Early read |
-| 2 Dec | GSC 3 to 30 Nov | 106 | 1,810 | 5.8% | 12.3 | about 1 | n/a / 32 | n/a | n/a | n/a | 3 roundups refreshed; home reverted |
-| 7 Dec | GSC 9 Nov to 6 Dec; App Store 4 Nov to 1 Dec | 86 | 1,865 | 4.6% | 18.9 | about 1 | 696 / np | 356 | 72 | np | Starting point. Home position slipping (7 days: 25.7, was 18.6). 12 broken blog-list images fixed |
+| 2 Dec | GSC 3 to 30 Nov | 106 | 1,810 | 5.8% | 12.3 | about 1 | n/a / 32 (other method) | n/a | n/a | n/a | 3 roundups refreshed; home reverted |
+| 7 Dec | GSC 9 Nov to 6 Dec; App Store 4 Nov to 1 Dec | 86 | 1,865 | 4.6% | 18.9 | about 1 | 696 / 62 | 356 | 72 | np (Apple sign-in) | Starting point. download_click 369. Bing 5 clicks, 770 impressions (7 Nov to 4 Dec). Home position slipping (7 days: 25.7, was 18.6). 12 broken blog-list images fixed |
