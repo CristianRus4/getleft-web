@@ -151,7 +151,7 @@
           <button id="shareBtn" aria-label="Share snapshot" class="action-btn"><span class="material-symbols-outlined" aria-hidden="true">share</span></button>
         </div>
         <div class="actions-tail">
-          <button id="appBtn" class="action-btn btn-filled btn-standalone">Get the app</button>
+          <a id="appBtn" class="action-btn btn-filled btn-standalone" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-web-h-en&amp;mt=8" data-cta="hero" target="_blank" rel="noopener">Get the app</a>
         </div>
       </div>
       <div id="bdayPanel" class="bday-panel">
@@ -1159,7 +1159,6 @@
 
         // On Android, intercept the Get app link and guide install
         try {
-          const APP_URL = 'https://apps.apple.com/us/app/left-widgets-for-time-left/id6740155884';
           const isAndroid = /Android/i.test(navigator.userAgent || '');
           if (isAndroid && appBtn) {
             appBtn.addEventListener('click', async (e) => {
@@ -1176,9 +1175,8 @@
                 alert('To install Left:\n\n1) Open the browser menu (⋮).\n2) Tap "Install app" or "Add to Home screen".\n3) Follow the prompts to add it to your home screen.\n\nTip: In Samsung Internet, open the ≡ menu and choose "Add page to" → "Home screen".');
               } catch(_) {}
             });
-          } else if (appBtn) {
-            appBtn.addEventListener('click', () => { try { window.open(APP_URL, '_blank', 'noopener'); } catch(_) {} });
           }
+          // Elsewhere #appBtn is a plain App Store link (tagged with a campaign token and counted as download_click).
         } catch(_) {}
 
         // Load persisted theme/symbol
