@@ -2,58 +2,61 @@
 
 The score is installs from the website, not traffic. One row per weekly check (Monday, New Zealand date).
 Started 7 Dec 2026 by the weekly check. The 19 Oct baseline and the CNTXT-880 targets are not changed here;
-this file adds a second starting point and targets counted from it.
+this file adds a second starting point (7 Dec) and targets counted from it.
 
 How each measure is read:
 
 - **Search clicks, impressions, CTR, position:** Search Console, `sc-domain:getleft.app`, last 28 days.
-- **Indexed pages:** Search Console page indexing report (all languages), plus English sitemap pages and English blog
-  posts in Google's indexed list (which lags URL Inspection).
-- **Web Referrer downloads, 28 days:** the Mac tool's "Web Referrer" first-time downloads (Elevate or asc CLI).
-  Apple's analytics report counts web-referred downloads differently and higher, so its weekly figure is kept in a
-  separate column; compare trends, not totals.
+- **Non-brand clicks:** clicks on queries that don't name Left (left app, leftapp, getleft, left widget...).
+- **Indexed pages:** Search Console page indexing report, all languages. English blog posts indexed: Google's indexed
+  list filtered to `/blog/` English URLs (it lags URL Inspection).
+- **Web Referrer downloads:** first-time downloads with source type Web referrer, from the Mac tool (Elevate), 28 days
+  and per 7-day block. Apple lags 4 to 6 days, so the window ends earlier than the Search Console one. Apple's
+  analytics report (used in the 2 Dec report) counts web-referred downloads differently and higher; don't mix them.
 - **Campaign-tagged downloads:** App Store Connect, Analytics, Acquisition, Campaigns, the `w-…` tokens in
-  `docs/seo/campaign-tokens.tsv`, 28 to 30 days. Apple hides tokens under 5 downloads.
+  `docs/seo/campaign-tokens.tsv`, about 30 days. Apple hides each token under 5 downloads. The Detailed reports that
+  Elevate reads drop every row under 5 users, so they show almost nothing; read the Campaigns page.
 
 ## Starting points and targets
 
-| Measure | Baseline 19 Oct (CNTXT-880) | Starting point, 7 Dec (latest reading: 2 Dec) | Target 5 Jan 2027 (30 days) | Target 7 Mar 2027 (90 days) | For reference: CNTXT-880 targets, 18 Dec / 17 Jan |
+| Measure | Baseline 19 Oct (CNTXT-880) | Starting point 7 Dec | Target 5 Jan 2027 (30 days) | Target 7 Mar 2027 (90 days) | For reference: CNTXT-880 targets, 18 Dec / 17 Jan |
 |---|---|---|---|---|---|
-| Search clicks, 28 days | 8 (3 months) | 106 (3 to 30 Nov) | ≥ 160 | ≥ 400 | 200 / 450 |
-| Impressions, 28 days | 316 (3 months) | 1,810 | ≥ 3,500 | ≥ 10,000 | 5,000 / 12,000 |
-| CTR / average position | 2.5% / 27.9 | 5.8% / 12.3 | (watch) | (watch) | |
-| Non-brand clicks, 28 days | about 0 | about 1 | ≥ 10 | ≥ 60 | 25 / 80 |
-| Pages indexed (all languages) | 441 | 616 (26 Nov) | ≥ 800 | ≥ 1,500 | |
-| English pages indexed (of the English sitemap) | n/a | 116 of 239 | ≥ 150 | ≥ 200 | |
-| English blog posts indexed | 0 of 48 | 32 of 100 | ≥ 50 | ≥ 80 | 45 / 65 of 93 |
-| Web Referrer downloads, 28 days (Mac tool) | 316 (to 14 Oct) | 513 (25 Oct to 21 Nov, read 26 Nov) | ≥ 450 | ≥ 650 | 550 / 650 |
-| Web-referred downloads per week (Apple analytics report) | n/a | 112 (week of 22 Nov) | ≥ 120 a week (average of 4 weeks) | ≥ 160 a week | |
-| Campaign-tagged downloads, about 30 days | 0 (tokens not live) | 307 (18 Oct to 16 Nov) | ≥ 200 | ≥ 300 | |
+| Search clicks, 28 days | 8 (3 months) | 86 (9 Nov to 6 Dec) | ≥ 120 | ≥ 300 | 200 / 450 |
+| Impressions, 28 days | 316 (3 months) | 1,865 | ≥ 3,000 | ≥ 8,000 | 5,000 / 12,000 |
+| CTR / average position | 2.5% / 27.9 | 4.6% / 18.9 | (watch) | (watch) | |
+| Non-brand clicks, 28 days | about 0 | about 1 | ≥ 10 | ≥ 50 | 25 / 80 |
+| Pages indexed (all languages) | 441 | 696 (report of 30 Nov) | ≥ 850 | ≥ 1,400 | |
+| English blog posts indexed | 0 of 48 | 32 of 100 (2 Dec; not read 7 Dec) | ≥ 50 | ≥ 80 | 45 / 65 of 93 |
+| Web Referrer downloads, 28 days | 316 (to 14 Oct) | 356 (4 Nov to 1 Dec) | ≥ 380 | ≥ 550 | 550 / 650 |
+| Web Referrer downloads, latest 7 days | about 59 (14 to 20 Oct) | 72 (25 Nov to 1 Dec) | ≥ 95 | ≥ 140 | |
+| Campaign-tagged downloads, about 30 days | 0 (tokens not live) | not read 7 Dec; last 307 (18 Oct to 16 Nov) | ≥ 200 | ≥ 300 | |
 
 Why these targets:
 
-- **Search.** Clicks went 85 (18 Nov), 100 (26 Nov), 106 (2 Dec): about +5% a fortnight, almost all brand.
-  Impressions have been flat at 1,800 to 1,950. The 30-day targets assume the New Year countdown season (late Dec,
-  early Jan) and the English-first indexing push (translations paused to 5 Jan) add impressions to tools and posts.
-  The 90-day targets assume the blog gets past 80 indexed English posts and begins to earn non-brand clicks. Both are
-  below the 2026-11-18 recalibration (450 clicks and 12k impressions by 17 Jan), which the current trend will not
-  reach.
-- **Installs.** Web downloads fell for four weeks (Apple analytics: 290, 214, 148, 112 a week from 1 Nov), partly
-  app-wide (all downloads −32%). The 30-day target asks to stop the fall; the 90-day target returns to the 17 Jan
-  CNTXT-880 level of 650.
-- **Indexing.** English blog posts indexed went from 23 (18 Nov) to 32 (2 Dec), about 4 to 5 a week. 50 by 5 Jan
-  needs that pace to hold.
+- **Search.** 28-day clicks went 65 (to 8 Nov), 85 (18 Nov), 100 (26 Nov), 106 (2 Dec) and 86 now, almost all of
+  them brand. Impressions are up (1,360 to 1,865) but the new ones sit low (position 19 on average, 31 in the last
+  week). The 30-day targets lean on the New Year countdown season and the English-first indexing push (translations
+  paused to 5 Jan). The 90-day targets assume the blog gets past 80 indexed English posts and starts to earn non-brand
+  clicks. Both sit well below the 18 Nov recalibration (450 clicks and 12,000 impressions by 17 Jan), which this trend
+  will not reach.
+- **Installs.** Web Referrer downloads peaked at 166 and 172 a week around the domain move (21 Oct to 3 Nov), fell to
+  65, and came back to 72 in the last week. Before the move they ran 55 to 116 a week. The 30-day target asks for a
+  steady 95 a week (New Year resolutions usually lift time and habit apps); the 90-day target is the 18 Nov level of
+  about 550 a month.
+- **Indexing.** Indexed pages grew from 611 (18 Nov) to 696 (30 Nov), about 50 a week; 850 by 5 Jan needs that pace
+  to hold. English blog posts went from 23 to 32 in two weeks.
 
 Changing a target needs Cristian's yes. The weekly check proposes a change when a target is clearly beaten or out of
 reach.
 
 ## Weekly rows
 
-"np" means not pulled that week (the Mac or its browser could not be reached); it is never a zero.
+"np" means not pulled that week; it is never a zero. Rows before 7 Dec are copied from earlier reports; where they
+used Apple's analytics report for downloads, the figure is left out because it is a different measure.
 
-| Check | Data window | Clicks 28d | Impr. 28d | CTR | Pos. | Non-brand clicks | Indexed (all / EN pages / EN blog) | Web Referrer 28d (Mac tool) | Web per week (Apple) | Campaign-tagged | Notes |
+| Check | Windows | Clicks 28d | Impr. 28d | CTR | Pos. | Non-brand clicks | Indexed (all / EN blog) | Web Referrer 28d | Web Referrer 7d | Campaign-tagged | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 18 Nov | GSC 19 Oct to 15 Nov; App Store 16 Oct to 12 Nov | 85 | 1,830 | 4.6% | 12.1 | about 2 | 611 / n/a / 23 | 550 | n/a | 307 (to 16 Nov) | 30-day review |
-| 26 Nov | GSC 27 Oct to 23 Nov; App Store 25 Oct to 21 Nov | 100 | 1,950 | 5.1% | 10.6 | about 1 | 616 / n/a / n/a | 513 | n/a | 8 above threshold | Early read |
-| 2 Dec | GSC 3 to 30 Nov; App Store to 30 Nov | 106 | 1,810 | 5.8% | 12.3 | about 1 | n/a / 116 of 239 / 32 of 100 | n/a | 112 (22 Nov) | 16 above threshold | 3 roundups refreshed; home reverted |
-| 7 Dec | not pulled (Mac not reached) | np | np | np | np | np | np | np | np | np | Sitemap 4,528 URLs all 200; 12 broken blog-list images fixed |
+| 18 Nov | GSC 19 Oct to 15 Nov; App Store 16 Oct to 12 Nov | 85 | 1,830 | 4.6% | 12.1 | about 2 | 611 / 23 | 550 | n/a | 307 (to 16 Nov) | 30-day review |
+| 26 Nov | GSC 27 Oct to 23 Nov; App Store 25 Oct to 21 Nov | 100 | 1,950 | 5.1% | 10.6 | about 1 | 616 / n/a | 513 | n/a | n/a | Early read |
+| 2 Dec | GSC 3 to 30 Nov | 106 | 1,810 | 5.8% | 12.3 | about 1 | n/a / 32 | n/a | n/a | n/a | 3 roundups refreshed; home reverted |
+| 7 Dec | GSC 9 Nov to 6 Dec; App Store 4 Nov to 1 Dec | 86 | 1,865 | 4.6% | 18.9 | about 1 | 696 / np | 356 | 72 | np | Starting point. Home position slipping (7 days: 25.7, was 18.6). 12 broken blog-list images fixed |
