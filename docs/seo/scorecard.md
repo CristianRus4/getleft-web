@@ -50,6 +50,10 @@ Why these targets:
   "32 of 100" was counted another way and is not comparable. The CNTXT-880 blog targets (45 by 18 Dec, 65 by 17 Jan)
   are already met or nearly met, so the targets here ask for most of the remaining English posts.
 
+**Approved by Cristian on 7 Dec 2026:** these targets replace the CNTXT-880 targets for 17 Jan. The 18 Dec review
+still records the 18 Dec targets (met: English blog posts indexed; missed: clicks, impressions, non-brand clicks, web
+downloads).
+
 Changing a target needs Cristian's yes. The weekly check proposes a change when a target is clearly beaten or out of
 reach.
 
