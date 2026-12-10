@@ -22,7 +22,7 @@ The app brings these surfaces together:
 - Habits & Streaks: help users become a better version of themselves through routines, completions, and streaks that stay visible.
 - Ahead: gives users dates to look forward to, count down to, and share with friends.
 - Planner: brings the day together with habits, streaks, calendar events, reminders, weather, sleep, workouts, and a weekly agenda.
-- More to explore: Boards, Friends, You, Time Between, Games, Live Activities, templates, alternate icons, and other time-related tools.
+- More to explore: Friends, Left Wallpaper, You, Time Between, Games, Live Activities, templates, alternate icons, and other time-related tools.
 
 ## What Left Should Transmit
 
@@ -53,7 +53,7 @@ The homepage should prioritise the product in this order:
 2. Habits & Streaks.
 3. Ahead.
 4. Planner.
-5. Secondary features: Boards, Friends, You, Time Between, Games, Live Activities, templates, customization.
+5. Secondary features: Friends, Wallpaper, You, Time Between, Games, Live Activities, templates, customization.
 
 Reasoning:
 
@@ -244,17 +244,16 @@ Draft copy:
 
 > Share a countdown, habit, or streak with the right person. Keep each other moving without turning it into a feed.
 
-### Boards
+### Left Wallpaper
 
 Public angle:
 
-- Build your own Lock Screen and Home Screen widgets from Left's pieces: time left, calendar, events, reminders, habits, streaks, Aims, countdowns and notes.
-- Lock Screen Boards update daily through Apple Shortcuts (Get Board action); widget Boards update by themselves.
-- Part of Left Premium.
+- Extends the time-left grid to the Lock Screen wallpaper.
+- Updates automatically through Apple Shortcuts.
 
 Draft copy:
 
-> Build your own Lock Screen and widgets from your events, habits, countdowns and notes. They update by themselves every day.
+> Turn your time-left grid into a Lock Screen wallpaper that updates as the days pass.
 
 ### You
 
@@ -305,7 +304,7 @@ Recommended public structure:
 1. Hero: make every moment count by seeing the time left.
 2. Three-word framework: Notice. Act. Become.
 3. Core features in priority order: Time Left, Habits & Streaks, Ahead, Planner.
-4. More to explore: Boards, friends, You, Time Between, games, Live Activities, templates, and customization.
+4. More to explore: friends, wallpaper, You, Time Between, games, Live Activities, templates, and customization.
 5. Manifesto quote: limited time, moments that matter, better self.
 6. Templates: starter habits, streaks, and countdowns.
 7. Social proof or photo section if the assets are strong.
@@ -503,13 +502,13 @@ H2:
 
 Intro:
 
-> Build your own Lock Screen and widgets with Boards, share progress with friends, calculate dates, and explore the smaller tools inside Left.
+> Share progress with friends, turn time into a wallpaper, calculate dates, and explore the smaller tools inside Left.
 
 Bento items:
 
 - `20+ widgets`: Home Screen, Lock Screen, StandBy, and iPad widgets for time left, habits, streaks, countdowns, Planner, You, notes, and more.
 - `Friends`: Share countdowns, habits, and streaks with the right people. Send kudos, encouragement, and congratulations to keep your friends accountable.
-- `Boards`: Build your own Lock Screen and widgets from your events, habits, countdowns and notes. They update by themselves every day.
+- `Left Wallpaper`: Turn your time-left grid into a Lock Screen wallpaper that updates automatically through Apple Shortcuts.
 - `Live Activities`: Get a persistent four-hour reminder for unfinished habits near the end of the day, or follow a final countdown or habit progress from the Lock Screen and Dynamic Island.
 - `Time Between`: Calculate the exact distance between any two dates or times.
 - `You`: See life progress, age, habits, countdowns, and personal time patterns in one profile view.
@@ -566,7 +565,7 @@ Intro:
 Questions:
 
 1. `Is Left free?`
-   `Yes. Time Left, over 20 widgets, You, Friends, Time Between, games, and other core tools are free forever. Left Premium unlocks deeper ways to track habits, streaks, special dates, and your day.`
+   `Yes. Time Left, over 20 widgets, You, Wallpaper, Friends, Time Between, games, and other core tools are free forever. Left Premium unlocks deeper ways to track habits, streaks, special dates, and your day.`
 
 2. `How does Left Premium work?`
    `Left Premium is available as a subscription for as long as you want to use it, or as a lifetime purchase that unlocks the app forever. Prices are shown in the app before you buy.`

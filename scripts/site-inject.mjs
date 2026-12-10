@@ -23,8 +23,6 @@ const NOINDEX = new Set([
   'support/mood-tracker-in-left.html',
   'support/world-mood-globe.html',
   'support/apple-watch-app.html',
-  // Replaced by Boards (support/board-shortcut.html); kept for people who still use the wallpaper tool.
-  'support/wallpaper-shortcut.html',
   'blog/left-apple-watch-app.html',
 ]);
 

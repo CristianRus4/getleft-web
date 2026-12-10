@@ -82,7 +82,8 @@ Some words must remain in English because they are brand names, product feature 
 - `You`
 - `Time Between`
 - `Friends`
-- `Boards` / `Board` (match the app's per-language decision in its terminology list; some languages may translate it)
+- `Left Wallpaper`
+- `Boards` / `Board` (match the app's per-language decision in its terminology list)
 - `Live Activities`
 - `Since` (also `Shared Since`, `Joint Ahead`)
 - `Left Time`
