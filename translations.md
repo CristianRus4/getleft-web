@@ -83,7 +83,7 @@ Some words must remain in English because they are brand names, product feature 
 - `Time Between`
 - `Friends`
 - `Left Wallpaper`
-- `Boards` / `Board` (match the app's per-language decision in its terminology list)
+- `Boards` / `Board` (match the app's per-language decision in its terminology list). Website uses the app's existing "Boards" layout term: de Tafel/Tafeln, es and es-419 Tablero/Tableros, fr Tableau/Tableaux, it Bacheca/Bacheche, nl Bord/Borden, pl Tablica/Tablice, pt and pt-BR Quadro/Quadros, ro Panou/Panouri, ru Доска/Доски, tr Pano/Panolar, id Papan, hi बोर्ड, ja ボード, ko 보드, zh-Hans and zh-Hant 看板. "Get Board" action: de Tafel abrufen, es Obtener Tablero, fr Obtenir le tableau, it Ottieni Bacheca, nl Haal Bord op, pl Pobierz Tablicę, pt Obter quadro, pt-BR Obter Quadro, ro Obține panoul, ru Получить Доску, tr Panoyu Al, id Dapatkan Papan, hi बोर्ड प्राप्त करें, ja ボードを取得, ko 보드 가져오기, zh-Hans 获取看板, zh-Hant 取得看板. Update the website if the app picks different names.
 - `Live Activities`
 - `Since` (also `Shared Since`, `Joint Ahead`)
 - `Left Time`
