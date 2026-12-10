@@ -382,15 +382,16 @@ const SUPPORT_TOC_MARK_END = '<!-- i18n:support-toc:end -->';
 const SUPPORT_REL_MARK_START = '<!-- i18n:support-related:start -->';
 const SUPPORT_REL_MARK_END = '<!-- i18n:support-related:end -->';
 // Not shipped yet (Mood hidden in production, Apple Watch planned): not offered as related reading.
-const UNLISTED_SUPPORT = new Set(['mood_tracker_in_left', 'world_mood_globe', 'apple_watch_app']);
+// The wallpaper shortcut stays reachable for people who still use the wallpaper tool, but Boards replaced it on the site.
+const UNLISTED_SUPPORT = new Set(['mood_tracker_in_left', 'world_mood_globe', 'apple_watch_app', 'wallpaper_shortcut']);
 // Related guides per article: 4 to 5 topical links instead of the whole list (the full list lives on /support).
 // An article without an entry here still gets every listed guide.
 const SUPPORT_RELATED = {
   widget_iphone_home_screen: ['widget_iphone_lock_screen', 'widget_iphone_standby', 'edit_or_remove_widget_iphone', 'widget_transparent_iphone', 'choose_your_tools'],
-  widget_iphone_lock_screen: ['widget_iphone_home_screen', 'widget_iphone_standby', 'edit_or_remove_widget_iphone', 'focus_modes_with_left', 'wallpaper_shortcut'],
+  widget_iphone_lock_screen: ['widget_iphone_home_screen', 'widget_iphone_standby', 'edit_or_remove_widget_iphone', 'focus_modes_with_left', 'board_shortcut'],
   widget_iphone_standby: ['widget_iphone_home_screen', 'widget_iphone_lock_screen', 'edit_or_remove_widget_iphone', 'widget_transparent_iphone'],
   edit_or_remove_widget_iphone: ['widget_iphone_home_screen', 'widget_iphone_lock_screen', 'widget_iphone_standby', 'widget_transparent_iphone'],
-  widget_transparent_iphone: ['widget_iphone_home_screen', 'edit_or_remove_widget_iphone', 'widget_iphone_lock_screen', 'wallpaper_shortcut'],
+  widget_transparent_iphone: ['widget_iphone_home_screen', 'edit_or_remove_widget_iphone', 'widget_iphone_lock_screen', 'boards'],
   widget_ipad_home_screen: ['widget_ipad_lock_screen', 'widget_iphone_home_screen', 'edit_or_remove_widget_iphone', 'widget_iphone_standby'],
   widget_ipad_lock_screen: ['widget_ipad_home_screen', 'widget_iphone_lock_screen', 'edit_or_remove_widget_iphone'],
   widget_mac_desktop: ['widget_mac_notification_center', 'widget_iphone_home_screen', 'edit_or_remove_widget_iphone'],
@@ -405,9 +406,11 @@ const SUPPORT_RELATED = {
   fasting_in_left: ['apple_health_automatic_tracking', 'choose_your_tools', 'widget_iphone_lock_screen', 'focus_timer_in_left'],
   focus_timer_in_left: ['focus_modes_with_left', 'fasting_in_left', 'widget_iphone_lock_screen', 'choose_your_tools'],
   focus_modes_with_left: ['focus_timer_in_left', 'widget_iphone_lock_screen', 'widget_iphone_home_screen', 'left_shortcuts'],
-  wallpaper_shortcut: ['left_shortcuts', 'widget_iphone_lock_screen', 'widget_transparent_iphone', 'iphone_action_button_left'],
-  left_shortcuts: ['wallpaper_shortcut', 'iphone_action_button_left', 'focus_modes_with_left', 'choose_your_tools'],
-  iphone_action_button_left: ['left_shortcuts', 'wallpaper_shortcut', 'widget_iphone_home_screen', 'choose_your_tools'],
+  wallpaper_shortcut: ['board_shortcut', 'boards', 'left_shortcuts', 'widget_iphone_lock_screen'],
+  board_shortcut: ['boards', 'left_shortcuts', 'widget_iphone_lock_screen', 'iphone_action_button_left'],
+  boards: ['board_shortcut', 'widget_iphone_home_screen', 'widget_iphone_lock_screen', 'choose_your_tools', 'streaks_vs_habits'],
+  left_shortcuts: ['board_shortcut', 'iphone_action_button_left', 'focus_modes_with_left', 'choose_your_tools'],
+  iphone_action_button_left: ['left_shortcuts', 'board_shortcut', 'widget_iphone_home_screen', 'choose_your_tools'],
   set_up_your_lifespan: ['choose_your_tools', 'widget_iphone_home_screen', 'aims_in_left', 'streaks_vs_habits'],
   choose_your_tools: ['widget_iphone_home_screen', 'streaks_vs_habits', 'aims_in_left', 'organise_ahead_since', 'set_up_your_lifespan'],
   restore_purchases: ['account_and_sync', 'choose_your_tools', 'add_friends'],

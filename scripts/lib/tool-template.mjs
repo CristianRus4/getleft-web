@@ -47,7 +47,8 @@ const BLOG = {
 const SUPPORT = {
   'widget-iphone-lock-screen': 'Add a Left widget to your Lock Screen',
   'widget-iphone-home-screen': 'Add a Left widget to your Home Screen',
-  'wallpaper-shortcut': 'Set up the Left Wallpaper shortcut',
+  'board-shortcut': 'Set up a Lock Screen Board',
+  'boards': 'Build your own Lock Screen with Boards',
   'organise-ahead-since': 'Organise your dates in Ahead and Since',
   'joint-ahead-dates': 'Share a countdown with Joint Ahead dates',
   'streaks-vs-habits': 'Streaks or habits: which to use',
@@ -86,7 +87,7 @@ const FAMILIES = {
     links: { blog: 'best-days-since-apps-iphone', support: 'streaks-vs-habits', landing: 'days-since-widget' },
   },
   life: {
-    end: ['See your life in weeks.', 'Left draws your life as a grid from your birthday, with Life widgets for your Home Screen, Lock Screen and Apple Watch and a wallpaper that updates itself.'],
+    end: ['See your life in weeks.', 'Left draws your life as a grid from your birthday, with Life widgets for your Home Screen, Lock Screen and Apple Watch, and a Lock Screen Board that updates itself.'],
     links: { blog: 'best-life-calendar-apps-iphone', support: 'set-up-your-lifespan', landing: 'life-calendar' },
   },
   day: {

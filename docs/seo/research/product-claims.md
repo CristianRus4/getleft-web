@@ -12,8 +12,15 @@ Source: the Left app repo (`/Users/cristian/Developer/Apps/AppStore/Left-app`, r
 - Widgets (free): Home Screen and Lock Screen widgets, StandBy through system widgets. Say "dozens of widgets"
   or "35+ widgets and Live Activities" (29 widget kinds + 6 Live Activities). The home page's existing "20+" stays.
 - Live Activities for habits, countdowns, fasting and focus.
-- Left Wallpaper through the Shortcuts app (a lock screen wallpaper that updates itself). Free.
-- Siri, Shortcuts and App Intents for habits, streaks, Aims, Ahead and the wallpaper.
+- Boards (from the Boards release, December 2026; plan in the project files, BOARDS_BUILD_PLAN.md): build your own
+  Lock Screen and Home Screen widgets from Left's pieces (time left, calendar, events, timeline, reminders, Todoist,
+  habits, streaks, Aims, countdowns, notes) on a colour, gradient, pattern or photo background. Lock Screen Boards
+  update once a day through a Shortcuts automation with Left's **Get Board** action; widget Boards (medium, large,
+  extra large, extra large portrait) update by themselves. 16 Lock Screen and 14 widget templates. **Left Premium**;
+  without it Boards open in sample mode. Local to the device, no sync. Nothing that changes more often than daily.
+- The older wallpaper tool still exists in the app, but the site no longer describes it: point to Boards instead,
+  and do not call anything free that used to rely on "Left Wallpaper is free".
+- Siri, Shortcuts and App Intents for habits, streaks, Aims, Ahead and Boards (Get Board).
 - Paid (Left Premium): Planner (Premium level), fasting, Apple Health automatic tracking, friends and shared
   dates (Joint Ahead, Shared Since), custom lifespan, alternative icons, games.
 - Planner can connect Todoist.
@@ -52,5 +59,5 @@ Source: the Left app repo (`/Users/cristian/Developer/Apps/AppStore/Left-app`, r
 ## Brand and terms
 
 - The product name is always **Left** (never translated, Latin script). Plan name: Left Premium.
-- Feature names: Time Left, Ahead, Since, Habits, Streaks, Aims, Planner, Wallpaper, Friends.
+- Feature names: Time Left, Ahead, Since, Habits, Streaks, Aims, Planner, Boards (one Board, many Boards), Friends.
 - Glossary per locale: `docs/translation.config.json`.

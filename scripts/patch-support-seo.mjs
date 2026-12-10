@@ -99,6 +99,18 @@ const META = {
     og_title: 'How to set up the Left Wallpaper shortcut',
     og_description: 'Set up the Left Wallpaper shortcut so your Lock Screen updates itself daily.',
   },
+  board_shortcut: {
+    title: 'Set Up a Lock Screen Board With Shortcuts | Left',
+    description: "Step-by-step guide to setting up Left's Get Board action and a daily Shortcuts automation, so your Lock Screen Board updates itself every day.",
+    og_title: 'Set up a Lock Screen Board with Shortcuts',
+    og_description: 'Use the Get Board action and a daily automation so your Lock Screen Board updates itself.',
+  },
+  boards: {
+    title: 'Boards in Left: Build Your Own Lock Screen and Widgets | Left',
+    description: 'How Boards work in Left: choose a format, start from a template, add time left, events, habits and countdowns, pick a background, and keep your Lock Screen and widgets up to date.',
+    og_title: 'Boards: build your own Lock Screen and widgets',
+    og_description: 'Build your own Lock Screen and widgets in Left from your events, habits, countdowns and notes.',
+  },
   widget_ipad_home_screen: {
     title: 'How to Add a Widget to Your iPad Home Screen | Left',
     description: 'Step-by-step guide to adding a widget to your iPad Home Screen. Display Left countdowns and progress widgets on your iPad in minutes.',
