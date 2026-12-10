@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="naver-site-verification" content="7e309968ea81d03d0474bafa651eb286f54030f3" />
+<!-- left:smart-banner:start -->
+  <meta name="apple-itunes-app" content="app-id=6740155884, affiliate-data=pt=127436485&amp;ct=w-board-shortcut-b-nl&amp;mt=8" />
+<!-- left:smart-banner:end -->
+  <meta name="left:content-type" content="support" />
+<!-- left:analytics:start -->
+<script>
+(function () {
+  // Inserted by the build only when site.config.json has a GA4 measurement ID.
+  // Trust boundary: invite codes and OAuth parameters must never reach analytics,
+  // so the handoff paths load nothing and every URL sent to Google is rebuilt
+  // from an allowlist instead of being read from location.href.
+  var EXCLUDED = ["/invite","/todoist","/friends","/public"];
+  var LOCALE_PREFIX = /^\/[a-z]{2}(?:-[A-Za-z0-9]{2,4})?(?=\/)/;
+  function isExcluded(path) {
+    var p = String(path || '/').toLowerCase();
+    var bare = p.replace(LOCALE_PREFIX, '');
+    for (var i = 0; i < EXCLUDED.length; i++) {
+      var x = String(EXCLUDED[i]).toLowerCase();
+      for (var j = 0, c = [p, bare]; j < c.length; j++) {
+        if (c[j] === x || c[j].indexOf(x + '/') === 0 || c[j].indexOf(x + '.') === 0) return true;
+      }
+    }
+    return false;
+  }
+  // The language-detect script is about to load the localized page; count that one instead.
+  if (window.__leftLangRedirect) return;
+  if (location.hostname !== 'getleft.app' || isExcluded(location.pathname)) return;
+
+  function cleanQuery(search) {
+    var kept = [];
+    try {
+      new URLSearchParams(search).forEach(function (value, key) {
+        var k = key.toLowerCase();
+        if (k.indexOf('utm_') === 0 || k === 'ref') kept.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+      });
+    } catch (e) {}
+    return kept.length ? '?' + kept.join('&') : '';
+  }
+  function cleanReferrer(ref) {
+    if (!ref) return '';
+    try {
+      var u = new URL(ref);
+      var own = u.hostname === 'getleft.app' || /\.getleft\.app$/.test(u.hostname);
+      if (own && (u.hostname !== 'getleft.app' || isExcluded(u.pathname))) return u.origin + '/';
+      return u.origin + u.pathname;
+    } catch (e) { return ''; }
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  var gtag = window.gtag;
+
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+             'GF','GP','MQ','RE','YT','MF','IS','LI','NO','GB','CH'],
+    wait_for_update: 500
+  });
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  try {
+    var stored = localStorage.getItem('left.consent');
+    if (stored === 'granted' || stored === 'denied') gtag('consent', 'update', { analytics_storage: stored });
+  } catch (e) {}
+
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', false);
+  gtag('js', new Date());
+  gtag('config', 'G-YJKL80Z8DP', {
+    page_location: location.origin + location.pathname + cleanQuery(location.search),
+    page_referrer: cleanReferrer(document.referrer),
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJKL80Z8DP';
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<script defer src="/analytics.js"></script>
+<!-- left:analytics:end -->
+
+  <title>Set Up a Lock Screen Board With Shortcuts | Left</title>
+  <meta name="description" content="Step-by-step guide to setting up Left's Get Board action and a daily Shortcuts automation, so your Lock Screen Board updates itself every day."  />
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href="https://getleft.app/nl/support/board-shortcut" />
+  <!-- i18n:hreflang:start -->
+  <link rel="alternate" hreflang="x-default" href="https://getleft.app/support/board-shortcut" />
+  <link rel="alternate" hreflang="en" href="https://getleft.app/support/board-shortcut" />
+  <link rel="alternate" hreflang="id" href="https://getleft.app/id/support/board-shortcut" />
+  <link rel="alternate" hreflang="de" href="https://getleft.app/de/support/board-shortcut" />
+  <link rel="alternate" hreflang="hi" href="https://getleft.app/hi/support/board-shortcut" />
+  <link rel="alternate" hreflang="es" href="https://getleft.app/es/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-ES" href="https://getleft.app/es/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-MX" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-US" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-AR" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-CO" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-CL" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-PE" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-VE" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-EC" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-GT" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-CU" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-BO" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-DO" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-HN" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-PY" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-SV" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-NI" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-CR" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-PA" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-UY" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="es-PR" href="https://getleft.app/es-419/support/board-shortcut" />
+  <link rel="alternate" hreflang="fr" href="https://getleft.app/fr/support/board-shortcut" />
+  <link rel="alternate" hreflang="it" href="https://getleft.app/it/support/board-shortcut" />
+  <link rel="alternate" hreflang="nl" href="https://getleft.app/nl/support/board-shortcut" />
+  <link rel="alternate" hreflang="pl" href="https://getleft.app/pl/support/board-shortcut" />
+  <link rel="alternate" hreflang="pt" href="https://getleft.app/pt/support/board-shortcut" />
+  <link rel="alternate" hreflang="pt-PT" href="https://getleft.app/pt/support/board-shortcut" />
+  <link rel="alternate" hreflang="pt-BR" href="https://getleft.app/pt-BR/support/board-shortcut" />
+  <link rel="alternate" hreflang="ro" href="https://getleft.app/ro/support/board-shortcut" />
+  <link rel="alternate" hreflang="ru" href="https://getleft.app/ru/support/board-shortcut" />
+  <link rel="alternate" hreflang="tr" href="https://getleft.app/tr/support/board-shortcut" />
+  <link rel="alternate" hreflang="ko" href="https://getleft.app/ko/support/board-shortcut" />
+  <link rel="alternate" hreflang="ja" href="https://getleft.app/ja/support/board-shortcut" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getleft.app/zh-Hans/support/board-shortcut" />
+  <link rel="alternate" hreflang="zh-CN" href="https://getleft.app/zh-Hans/support/board-shortcut" />
+  <link rel="alternate" hreflang="zh-SG" href="https://getleft.app/zh-Hans/support/board-shortcut" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://getleft.app/zh-Hant/support/board-shortcut" />
+  <link rel="alternate" hreflang="zh-TW" href="https://getleft.app/zh-Hant/support/board-shortcut" />
+  <link rel="alternate" hreflang="zh-HK" href="https://getleft.app/zh-Hant/support/board-shortcut" />
+  <link rel="alternate" hreflang="zh-MO" href="https://getleft.app/zh-Hant/support/board-shortcut" />
+  <!-- i18n:hreflang:end -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+  <link rel="manifest" href="/favicon/site.webmanifest" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Set up a Lock Screen Board with Shortcuts"  />
+  <meta property="og:description" content="Use the Get Board action and a daily automation so your Lock Screen Board updates itself."  />
+  <meta property="og:url" content="https://getleft.app/nl/support/board-shortcut" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="id_ID" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="hi_IN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="es_LA" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta property="og:locale:alternate" content="pl_PL" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:locale:alternate" content="ro_RO" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:locale:alternate" content="tr_TR" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:image" content="https://getleft.app/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Left" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Set up a Lock Screen Board with Shortcuts"  />
+  <meta name="twitter:description" content="Use the Get Board action and a daily automation so your Lock Screen Board updates itself."  />
+  <meta name="twitter:image" content="https://getleft.app/images/og-image.png" />
+  <link rel="stylesheet" href="/style.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Left",
+      "item": "https://getleft.app/nl/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Hulp",
+      "item": "https://getleft.app/nl/support"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "board_shortcut",
+      "item": "https://getleft.app/nl/support/board-shortcut"
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+    <nav class="top-nav top-nav--visible" aria-label="Primary">
+    <div class="container nav-inner">
+      <a href="/nl/" class="brand">Left</a>
+      <div class="nav-trailing">
+        <div class="nav-links">
+          <!-- left:nav:start -->
+          <a href="/nl/#features" class="nav-link">Functies</a>
+          <a href="/nl/tools/" class="nav-link">Tools</a>
+          <a href="/nl/blog/" class="nav-link">Blog</a>
+          <!-- left:nav:end -->
+        </div>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-board-shortcut-n-nl&amp;mt=8" target="_blank" rel="noopener" data-cta="nav">Downloaden</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <article class="article">
+      <h1>Set up a Lock Screen Board with Shortcuts</h1>
+      <p class="article-lede">A Lock Screen Board is a Lock Screen you design in Left, with your time left, events, habits, countdowns and notes. iOS doesn't let apps change your wallpaper on their own, so a Shortcuts automation asks Left for a fresh image of your Board once a day and sets it. You set it up once. Here's how.</p>
+  <!-- i18n:support-toc:start -->
+<nav class="article-toc" aria-label="On this page">
+    <p class="article-toc-label">Op deze pagina</p>
+    <ul class="article-toc-list">
+      <li><a href="#s-h2-1">Before you start</a></li>
+      <li><a href="#s-h2-2">Step 1 - Create a new shortcut</a></li>
+      <li><a href="#s-h2-3">Step 2 - Build the shortcut</a></li>
+      <li><a href="#s-h2-4">Step 3 - Create the automation</a></li>
+      <li><a href="#s-h2-5">Step 4 - Automate the shortcut</a></li>
+      <li><a href="#s-h2-6">Switch to another Board</a></li>
+      <li><a href="#s-h2-7">Troubleshooting</a></li>
+      <li><a href="#s-h2-8">Tip - pair it with a Lock Screen widget</a></li>
+    </ul>
+  </nav>
+<!-- i18n:support-toc:end -->
+<h2 id="s-h2-1">Before you start</h2>
+      <ol>
+        <li>In Left, open <strong>Boards</strong> and make a Board in the <strong>Lock Screen</strong> format, or pick one of the Lock Screen templates. The <a href="/nl/support/boards">Boards guide</a> covers the editor.</li>
+        <li>Save it and turn on <strong>Active on Lock Screen</strong>. Only one Board is active at a time.</li>
+        <li>Tap <strong>Open Shortcuts</strong> to jump to the Shortcuts app.</li>
+      </ol>
+
+      <h2 id="s-h2-2">Step 1 - Create a new shortcut</h2>
+      <ol>
+        <li>In Shortcuts, tap the <strong>+</strong> button in the top-right to create a new shortcut.</li>
+        <li>You'll see an empty editor with a search bar at the bottom - that's where you'll add the two actions.</li>
+      </ol>
+
+      <h2 id="s-h2-3">Step 2 - Build the shortcut</h2>
+      <p>Add two actions, in this order:</p>
+      <ol>
+        <li>In the action search bar, search for <strong>Board</strong> and tap <strong>Get Board</strong>, the action with Left's icon. It asks Left to draw a fresh image of your Board from today's data.</li>
+        <li>Search again for <strong>"Set Wallpaper Photo"</strong> and add that action too.</li>
+        <li>On the Set Wallpaper Photo action, set the target to <strong>Lock Screen</strong>.</li>
+        <li>Tap the arrow on the <strong>Set Wallpaper Photo</strong> action and turn off <strong>Show Preview</strong>, <strong>Crop to Subject</strong> and <strong>Legibility Blur</strong>, so the shortcut runs without asking and your Board isn't cropped or blurred.</li>
+        <li>Tap the shortcut name at the top, rename it to something memorable like <em>"Left Board"</em>, then tap Done.</li>
+      </ol>
+      <p>Leave the <strong>Board</strong> field on Get Board empty and it always uses your active Board. If you want this shortcut to set one particular Board, tap the field and pick it.</p>
+
+      <h2 id="s-h2-4">Step 3 - Create the automation</h2>
+      <p>The shortcut won't do anything until something triggers it. The cleanest trigger is a daily time-based automation.</p>
+      <ol>
+        <li>In Shortcuts, switch to the <strong>Automation</strong> tab at the bottom.</li>
+        <li>Tap the <strong>+</strong> button and choose <strong>Time of Day</strong> as the trigger.</li>
+        <li>Set the time to <strong>12:01 AM</strong> (one minute past midnight), so each day starts with a fresh Board.</li>
+        <li>Set <strong>Repeat</strong> to <strong>Every Day</strong>.</li>
+        <li>Make sure <strong>Run Immediately</strong> is selected, and turn <strong>Notify</strong> off so you don't get a notification every day.</li>
+        <li>Tap <strong>Next</strong>.</li>
+      </ol>
+
+      <h2 id="s-h2-5">Step 4 - Automate the shortcut</h2>
+      <ol>
+        <li>On the next screen, search for the shortcut you created in step 2 (e.g. <em>"Left Board"</em>) and select it.</li>
+        <li>Tap <strong>Done</strong> to save the automation.</li>
+        <li>To try it now, open the shortcut and tap play. Left makes today's Board and Shortcuts sets it.</li>
+      </ol>
+      <p>That's it. Every day at the time you set, iOS runs the shortcut in the background, Left draws your Board with that day's events, habits and countdowns, and your Lock Screen picks up the new image.</p>
+
+      <h2 id="s-h2-6">Switch to another Board</h2>
+      <p>You don't need to touch Shortcuts to change what's on your Lock Screen. In Left, open another Lock Screen Board and turn on <strong>Active on Lock Screen</strong>. The same automation sets that Board next time it runs, or right away if you run the shortcut by hand.</p>
+
+      <h2 id="s-h2-7">Troubleshooting</h2>
+      <ul>
+        <li><strong>My Board isn't updating.</strong> iOS sometimes delays background automations when the phone is hot, in Low Power Mode, or hasn't been unlocked recently. Unlock your phone and the automation will catch up, or run the shortcut by hand.</li>
+        <li><strong>Something I added today isn't showing.</strong> The image is drawn when the shortcut runs. An event or reminder added later in the day appears on the next day's image. For things that change during the day, use a Lock Screen widget or a widget Board.</li>
+        <li><strong>The shortcut says there is no Board.</strong> Open Boards in Left, save a Lock Screen Board and turn on Active on Lock Screen.</li>
+        <li><strong>The image looks cropped or zoomed in.</strong> Turn off Crop to Subject on the Set Wallpaper Photo action, and check that the Board was made in the Lock Screen format.</li>
+        <li><strong>"Run Immediately" is greyed out.</strong> Update to the latest iOS. Left requires iOS 26 or later, which supports fully unattended automations.</li>
+        <li><strong>I want it to update more than once a day.</strong> Create a second automation at a different time, pointing to the same shortcut.</li>
+        <li><strong>My Left Premium ended.</strong> Boards are part of Left Premium. Without it, the shortcut keeps setting the last image it made, and stops redrawing until Premium is back.</li>
+      </ul>
+
+      <h2 id="s-h2-8">Tip - pair it with a Lock Screen widget</h2>
+      <p>Your Board changes once a day. For a number that's always current, add a small Left widget to your Lock Screen next to it, such as a countdown or the day's progress. See the <a href="/nl/support/widget-iphone-lock-screen">Lock Screen widget guide</a> for the steps. And if you want your Home Screen to match, Left can save your Board's background on its own to Photos, with nothing on top.</p>
+      <p>See also: the <a href="/days-left-wallpaper">days left wallpaper</a>.</p>
+<!-- i18n:support-related:start -->
+<section class="support-related">
+    <h2 class="support-related-h2">Verwante gidsen</h2>
+    <div class="support-related-items">
+      <a class="support-related-item" href="/nl/support/boards">Boards: build your own Lock Screen and widgets</a>
+      <a class="support-related-item" href="/nl/support/left-shortcuts">De Opdrachten-app gebruiken met Left</a>
+      <a class="support-related-item" href="/nl/support/widget-iphone-lock-screen">Een Left-widget toevoegen aan het toegangsscherm van je iPhone</a>
+      <a class="support-related-item" href="/nl/support/iphone-action-button-left">Left openen met de actieknop van je iPhone</a>
+    </div>
+  </section>
+<!-- i18n:support-related:end -->
+
+      <section class="download-block">
+        <div class="section-head">
+          <span class="eyebrow">Left downloaden</span>
+          <h2>Start noticing what matters.</h2>
+          <p>Download Left on your iPhone to see the time you have left, dates you are looking forward to, build the habits you want to keep, and become a better version of yourself.</p>
+        </div>
+        <div class="download-actions">
+          <div class="download-group">
+            <div class="qr-flip bento-cell" tabindex="0" role="button" aria-label="QR-code - tik voor instructies">
+              <div class="bento-inner">
+                <div class="bento-face qr-face-front">
+                  <div class="qr-mask"></div>
+                </div>
+                <div class="bento-face bento-face-back">
+                  <p class="qr-face-back-text">Scan of zoek naar <strong>"Left"</strong> in de App Store.</p>
+                </div>
+              </div>
+            </div>
+            <a class="dl-btn" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-board-shortcut-e-nl&amp;mt=8" target="_blank" rel="noopener" aria-label="Download in de App Store" data-cta="end">
+              <svg class="dl-btn-apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.925-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              <span>Download voor iOS</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+    <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="footer-counter-inline" data-counter-cycle><span id="userCounter">525,000</span> <span data-counter-suffix>mensen die elk moment laten tellen.</span><template data-counter-suffixes><span data-counter-mode="0">mensen die elk moment laten tellen.</span><span data-counter-mode="1">gewoontes die betere mensen bouwen.</span><span data-counter-mode="2">speciale data voor de boeg om waar te maken.</span><span data-counter-mode="3">sterke reeksen die levend worden gehouden.</span><span data-counter-mode="4">vrienden delen hun doelen om elkaar verantwoordelijk te houden.</span></template></span>
+          <span>Left – © <time data-current-year></time> <a href="https://cntxtlabs.co">Cntxt Labs</a></span>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/nl/support">Hulp</a>
+          <a href="/nl/press">Pers</a>
+          <a href="/nl/contact">Contact</a>
+          <a href="/nl/tools/">Tools</a>
+          <!-- left:footer-extra:start -->
+          <a href="/nl/blog/">Blog</a>
+          <a href="#" data-consent-open>Cookie-instellingen</a>
+          <!-- left:footer-extra:end -->
+          <!-- left:footer-apps:start -->
+          <style>
+          .apps-menu .lang-switcher__menu { width: min(200px, calc(100vw - 32px)); }
+          .apps-menu .lang-switcher__menu a { display: flex; align-items: center; width: 100%; min-height: 36px; padding: 8px 10px; border-radius: 6px; color: var(--text); font-size: 14px; text-align: left; text-decoration: none; }
+          .apps-menu .lang-switcher__menu a:hover { background: var(--bg-muted); color: var(--text); }
+          </style>
+          <div class="lang-switcher apps-menu" data-apps-menu translate="no">
+            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="true" aria-expanded="false" data-apps-button>Other apps</a>
+            <div class="lang-switcher__menu" hidden data-apps-list>
+              <a href="https://txtpod.app/">txtpod</a>
+              <a href="https://nosnus.app/">NoSnus</a>
+              <a href="https://ftnss.app/">ftnss</a>
+              <a href="https://aussiecamps.app/">AussieCamps</a>
+              <a href="https://campingapp.nz/">KiwiCamping</a>
+              <a href="https://omggg.wtf/levo/">Levo</a>
+            </div>
+          </div>
+          <script>
+          (function () {
+            var root = document.querySelector('[data-apps-menu]');
+            if (!root) return;
+            var trigger = root.querySelector('[data-apps-button]');
+            var menu = root.querySelector('[data-apps-list]');
+            if (!trigger || !menu) return;
+            var LABELS = {"de":"Weitere Apps","es":"Otras apps","es-419":"Otras apps","fr":"Autres apps","hi":"अन्य ऐप्स","id":"Aplikasi lainnya","it":"Altre app","ja":"その他のアプリ","ko":"다른 앱","nl":"Andere apps","pl":"Inne aplikacje","pt":"Outras apps","pt-BR":"Outros apps","ro":"Alte aplicații","ru":"Другие приложения","tr":"Diğer uygulamalar","zh-Hans":"其他应用","zh-Hant":"其他 App"};
+            var label = LABELS[document.documentElement.lang];
+            if (label) trigger.textContent = label;
+            function setOpen(open) {
+              menu.hidden = !open;
+              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+              if (!open) return;
+              // Keep the list on the screen whichever side of the row the item ends up on.
+              menu.style.left = menu.style.right = '';
+              var box = menu.getBoundingClientRect();
+              var width = document.documentElement.clientWidth;
+              if (box.right > width - 8) { menu.style.left = 'auto'; menu.style.right = '0'; }
+              else if (box.left < 8) { menu.style.left = '0'; menu.style.right = 'auto'; }
+            }
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              setOpen(menu.hidden);
+            });
+            document.addEventListener('click', function (event) {
+              if (!root.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') setOpen(false);
+            });
+          })();
+          </script>
+          <!-- left:footer-apps:end -->
+          <!-- i18n:switcher:start -->
+          <div class="lang-switcher" data-lang-switcher>
+            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="listbox" aria-expanded="false" data-lang-switcher-button>
+              <span data-current-language>NL</span>
+            </a>
+            <div class="lang-switcher__menu" role="listbox" aria-label="Language" hidden data-lang-switcher-menu>
+              <button type="button" role="option" data-lang-option="id" aria-selected="false">Bahasa Indonesia</button>
+              <button type="button" role="option" data-lang-option="de" aria-selected="false">Deutsch</button>
+              <button type="button" role="option" data-lang-option="en" aria-selected="false">English</button>
+              <button type="button" role="option" data-lang-option="es" aria-selected="false">Español (España)</button>
+              <button type="button" role="option" data-lang-option="es-419" aria-selected="false">Español (Latinoamérica)</button>
+              <button type="button" role="option" data-lang-option="fr" aria-selected="false">Français</button>
+              <button type="button" role="option" data-lang-option="it" aria-selected="false">Italiano</button>
+              <button type="button" role="option" data-lang-option="nl" aria-selected="true">Nederlands</button>
+              <button type="button" role="option" data-lang-option="pl" aria-selected="false">Polski</button>
+              <button type="button" role="option" data-lang-option="pt-BR" aria-selected="false">Português (Brasil)</button>
+              <button type="button" role="option" data-lang-option="pt" aria-selected="false">Português (Portugal)</button>
+              <button type="button" role="option" data-lang-option="ro" aria-selected="false">Română</button>
+              <button type="button" role="option" data-lang-option="tr" aria-selected="false">Türkçe</button>
+              <button type="button" role="option" data-lang-option="ru" aria-selected="false">Русский</button>
+              <button type="button" role="option" data-lang-option="hi" aria-selected="false">हिन्दी</button>
+              <button type="button" role="option" data-lang-option="ko" aria-selected="false">한국어</button>
+              <button type="button" role="option" data-lang-option="ja" aria-selected="false">日本語</button>
+              <button type="button" role="option" data-lang-option="zh-Hans" aria-selected="false">简体中文</button>
+              <button type="button" role="option" data-lang-option="zh-Hant" aria-selected="false">繁體中文</button>
+            </div>
+          </div>
+          <script>
+          (function () {
+            var root = document.querySelector('[data-lang-switcher]');
+            if (!root) return;
+            var trigger = root.querySelector('[data-lang-switcher-button]');
+            var menu = root.querySelector('[data-lang-switcher-menu]');
+            var label = root.querySelector('[data-current-language]');
+            var options = Array.prototype.slice.call(root.querySelectorAll('[data-lang-option]'));
+            if (!trigger || !menu || !label || !options.length) return;
+            // Filled per page by scripts/build-i18n.mjs from i18n/locales.json.
+            var LOCALES = {"en":{"name":"English","abbr":"EN"},"id":{"name":"Bahasa Indonesia","abbr":"ID"},"de":{"name":"Deutsch","abbr":"DE"},"hi":{"name":"हिन्दी","abbr":"HI"},"es":{"name":"Español (España)","abbr":"ES"},"es-419":{"name":"Español (Latinoamérica)","abbr":"LAT"},"fr":{"name":"Français","abbr":"FR"},"it":{"name":"Italiano","abbr":"IT"},"nl":{"name":"Nederlands","abbr":"NL"},"pl":{"name":"Polski","abbr":"PL"},"pt":{"name":"Português (Portugal)","abbr":"PT"},"pt-BR":{"name":"Português (Brasil)","abbr":"BR"},"ro":{"name":"Română","abbr":"RO"},"ru":{"name":"Русский","abbr":"RU"},"tr":{"name":"Türkçe","abbr":"TR"},"ko":{"name":"한국어","abbr":"KO"},"ja":{"name":"日本語","abbr":"JA"},"zh-Hans":{"name":"简体中文","abbr":"ZH"},"zh-Hant":{"name":"繁體中文","abbr":"ZH"}};
+            var AVAILABLE = ["en","id","de","hi","es","es-419","fr","it","nl","pl","pt","pt-BR","ro","ru","tr","ko","ja","zh-Hans","zh-Hant"];
+            var SUPPORTED = Object.keys(LOCALES);
+            var m = location.pathname.match(/^\/([a-zA-Z0-9-]+)\//);
+            var current = (m && SUPPORTED.indexOf(m[1]) >= 0) ? m[1] : 'en';
+            var currentLoc = LOCALES[current] || LOCALES.en;
+            label.textContent = currentLoc.abbr || currentLoc.name;
+            options.forEach(function (option) {
+              var selected = option.getAttribute('data-lang-option') === current;
+              option.setAttribute('aria-selected', selected ? 'true' : 'false');
+            });
+            function setOpen(open) {
+              menu.hidden = !open;
+              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              setOpen(menu.hidden);
+            });
+            options.forEach(function (option) {
+              option.addEventListener('click', function () {
+                var v = option.getAttribute('data-lang-option');
+                if (!v) return;
+                setOpen(false);
+                var newLoc = LOCALES[v] || { name: v, abbr: v.toUpperCase() };
+                label.textContent = newLoc.abbr || newLoc.name;
+                options.forEach(function (item) {
+                  item.setAttribute('aria-selected', item === option ? 'true' : 'false');
+                });
+                try { localStorage.setItem('left.lang', v); } catch (e) {}
+                var bare = location.pathname.replace(/^\/([a-zA-Z0-9-]+)\//, function (match, prefix) {
+                  return SUPPORTED.indexOf(prefix) >= 0 ? '/' : match;
+                });
+                // A page that has no version in the chosen language opens that language's home page.
+                var newPath = v === 'en' ? bare : (AVAILABLE.indexOf(v) >= 0 ? '/' + v + bare : '/' + v + '/');
+                location.href = newPath + (v === 'en' || AVAILABLE.indexOf(v) >= 0 ? location.search + location.hash : '');
+              });
+            });
+            document.addEventListener('click', function (event) {
+              if (!root.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') setOpen(false);
+            });
+          })();
+          </script>
+          <!-- i18n:switcher:end -->
+</nav>
+      </div>
+    </div>
+</footer>
+
+  <script defer src="/index.js"></script>
+<!-- left:consent:start -->
+<div class="left-consent" id="left-consent" hidden role="region" aria-label="Toestemming voor cookies">
+  <p class="left-consent__text">We gebruiken Google Analytics om te begrijpen welke pagina’s mensen helpen. Geen advertenties, geen tracking over sites heen.</p>
+  <div class="left-consent__actions">
+    <button type="button" class="left-consent__btn left-consent__btn--primary" data-consent-accept>Statistieken toestaan</button>
+    <button type="button" class="left-consent__btn" data-consent-decline>Nee, bedankt</button>
+    <a class="left-consent__link" href="/nl/privacy#website" data-consent-privacy>Privacy</a>
+  </div>
+</div>
+<!-- left:consent:end -->
+</body>
+</html>
