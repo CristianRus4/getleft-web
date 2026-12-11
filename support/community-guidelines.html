@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="naver-site-verification" content="7e309968ea81d03d0474bafa651eb286f54030f3" />
+<!-- left:smart-banner:start -->
+  <meta name="apple-itunes-app" content="app-id=6740155884, affiliate-data=pt=127436485&amp;ct=w-commu-guidel-6b41-b-en&amp;mt=8" />
+<!-- left:smart-banner:end -->
+  <meta name="left:content-type" content="support" />
+<!-- i18n:auto-detect:start -->
+<script>
+(function () {
+  try {
+    // Filled per page by scripts/build-i18n.mjs from i18n/locales.json.
+    var ALIASES = {"en":"en","id":"id","in":"id","de":"de","hi":"hi","es":"es","es-es":"es","es-419":"es-419","es-mx":"es-419","es-us":"es-419","es-ar":"es-419","es-co":"es-419","es-cl":"es-419","es-pe":"es-419","es-ve":"es-419","es-ec":"es-419","es-gt":"es-419","es-cu":"es-419","es-bo":"es-419","es-do":"es-419","es-hn":"es-419","es-py":"es-419","es-sv":"es-419","es-ni":"es-419","es-cr":"es-419","es-pa":"es-419","es-uy":"es-419","es-pr":"es-419","fr":"fr","it":"it","nl":"nl","pl":"pl","pt":"pt","pt-pt":"pt","pt-ao":"pt","pt-mz":"pt","pt-br":"pt-BR","ro":"ro","ru":"ru","tr":"tr","ko":"ko","ja":"ja","zh-hans":"zh-Hans","zh-cn":"zh-Hans","zh-sg":"zh-Hans","zh":"zh-Hans","zh-hant":"zh-Hant","zh-tw":"zh-Hant","zh-hk":"zh-Hant","zh-mo":"zh-Hant"};
+    var AVAILABLE = ["en","id","de","hi","es","es-419","fr","it","nl","pl","pt","pt-BR","ro","ru","tr","ko","ja","zh-Hans","zh-Hant"];
+    var qp = new URLSearchParams(location.search).get('lang');
+    var override = qp;
+    if (!override) { try { override = localStorage.getItem('left.lang'); } catch (e) {} }
+    if (qp) { try { localStorage.setItem('left.lang', qp); } catch (e) {} }
+    if (override === 'en') return;
+    if (location.search.indexOf('nolang=1') >= 0) return;
+    function resolve(tag) {
+      if (!tag) return null;
+      var t = String(tag).toLowerCase();
+      if (ALIASES[t]) return ALIASES[t];
+      var base = t.split('-')[0];
+      return ALIASES[base] || null;
+    }
+    var pick = override ? resolve(override) : null;
+    if (!pick) {
+      var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < prefs.length && !pick; i++) pick = resolve(prefs[i]);
+    }
+    if (!pick || pick === 'en' || AVAILABLE.indexOf(pick) < 0) return;
+    var path = location.pathname.replace(/^\//, '');
+    window.__leftLangRedirect = true;
+    location.replace('/' + pick + '/' + path + location.search + location.hash);
+  } catch (e) { /* fail open */ }
+})();
+</script>
+<!-- i18n:auto-detect:end -->
+<!-- left:analytics:start -->
+<script>
+(function () {
+  // Inserted by the build only when site.config.json has a GA4 measurement ID.
+  // Trust boundary: invite codes and OAuth parameters must never reach analytics,
+  // so the handoff paths load nothing and every URL sent to Google is rebuilt
+  // from an allowlist instead of being read from location.href.
+  var EXCLUDED = ["/invite","/todoist","/friends","/public"];
+  var LOCALE_PREFIX = /^\/[a-z]{2}(?:-[A-Za-z0-9]{2,4})?(?=\/)/;
+  function isExcluded(path) {
+    var p = String(path || '/').toLowerCase();
+    var bare = p.replace(LOCALE_PREFIX, '');
+    for (var i = 0; i < EXCLUDED.length; i++) {
+      var x = String(EXCLUDED[i]).toLowerCase();
+      for (var j = 0, c = [p, bare]; j < c.length; j++) {
+        if (c[j] === x || c[j].indexOf(x + '/') === 0 || c[j].indexOf(x + '.') === 0) return true;
+      }
+    }
+    return false;
+  }
+  // The language-detect script is about to load the localized page; count that one instead.
+  if (window.__leftLangRedirect) return;
+  if (location.hostname !== 'getleft.app' || isExcluded(location.pathname)) return;
+
+  function cleanQuery(search) {
+    var kept = [];
+    try {
+      new URLSearchParams(search).forEach(function (value, key) {
+        var k = key.toLowerCase();
+        if (k.indexOf('utm_') === 0 || k === 'ref') kept.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+      });
+    } catch (e) {}
+    return kept.length ? '?' + kept.join('&') : '';
+  }
+  function cleanReferrer(ref) {
+    if (!ref) return '';
+    try {
+      var u = new URL(ref);
+      var own = u.hostname === 'getleft.app' || /\.getleft\.app$/.test(u.hostname);
+      if (own && (u.hostname !== 'getleft.app' || isExcluded(u.pathname))) return u.origin + '/';
+      return u.origin + u.pathname;
+    } catch (e) { return ''; }
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  var gtag = window.gtag;
+
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+             'GF','GP','MQ','RE','YT','MF','IS','LI','NO','GB','CH'],
+    wait_for_update: 500
+  });
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  });
+  try {
+    var stored = localStorage.getItem('left.consent');
+    if (stored === 'granted' || stored === 'denied') gtag('consent', 'update', { analytics_storage: stored });
+  } catch (e) {}
+
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', false);
+  gtag('js', new Date());
+  gtag('config', 'G-YJKL80Z8DP', {
+    page_location: location.origin + location.pathname + cleanQuery(location.search),
+    page_referrer: cleanReferrer(document.referrer),
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJKL80Z8DP';
+  (document.head || document.documentElement).appendChild(s);
+})();
+</script>
+<script defer src="/analytics.js"></script>
+<!-- left:analytics:end -->
+
+  <title>Boards community guidelines | Left</title>
+  <meta name="description" content="The rules for publishing Board templates to Left's community gallery: what you can share, what never leaves your phone, and how reports and removals work." />
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href="https://getleft.app/support/community-guidelines" />
+  <!-- i18n:hreflang:start -->
+  <link rel="alternate" hreflang="x-default" href="https://getleft.app/support/community-guidelines" />
+  <link rel="alternate" hreflang="en" href="https://getleft.app/support/community-guidelines" />
+  <link rel="alternate" hreflang="id" href="https://getleft.app/id/support/community-guidelines" />
+  <link rel="alternate" hreflang="de" href="https://getleft.app/de/support/community-guidelines" />
+  <link rel="alternate" hreflang="hi" href="https://getleft.app/hi/support/community-guidelines" />
+  <link rel="alternate" hreflang="es" href="https://getleft.app/es/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-ES" href="https://getleft.app/es/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-MX" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-US" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-AR" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-CO" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-CL" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-PE" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-VE" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-EC" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-GT" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-CU" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-BO" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-DO" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-HN" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-PY" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-SV" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-NI" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-CR" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-PA" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-UY" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="es-PR" href="https://getleft.app/es-419/support/community-guidelines" />
+  <link rel="alternate" hreflang="fr" href="https://getleft.app/fr/support/community-guidelines" />
+  <link rel="alternate" hreflang="it" href="https://getleft.app/it/support/community-guidelines" />
+  <link rel="alternate" hreflang="nl" href="https://getleft.app/nl/support/community-guidelines" />
+  <link rel="alternate" hreflang="pl" href="https://getleft.app/pl/support/community-guidelines" />
+  <link rel="alternate" hreflang="pt" href="https://getleft.app/pt/support/community-guidelines" />
+  <link rel="alternate" hreflang="pt-PT" href="https://getleft.app/pt/support/community-guidelines" />
+  <link rel="alternate" hreflang="pt-BR" href="https://getleft.app/pt-BR/support/community-guidelines" />
+  <link rel="alternate" hreflang="ro" href="https://getleft.app/ro/support/community-guidelines" />
+  <link rel="alternate" hreflang="ru" href="https://getleft.app/ru/support/community-guidelines" />
+  <link rel="alternate" hreflang="tr" href="https://getleft.app/tr/support/community-guidelines" />
+  <link rel="alternate" hreflang="ko" href="https://getleft.app/ko/support/community-guidelines" />
+  <link rel="alternate" hreflang="ja" href="https://getleft.app/ja/support/community-guidelines" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://getleft.app/zh-Hans/support/community-guidelines" />
+  <link rel="alternate" hreflang="zh-CN" href="https://getleft.app/zh-Hans/support/community-guidelines" />
+  <link rel="alternate" hreflang="zh-SG" href="https://getleft.app/zh-Hans/support/community-guidelines" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://getleft.app/zh-Hant/support/community-guidelines" />
+  <link rel="alternate" hreflang="zh-TW" href="https://getleft.app/zh-Hant/support/community-guidelines" />
+  <link rel="alternate" hreflang="zh-HK" href="https://getleft.app/zh-Hant/support/community-guidelines" />
+  <link rel="alternate" hreflang="zh-MO" href="https://getleft.app/zh-Hant/support/community-guidelines" />
+  <!-- i18n:hreflang:end -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+  <link rel="manifest" href="/favicon/site.webmanifest" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Boards community guidelines" />
+  <meta property="og:description" content="The rules for publishing Board templates to Left's community gallery: what you can share, what never leaves your phone, and how reports and removals work." />
+  <meta property="og:url" content="https://getleft.app/support/community-guidelines" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="id_ID" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="hi_IN" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="es_LA" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta property="og:locale:alternate" content="pl_PL" />
+  <meta property="og:locale:alternate" content="pt_PT" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:locale:alternate" content="ro_RO" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:locale:alternate" content="tr_TR" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:image" content="https://getleft.app/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Left" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Boards community guidelines" />
+  <meta name="twitter:description" content="The rules for publishing Board templates to Left's community gallery: what you can share, what never leaves your phone, and how reports and removals work." />
+  <meta name="twitter:image" content="https://getleft.app/images/og-image.png" />
+  <link rel="stylesheet" href="/style.css" />
+  <script type="application/ld+json" data-i18n-jsonld-generate="breadcrumb">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Left",
+      "item": "https://getleft.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Support",
+      "item": "https://getleft.app/support"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "community_guidelines",
+      "item": "https://getleft.app/support/community-guidelines"
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+    <nav class="top-nav top-nav--visible" aria-label="Primary">
+    <div class="container nav-inner">
+      <a href="/" class="brand">Left</a>
+      <div class="nav-trailing">
+        <div class="nav-links">
+          <!-- left:nav:start -->
+          <a href="/#features" class="nav-link" data-i18n="common.nav.features">Features</a>
+          <a href="/tools/" class="nav-link" data-i18n="common.nav.tools">Tools</a>
+          <a href="/blog/" class="nav-link" data-i18n="common.nav.blog">Blog</a>
+          <!-- left:nav:end -->
+        </div>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-commu-guidel-6b41-n-en&amp;mt=8" target="_blank" rel="noopener" data-i18n="common.nav.download" data-cta="nav">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <article class="article">
+      <h1>Boards community guidelines</h1>
+      <p class="article-lede">In Left you can publish a Board as a template, so other people can start from your design. These guidelines keep the gallery friendly and useful. By publishing, you agree to them and to Left's <a href="/terms">Terms</a>.</p>
+
+      <h2 id="what-gets-shared">What gets shared, and what never does</h2>
+      <p>A published template carries your layout and style: where each piece sits, its size and rotation, colours, fonts, plates, the background colour, gradient or pattern, and any emoji stickers. Left removes everything personal before anything leaves your phone, and the server checks it again:</p>
+      <ul>
+        <li>Your notes and daily lines are replaced with Left's own sample lines.</li>
+        <li>Your habits, streaks, Aims, countdowns, calendars, reminder lists and Todoist projects are never shared. Each person who uses the template sees their own.</li>
+        <li>Dates you typed are reset.</li>
+        <li>Photos are never uploaded. A photo sticker becomes a "your photo here" placeholder, and a photo background becomes its average colour.</li>
+      </ul>
+      <p>Others see your template's title, your name and your username, and how many people have used it.</p>
+
+      <h2 id="rules">The rules</h2>
+      <ul>
+        <li><strong>Be kind.</strong> No offensive, hateful, violent or sexual titles, names or emoji combinations. There is no tolerance for objectionable content.</li>
+        <li><strong>Publish your own work.</strong> Share designs you made. Don't republish someone else's template as your own.</li>
+        <li><strong>No spam.</strong> No ads, links, contact details or near-identical copies of the same template.</li>
+        <li><strong>Keep titles honest.</strong> A title should describe the template, in 30 characters or fewer.</li>
+      </ul>
+      <p>Left filters titles and usernames before a template goes live. You can publish up to 5 templates a day and keep up to 30 in the gallery.</p>
+
+      <h2 id="your-templates">Your templates</h2>
+      <p>You keep the rights to your design and give Left permission to show it in the gallery and to let other people use it in Left. You can publish an update, unpublish or delete a template at any time from <strong>My templates</strong> in New Board. Boards people already made from it stay on their devices. Deleting your Left account removes all of your templates.</p>
+      <p>When you publish an update, people who used your template are offered it. They can update, keep their Board as it is, or add the new version as a separate Board.</p>
+
+      <h2 id="reporting">Reporting and hiding</h2>
+      <p>Touch and hold any template to report it or to hide everything from its creator. Reasons are: an offensive title or name, spam, copied from someone else, or something else. Reports go straight to the Left team, and we look at each one within 24 hours. A template reported by three different people is hidden until we have reviewed it.</p>
+
+      <h2 id="enforcement">What happens when the rules are broken</h2>
+      <p>Left can remove any template that breaks these guidelines, pause an account's publishing for a while, or block an account from publishing for good. Blocking removes all of that account's templates from the gallery. If you think we got it wrong, <a href="/contact">contact us</a>.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions or concerns about something in the gallery: use the support chat in Left's Settings, or <a href="/contact">contact us</a> on this site.</p>
+
+    <!-- i18n:support-related:start -->
+<section class="support-related">
+    <h2 class="support-related-h2" data-i18n="common.support_article.related_heading">Related guides</h2>
+    <div class="support-related-items">
+      <a class="support-related-item" href="/support/account-and-sync" data-i18n="support_articles.account_and_sync.h1_1">How account and sync works</a>
+      <a class="support-related-item" href="/support/accountability-with-friends" data-i18n="support_articles.accountability_with_friends.h1_1">How to be accountable to friends</a>
+      <a class="support-related-item" href="/support/add-friends" data-i18n="support_articles.add_friends.h1_1">How to add friends on Left</a>
+      <a class="support-related-item" href="/support/aims-in-left" data-i18n="support_articles.aims_in_left.h1_1">How aim works in Left</a>
+      <a class="support-related-item" href="/support/apple-health-automatic-tracking" data-i18n="support_articles.apple_health_automatic_tracking.h1_1">How to track habits, streaks, and Aim with Apple Health</a>
+      <a class="support-related-item" href="/support/board-shortcut" data-i18n="support_articles.board_shortcut.h1_1">Set up a Board as your Lock Screen wallpaper with Shortcuts</a>
+      <a class="support-related-item" href="/support/boards" data-i18n="support_articles.boards.h1_1">Boards: design your own Lock Screen wallpaper and widgets</a>
+      <a class="support-related-item" href="/support/choose-your-tools" data-i18n="support_articles.choose_your_tools.h1_1">How to choose your tools</a>
+      <a class="support-related-item" href="/support/edit-or-remove-widget-iphone" data-i18n="support_articles.edit_or_remove_widget_iphone.h1_1">How to edit, resize, or remove a widget on your iPhone</a>
+      <a class="support-related-item" href="/support/fasting-in-left" data-i18n="support_articles.fasting_in_left.h1_1">How to use Fasting in Left</a>
+      <a class="support-related-item" href="/support/focus-modes-with-left" data-i18n="support_articles.focus_modes_with_left.h1_1">How to show different Left widgets per Focus mode</a>
+      <a class="support-related-item" href="/support/focus-timer-in-left" data-i18n="support_articles.focus_timer_in_left.h1_1">How to use the Focus Pomodoro timer in Left</a>
+      <a class="support-related-item" href="/support/iphone-action-button-left" data-i18n="support_articles.iphone_action_button_left.h1_1">How to open Left with the iPhone Action Button</a>
+      <a class="support-related-item" href="/support/joint-ahead-dates" data-i18n="support_articles.joint_ahead_dates.h1_1">How Joint Ahead dates work</a>
+      <a class="support-related-item" href="/support/left-shortcuts" data-i18n="support_articles.left_shortcuts.h1_1">Using the Shortcuts app with Left</a>
+      <a class="support-related-item" href="/support/organise-ahead-since" data-i18n="support_articles.organise_ahead_since.h1_1">How to organise items in Ahead or Since</a>
+      <a class="support-related-item" href="/support/restore-purchases" data-i18n="support_articles.restore_purchases.h1_1">How to restore purchases</a>
+      <a class="support-related-item" href="/support/set-up-your-lifespan" data-i18n="support_articles.set_up_your_lifespan.h1_1">How to set up your lifespan</a>
+      <a class="support-related-item" href="/support/streaks-vs-habits" data-i18n="support_articles.streaks_vs_habits.h1_1">Streaks vs Habits</a>
+      <a class="support-related-item" href="/support/wallpaper-shortcut" data-i18n="support_articles.wallpaper_shortcut.h1_1">How to set up the Left Wallpaper shortcut</a>
+      <a class="support-related-item" href="/support/widget-ipad-home-screen" data-i18n="support_articles.widget_ipad_home_screen.h1_1">How to add a Left widget on your iPad Home Screen</a>
+      <a class="support-related-item" href="/support/widget-ipad-lock-screen" data-i18n="support_articles.widget_ipad_lock_screen.h1_1">How to add a Left widget on your iPad Lock Screen</a>
+      <a class="support-related-item" href="/support/widget-iphone-home-screen" data-i18n="support_articles.widget_iphone_home_screen.h1_1">How to add a Left widget on your iPhone Home Screen</a>
+      <a class="support-related-item" href="/support/widget-iphone-lock-screen" data-i18n="support_articles.widget_iphone_lock_screen.h1_1">How to add a Left widget on your iPhone Lock Screen</a>
+      <a class="support-related-item" href="/support/widget-iphone-standby" data-i18n="support_articles.widget_iphone_standby.h1_1">How to use Left widgets in iPhone StandBy mode</a>
+      <a class="support-related-item" href="/support/widget-mac-desktop" data-i18n="support_articles.widget_mac_desktop.h1_1">How to add a Left widget on your Mac desktop</a>
+      <a class="support-related-item" href="/support/widget-mac-notification-center" data-i18n="support_articles.widget_mac_notification_center.h1_1">How to add a Left widget in Mac Notification Center</a>
+      <a class="support-related-item" href="/support/widget-transparent-iphone" data-i18n="support_articles.widget_transparent_iphone.h1_1">How to make Left widgets transparent</a>
+    </div>
+  </section>
+<!-- i18n:support-related:end -->
+  </article>
+  </main>
+
+    <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="footer-counter-inline" data-counter-cycle><span id="userCounter">525,000</span> <span data-counter-suffix data-i18n="common.footer.counter_suffix">people making every moment count.</span><template data-counter-suffixes><span data-counter-mode="0" data-i18n="common.footer.counter_suffix">people making every moment count.</span><span data-counter-mode="1" data-i18n="common.footer.counter_suffix_habits">habits building better people.</span><span data-counter-mode="2" data-i18n="common.footer.counter_suffix_ahead">special dates ahead to be fulfilled.</span><span data-counter-mode="3" data-i18n="common.footer.counter_suffix_streaks">strong streaks that are kept running.</span><span data-counter-mode="4" data-i18n="common.footer.counter_suffix_friends">friends sharing their goals to stay accountable.</span></template></span>
+          <span data-i18n-html="common.footer.tagline">Left – © <time data-current-year></time> <a href="https://cntxtlabs.co">Cntxt Labs</a></span>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/support" data-i18n="common.footer.support">Support</a>
+          <a href="/press" data-i18n="common.footer.press">Press</a>
+          <a href="/contact" data-i18n="common.footer.contact">Contact</a>
+          <a href="/tools/" data-i18n="common.footer.tools">Tools</a>
+          <!-- left:footer-extra:start -->
+          <a href="/blog/" data-i18n="common.footer.blog">Blog</a>
+          <a href="#" data-consent-open data-i18n="common.footer.cookie_settings">Cookie settings</a>
+          <!-- left:footer-extra:end -->
+          <!-- left:footer-apps:start -->
+          <style>
+          .apps-menu .lang-switcher__menu { width: min(200px, calc(100vw - 32px)); }
+          .apps-menu .lang-switcher__menu a { display: flex; align-items: center; width: 100%; min-height: 36px; padding: 8px 10px; border-radius: 6px; color: var(--text); font-size: 14px; text-align: left; text-decoration: none; }
+          .apps-menu .lang-switcher__menu a:hover { background: var(--bg-muted); color: var(--text); }
+          </style>
+          <div class="lang-switcher apps-menu" data-apps-menu translate="no">
+            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="true" aria-expanded="false" data-apps-button>Other apps</a>
+            <div class="lang-switcher__menu" hidden data-apps-list>
+              <a href="https://txtpod.app/">txtpod</a>
+              <a href="https://nosnus.app/">NoSnus</a>
+              <a href="https://ftnss.app/">ftnss</a>
+              <a href="https://aussiecamps.app/">AussieCamps</a>
+              <a href="https://campingapp.nz/">KiwiCamping</a>
+              <a href="https://omggg.wtf/levo/">Levo</a>
+            </div>
+          </div>
+          <script>
+          (function () {
+            var root = document.querySelector('[data-apps-menu]');
+            if (!root) return;
+            var trigger = root.querySelector('[data-apps-button]');
+            var menu = root.querySelector('[data-apps-list]');
+            if (!trigger || !menu) return;
+            var LABELS = {"de":"Weitere Apps","es":"Otras apps","es-419":"Otras apps","fr":"Autres apps","hi":"अन्य ऐप्स","id":"Aplikasi lainnya","it":"Altre app","ja":"その他のアプリ","ko":"다른 앱","nl":"Andere apps","pl":"Inne aplikacje","pt":"Outras apps","pt-BR":"Outros apps","ro":"Alte aplicații","ru":"Другие приложения","tr":"Diğer uygulamalar","zh-Hans":"其他应用","zh-Hant":"其他 App"};
+            var label = LABELS[document.documentElement.lang];
+            if (label) trigger.textContent = label;
+            function setOpen(open) {
+              menu.hidden = !open;
+              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+              if (!open) return;
+              // Keep the list on the screen whichever side of the row the item ends up on.
+              menu.style.left = menu.style.right = '';
+              var box = menu.getBoundingClientRect();
+              var width = document.documentElement.clientWidth;
+              if (box.right > width - 8) { menu.style.left = 'auto'; menu.style.right = '0'; }
+              else if (box.left < 8) { menu.style.left = '0'; menu.style.right = 'auto'; }
+            }
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              setOpen(menu.hidden);
+            });
+            document.addEventListener('click', function (event) {
+              if (!root.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') setOpen(false);
+            });
+          })();
+          </script>
+          <!-- left:footer-apps:end -->
+          <!-- i18n:switcher:start -->
+          <div class="lang-switcher" data-lang-switcher>
+            <a class="lang-switcher__button" href="#" role="button" aria-haspopup="listbox" aria-expanded="false" data-lang-switcher-button>
+              <span data-current-language>EN</span>
+            </a>
+            <div class="lang-switcher__menu" role="listbox" aria-label="Language" hidden data-lang-switcher-menu>
+              <button type="button" role="option" data-lang-option="id">Bahasa Indonesia</button>
+              <button type="button" role="option" data-lang-option="de">Deutsch</button>
+              <button type="button" role="option" data-lang-option="en">English</button>
+              <button type="button" role="option" data-lang-option="es">Español (España)</button>
+              <button type="button" role="option" data-lang-option="es-419">Español (Latinoamérica)</button>
+              <button type="button" role="option" data-lang-option="fr">Français</button>
+              <button type="button" role="option" data-lang-option="it">Italiano</button>
+              <button type="button" role="option" data-lang-option="nl">Nederlands</button>
+              <button type="button" role="option" data-lang-option="pl">Polski</button>
+              <button type="button" role="option" data-lang-option="pt-BR">Português (Brasil)</button>
+              <button type="button" role="option" data-lang-option="pt">Português (Portugal)</button>
+              <button type="button" role="option" data-lang-option="ro">Română</button>
+              <button type="button" role="option" data-lang-option="tr">Türkçe</button>
+              <button type="button" role="option" data-lang-option="ru">Русский</button>
+              <button type="button" role="option" data-lang-option="hi">हिन्दी</button>
+              <button type="button" role="option" data-lang-option="ko">한국어</button>
+              <button type="button" role="option" data-lang-option="ja">日本語</button>
+              <button type="button" role="option" data-lang-option="zh-Hans">简体中文</button>
+              <button type="button" role="option" data-lang-option="zh-Hant">繁體中文</button>
+            </div>
+          </div>
+          <script>
+          (function () {
+            var root = document.querySelector('[data-lang-switcher]');
+            if (!root) return;
+            var trigger = root.querySelector('[data-lang-switcher-button]');
+            var menu = root.querySelector('[data-lang-switcher-menu]');
+            var label = root.querySelector('[data-current-language]');
+            var options = Array.prototype.slice.call(root.querySelectorAll('[data-lang-option]'));
+            if (!trigger || !menu || !label || !options.length) return;
+            // Filled per page by scripts/build-i18n.mjs from i18n/locales.json.
+            var LOCALES = {"en":{"name":"English","abbr":"EN"},"id":{"name":"Bahasa Indonesia","abbr":"ID"},"de":{"name":"Deutsch","abbr":"DE"},"hi":{"name":"हिन्दी","abbr":"HI"},"es":{"name":"Español (España)","abbr":"ES"},"es-419":{"name":"Español (Latinoamérica)","abbr":"LAT"},"fr":{"name":"Français","abbr":"FR"},"it":{"name":"Italiano","abbr":"IT"},"nl":{"name":"Nederlands","abbr":"NL"},"pl":{"name":"Polski","abbr":"PL"},"pt":{"name":"Português (Portugal)","abbr":"PT"},"pt-BR":{"name":"Português (Brasil)","abbr":"BR"},"ro":{"name":"Română","abbr":"RO"},"ru":{"name":"Русский","abbr":"RU"},"tr":{"name":"Türkçe","abbr":"TR"},"ko":{"name":"한국어","abbr":"KO"},"ja":{"name":"日本語","abbr":"JA"},"zh-Hans":{"name":"简体中文","abbr":"ZH"},"zh-Hant":{"name":"繁體中文","abbr":"ZH"}};
+            var AVAILABLE = ["en","id","de","hi","es","es-419","fr","it","nl","pl","pt","pt-BR","ro","ru","tr","ko","ja","zh-Hans","zh-Hant"];
+            var SUPPORTED = Object.keys(LOCALES);
+            var m = location.pathname.match(/^\/([a-zA-Z0-9-]+)\//);
+            var current = (m && SUPPORTED.indexOf(m[1]) >= 0) ? m[1] : 'en';
+            var currentLoc = LOCALES[current] || LOCALES.en;
+            label.textContent = currentLoc.abbr || currentLoc.name;
+            options.forEach(function (option) {
+              var selected = option.getAttribute('data-lang-option') === current;
+              option.setAttribute('aria-selected', selected ? 'true' : 'false');
+            });
+            function setOpen(open) {
+              menu.hidden = !open;
+              trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              setOpen(menu.hidden);
+            });
+            options.forEach(function (option) {
+              option.addEventListener('click', function () {
+                var v = option.getAttribute('data-lang-option');
+                if (!v) return;
+                setOpen(false);
+                var newLoc = LOCALES[v] || { name: v, abbr: v.toUpperCase() };
+                label.textContent = newLoc.abbr || newLoc.name;
+                options.forEach(function (item) {
+                  item.setAttribute('aria-selected', item === option ? 'true' : 'false');
+                });
+                try { localStorage.setItem('left.lang', v); } catch (e) {}
+                var bare = location.pathname.replace(/^\/([a-zA-Z0-9-]+)\//, function (match, prefix) {
+                  return SUPPORTED.indexOf(prefix) >= 0 ? '/' : match;
+                });
+                // A page that has no version in the chosen language opens that language's home page.
+                var newPath = v === 'en' ? bare : (AVAILABLE.indexOf(v) >= 0 ? '/' + v + bare : '/' + v + '/');
+                location.href = newPath + (v === 'en' || AVAILABLE.indexOf(v) >= 0 ? location.search + location.hash : '');
+              });
+            });
+            document.addEventListener('click', function (event) {
+              if (!root.contains(event.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') setOpen(false);
+            });
+          })();
+          </script>
+          <!-- i18n:switcher:end -->
+</nav>
+      </div>
+    </div>
+</footer>
+
+  <script defer src="/index.js"></script>
+<!-- left:consent:start -->
+<div class="left-consent" id="left-consent" hidden role="region" data-i18n-attr="aria-label:common.consent.label" aria-label="Cookie consent">
+  <p class="left-consent__text" data-i18n="common.consent.text">We use Google Analytics to understand which pages help people. No ads, no cross-site tracking.</p>
+  <div class="left-consent__actions">
+    <button type="button" class="left-consent__btn left-consent__btn--primary" data-consent-accept data-i18n="common.consent.accept">Allow analytics</button>
+    <button type="button" class="left-consent__btn" data-consent-decline data-i18n="common.consent.decline">No thanks</button>
+    <a class="left-consent__link" href="/privacy#website" data-consent-privacy data-i18n="common.consent.privacy">Privacy</a>
+  </div>
+</div>
+<!-- left:consent:end -->
+</body>
+</html>
