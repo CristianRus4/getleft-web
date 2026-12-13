@@ -28,8 +28,8 @@ How each measure is read:
 | Pages indexed (all languages) | 441 | 696 (report of 30 Nov) | ≥ 850 | ≥ 1,400 | |
 | English pages indexed (of the English sitemap) | n/a | 145 of 244 (report of 30 Nov) | ≥ 175 | ≥ 220 | |
 | English blog posts indexed | 0 of 48 | 62 of 105 (report of 30 Nov) | ≥ 75 | ≥ 95 | 45 / 65 of 93 |
-| Web Referrer downloads, 28 days | 316 (to 14 Oct) | 356 (4 Nov to 1 Dec) | ≥ 380 | ≥ 550 | 550 / 650 |
-| Web Referrer downloads, latest 7 days | about 59 (14 to 20 Oct) | 72 (25 Nov to 1 Dec) | ≥ 95 | ≥ 140 | |
+| Web Referrer downloads, 28 days | 316 (to 14 Oct) | 356 (4 Nov to 1 Dec) | ≥ 300 (was 380; changed 14 Dec) | ≥ 550 | 550 / 650 |
+| Web Referrer downloads, latest 7 days | about 59 (14 to 20 Oct) | 72 (25 Nov to 1 Dec) | ≥ 80 (was 95; changed 14 Dec) | ≥ 140 | |
 | App Store clicks on the site (GA4 download_click), 28 days | n/a (GA4 started 21 Oct) | 369 (9 Nov to 6 Dec; 684 for 21 Oct to 17 Nov) | (watch) | (watch) | |
 | Campaign-tagged downloads, about 30 days | 0 (tokens not live) | not read 7 Dec; last 307 (18 Oct to 16 Nov) | ≥ 200 | ≥ 300 | |
 
@@ -53,6 +53,10 @@ Why these targets:
 **Approved by Cristian on 7 Dec 2026:** these targets replace the CNTXT-880 targets for 17 Jan. The 18 Dec review
 still records the 18 Dec targets (met: English blog posts indexed; missed: clicks, impressions, non-brand clicks, web
 downloads).
+
+**Changed by Cristian on 14 Dec 2026:** the 5 Jan web download targets went from 380 to 300 (28 days) and from 95
+to 80 (7 days). The last four weeks averaged 65 a week and were falling (75, 58, 68, 58 to 11 Dec), so 380 was out of
+reach. The 7 Mar targets are unchanged until the 5 Jan read.
 
 Changing a target needs Cristian's yes. The weekly check proposes a change when a target is clearly beaten or out of
 reach.
