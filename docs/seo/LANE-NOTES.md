@@ -80,6 +80,15 @@ node scripts/indexnow.mjs     # tells Bing about the pages you changed
 
 On a rebase conflict in generated files (`/<locale>/…`, `sitemap.xml`, `tools/*.html`, `i18n/*/en.json`, `docs/seo/publish-schedule.md`), take upstream, finish the rebase, rerun the build and commit.
 
+## Amply mirrors the repo (2026-12-15)
+
+Amply (on Cristian's Mac, project "Left", website getleft.app) runs the routine SEO checks: Search Console, GA4, Bing, PageSpeed, index status, App Store downloads, competitors' sitemaps, change verdicts and the Monday 09:00 NZ weekly review. It reads the site's plans from this repo, which stays the source of truth:
+
+- **Keyword map:** `docs/seo/keyword-map.csv`, one row per page and search (`target` is the search the page is meant to rank for; `watch` a secondary one; `protected` the brand). Give each target search one page. Edit this CSV, never `docs/seo/amply/keywords.json`.
+- **Calendar:** `i18n/publish-schedule.json` as before.
+- The build (`scripts/build-amply.mjs`) writes both into `docs/seo/amply/` in Amply's shapes; commit them with the build. Amply re-reads them every day from `~/Developer/Webs/getleft-web`, so that checkout must be on an up-to-date `main`.
+- Every changelog row still goes in `docs/seo/changelog.csv`; also record it in Amply (`websites changes add`, or `websites changes import` of the CSV) so it gets its verdicts.
+
 ## Rule, 2026-10-21: every retitle or rewrite of a live page adds a changelog row
 
 `docs/seo/changelog.csv` is the record that lets us score each change at +14 and +28 days from Search Console and revert the losers (CNTXT-874). **In the same commit** as any retitle, meta description change, rewrite, expansion or factual correction of a live English page, add a row:
