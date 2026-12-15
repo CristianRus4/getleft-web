@@ -47,11 +47,12 @@ async function keywordRows() {
   const rows = parseCsv(await fs.readFile(path.join(ROOT, MAP_FILE), 'utf8'));
   const seen = new Set();
   return rows.map((r, i) => {
-    const key = `${r.keyword.toLowerCase()}|${r.language}`;
+    const key = `${r.keyword.toLowerCase()}|${r.language}|${r.country ?? ''}`;
     if (!r.keyword) throw new Error(`${MAP_FILE} row ${i + 2}: no keyword`);
     if (seen.has(key)) throw new Error(`${MAP_FILE} row ${i + 2}: "${r.keyword}" (${r.language}) is listed twice`);
     seen.add(key);
     const out = { keyword: r.keyword.toLowerCase(), language: r.language || SOURCE_LOCALE, role: r.role || 'target' };
+    if (r.country) out.country = r.country.toLowerCase();
     if (r.intent) out.intent = r.intent;
     if (r.topic) out.topic = r.topic;
     if (r.page) out.page = `${SITE_ORIGIN}${r.page === '/' ? '/' : r.page}`;
