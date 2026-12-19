@@ -23,7 +23,7 @@ import { promises as fs, existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { ROOT, SITE_ORIGIN, ALL_LOCALES, SOURCE_LOCALE, FAMILIES, listFamilyPages, pageToUrlPath, pageUrl } from './lib/site.mjs';
+import { ROOT, SITE_ORIGIN, ALL_LOCALES, SOURCE_LOCALE, FAMILIES, listFamilyPages, pageToUrlPath, pageUrl, isIndexedLocale } from './lib/site.mjs';
 import { SCHEDULE_FILE, SCHEDULED_DIR, CALENDAR_FILE, buildDate, isDate, isReleased, isTranslationHeld, loadSchedule, pendingPages, scheduledFiles } from './lib/publish.mjs';
 import { englishPages } from './site-inject.mjs';
 import { BLOG_INDEX, listedSlugs, addCards } from './build-blog-list.mjs';
@@ -192,7 +192,8 @@ async function selftest() {
   for (const [key, d] of Object.entries(real.releases)) {
     const [family, loc] = key.split('/');
     const f = HASH_FAMILIES.get(family);
-    if (!f || d > today || !f.pages.some(p => p.includes('*'))) continue;
+    // Only indexed locales: the checks below expect the copies in the sitemap and hreflang.
+    if (!f || d > today || !f.pages.some(p => p.includes('*')) || !isIndexedLocale(loc)) continue;
     const copies = (await listFamilyPages(f)).filter(p => existsSync(path.join(ROOT, loc, p)) && !p.endsWith('/index.html'));
     if (!best || copies.length > best.copies.length) best = { key, f, loc, copies };
   }

@@ -23,6 +23,13 @@ export const LOCALES = ALL_LOCALES.filter(l =>
 export const TARGET_LOCALES = LOCALES.filter(l => l.code !== SOURCE_LOCALE);
 export const LOCALE_CODES = LOCALES.map(l => l.code);
 
+// Locales Google may index. Copies in the other live locales are noindex,follow and are
+// left out of hreflang and sitemap.xml (they stay online for visitors and the switcher).
+// No list in the registry means every locale is indexable.
+const INDEXED = new Set(REGISTRY.indexedLocales ?? ALL_LOCALES.map(l => l.code));
+INDEXED.add(SOURCE_LOCALE);
+export function isIndexedLocale(code) { return INDEXED.has(code); }
+
 export function localePrefixRegex() {
   return new RegExp(`^/(${ALL_LOCALES.map(l => l.code).filter(c => c !== SOURCE_LOCALE).join('|')})(/|$)`);
 }
@@ -58,7 +65,7 @@ export function pageUrl(page, localeCode = SOURCE_LOCALE) {
 export function hreflangEntries(page, available) {
   const entries = [{ hreflang: 'x-default', href: pageUrl(page, SOURCE_LOCALE) }];
   for (const loc of LOCALES) {
-    if (!available.has(loc.code)) continue;
+    if (!available.has(loc.code) || !isIndexedLocale(loc.code)) continue;
     for (const code of loc.hreflang) entries.push({ hreflang: code, href: pageUrl(page, loc.code) });
   }
   return entries;

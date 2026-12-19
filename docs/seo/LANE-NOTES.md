@@ -80,6 +80,15 @@ node scripts/indexnow.mjs     # tells Bing about the pages you changed
 
 On a rebase conflict in generated files (`/<locale>/…`, `sitemap.xml`, `tools/*.html`, `i18n/*/en.json`, `docs/seo/publish-schedule.md`), take upstream, finish the rebase, rerun the build and commit.
 
+## English first: only en, es-419, fr and ja are indexed (2026-12-19)
+
+Cristian's decision, 19 Dec 2026. The sitemap had 4,597 URLs, about 4,130 of them translations, and Search Console showed 3,687 "Discovered, currently not indexed" against 711 indexed. To get Google to crawl and index the English pages first:
+
+- `indexedLocales` in `i18n/locales.json` lists the locales Google may index: `en`, `es-419`, `fr`, `ja` (the locales with the most App Store clicks after English).
+- Copies in every other live locale are still built and stay online for visitors and the language switcher, but carry `noindex,follow`, have an empty hreflang block, and are left out of `sitemap.xml` and every indexed page's hreflang.
+- The sitemap went from 4,597 to 982 URLs.
+- To put a language back in the index, add its code to `indexedLocales` and build. Keep translating as before; nothing is deleted.
+
 ## Amply mirrors the repo (2026-12-15)
 
 Amply (on Cristian's Mac, project "Left", website getleft.app) runs the routine SEO checks: Search Console, GA4, Bing, PageSpeed, index status, App Store downloads, competitors' sitemaps, change verdicts and the Monday 09:00 NZ weekly review. It reads the site's plans from this repo, which stays the source of truth:

@@ -26,6 +26,7 @@ import path from 'node:path';
 import {
   ROOT, SITE_ORIGIN, SOURCE_LOCALE, LOCALES, TARGET_LOCALES, LOCALE_CODES, FAMILIES, HASH_MIN_COVERAGE,
   listFamilyPages, pageToUrlPath, pageUrl, hreflangBlock, lastModified, escapeText, escapeAttr, readJson,
+  isIndexedLocale,
 } from './lib/site.mjs';
 import { buildDate, isReleased, isTranslationHeld, writeCalendar } from './lib/publish.mjs';
 import { queuedFallbacks, renderQueuedFallbacks, QUEUED_ANY_RE } from './lib/queued.mjs';
@@ -297,6 +298,12 @@ function fillSwitcher(tpl, available) {
     .replace('__AVAILABLE__', JSON.stringify(LOCALE_CODES.filter(c => available.has(c))));
 }
 
+function setRobotsNoindex(html) {
+  const tag = '<meta name="robots" content="noindex,follow" />';
+  if (/<meta\s+name="robots"[^>]*>/i.test(html)) return html.replace(/<meta\s+name="robots"[^>]*>/i, tag);
+  return html.replace(/(<meta\s+name="viewport"[^>]*>)/i, `$1\n  ${tag}`);
+}
+
 function setHreflang(html, page, available) {
   const block = hreflangBlock(page, available);
   if (/<!-- i18n:hreflang:start -->/.test(html)) {
@@ -546,7 +553,14 @@ function transform(html, pagePath, locale, data, enData, ctx) {
   html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${localizedUrl}" />`);
 
   const available = ctx.availability.get(pagePath);
-  html = setHreflang(html, pagePath, available);
+  if (isIndexedLocale(locale.code)) {
+    html = setHreflang(html, pagePath, available);
+  } else {
+    // Not an indexed locale (i18n/locales.json indexedLocales): keep the copy for visitors,
+    // but out of Google's index, hreflang and the sitemap.
+    html = html.replace(/<!-- i18n:hreflang:start -->[\s\S]*?<!-- i18n:hreflang:end -->/, '<!-- i18n:hreflang:start -->\n  <!-- i18n:hreflang:end -->');
+    html = setRobotsNoindex(html);
+  }
   html = setOgLocale(html, locale, available, pagePath);
 
   html = upsertFooterSwitcher(html, `${SWITCHER_MARK_START}\n${fillSwitcher(ctx.switcherTpl, available)}\n${SWITCHER_MARK_END}`);
@@ -742,7 +756,7 @@ function jsonLdGenerator(kind, data, locale, pagePath) {
           '@type': 'MobileApplication',
           '@id': appId,
           name: 'Left',
-          alternateName: ['Left app', 'Left: Widgets for Time Left'],
+          alternateName: ['Left app', 'Left Time', 'Left: Widgets for Time Left'],
           url: `${origin}${langPrefix}/`,
           description: meta.description || '',
           applicationCategory: 'ProductivityApplication',
@@ -810,8 +824,9 @@ async function writeSitemap(allPages, availability, pageFamily) {
     if (await isNoindex(page)) continue;
     const available = availability.get(page);
     const family = pageFamily.get(page);
+    const indexedAvailable = LOCALES.filter(l => available.has(l.code) && isIndexedLocale(l.code));
     for (const loc of LOCALES) {
-      if (!available.has(loc.code)) continue;
+      if (!available.has(loc.code) || !isIndexedLocale(loc.code)) continue;
       if (family.mode === 'hash' && loc.code !== SOURCE_LOCALE && !isReleased(family.id, loc.code, DATE)) continue;
       const sources = [page];
       if (loc.code !== SOURCE_LOCALE) {
@@ -821,10 +836,9 @@ async function writeSitemap(allPages, availability, pageFamily) {
       lines.push(`  <url>`);
       lines.push(`    <loc>${pageUrl(page, loc.code)}</loc>`);
       lines.push(`    <lastmod>${lastModified(sources)}</lastmod>`);
-      if (available.size > 1) {
+      if (indexedAvailable.length > 1) {
         lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(page, SOURCE_LOCALE)}" />`);
-        for (const alt of LOCALES) {
-          if (!available.has(alt.code)) continue;
+        for (const alt of indexedAvailable) {
           for (const code of alt.hreflang) lines.push(`    <xhtml:link rel="alternate" hreflang="${code}" href="${pageUrl(page, alt.code)}" />`);
         }
       }
