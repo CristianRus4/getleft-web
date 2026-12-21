@@ -58,6 +58,15 @@ downloads).
 to 80 (7 days). The last four weeks averaged 65 a week and were falling (75, 58, 68, 58 to 11 Dec), so 380 was out of
 reach. The 7 Mar targets are unchanged until the 5 Jan read.
 
+**Decided by Cristian on 21 Dec 2026:**
+
+- The 5 Jan targets stay as they are and are recorded as met or missed at the 5 Jan checkpoint (all were out of
+  reach on 21 Dec). At that read, the 7 Mar targets are reset from the post-move baseline (about 90 clicks and 2,000
+  impressions a month, about 60 web downloads a week on 21 Dec), since the 7 Dec targets assumed the left-time.app
+  traffic would carry over.
+- From the 5 Jan read, pages indexed are judged against the 984-URL sitemap (en, es-419, fr, ja) instead of all
+  languages: ≥ 500 of 984 by 5 Jan, ≥ 750 by 7 Mar. The English blog target stays as it is.
+
 Changing a target needs Cristian's yes. The weekly check proposes a change when a target is clearly beaten or out of
 reach.
 
