@@ -717,6 +717,7 @@
 
   <main class="container tools-index">
     <h1>Strumenti gratuiti per il tempo</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong>Giorni rimasti nel <span data-year></span> dopo oggi: <span data-days></span>.</strong> </span>Guarda il <a href="/it/tools/time-left-in-year-calculator" style="color:var(--accent);">tempo rimasto nell’anno</a> scorrere in tempo reale, oppure <a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-it&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">scarica Left</a> per vederlo sulla schermata Home e sulla schermata di blocco del tuo iPhone.</p>
     <p class="tools-intro">Oltre 80 strumenti gratuiti per il tempo che funzionano nel browser, creati dal team di <a href="/it/" style="color:var(--accent);">Left</a>. Fai il conto alla rovescia verso una data, calcola il tempo tra due momenti, scopri quanti giorni sono passati da un evento e ancora giorni lavorativi, giorni di scuola, sonno, digiuno, avanzamento dell’anno, fusi orari, timestamp Unix e altro. Per widget iPhone, abitudini, serie, date Future, sezione Da e Agenda, scarica Left.</p>
     <p class="tools-intro">Left mette anche questi sulla tua schermata Home: vedi il <a href="/it/countdown-widget" style="color:var(--accent);">widget conto alla rovescia</a>, il <a href="/it/days-since-widget" style="color:var(--accent);">widget dei giorni trascorsi</a> e il <a href="/it/year-progress-widget" style="color:var(--accent);">widget avanzamento dell’anno</a>.</p>
 
@@ -1046,6 +1047,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Consenso ai cookie">

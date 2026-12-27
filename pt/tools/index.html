@@ -717,6 +717,7 @@
 
   <main class="container tools-index">
     <h1>Ferramentas de tempo gratuitas</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong>Dias que faltam em <span data-year></span> depois de hoje: <span data-days></span>.</strong> </span>Vê o <a href="/pt/tools/time-left-in-year-calculator" style="color:var(--accent);">tempo restante no ano</a> em contagem decrescente em direto, ou <a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-pt&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">transfere o Left</a> para o veres no ecrã principal e no ecrã bloqueado do iPhone.</p>
     <p class="tools-intro">Mais de 80 ferramentas de tempo gratuitas que funcionam no navegador, da equipa por trás do <a href="/pt/" style="color:var(--accent);">Left</a>. Faz a contagem decrescente até datas, calcula o tempo entre momentos, os dias desde um acontecimento, dias úteis, dias letivos, sono, jejum, progresso do ano, fusos horários, timestamps Unix e mais. Para widgets no iPhone, hábitos, sequências, datas em Futuras, contagens em Desde e o Planeador, transfere o Left.</p>
     <p class="tools-intro">O Left coloca-os também no teu ecrã principal: vê o <a href="/pt/countdown-widget" style="color:var(--accent);">widget de contagem decrescente</a>, o <a href="/pt/days-since-widget" style="color:var(--accent);">widget de dias desde</a> e o <a href="/pt/year-progress-widget" style="color:var(--accent);">widget do progresso do ano</a>.</p>
 
@@ -1049,6 +1050,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Consentimento de cookies">

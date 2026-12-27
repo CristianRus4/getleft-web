@@ -743,6 +743,7 @@
 
   <main class="container tools-index">
     <h1>無料の時間ツール</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong><span data-year></span>年の今日より後の残り日数：<span data-days></span>。</strong></span><a href="/ja/tools/time-left-in-year-calculator" style="color:var(--accent);">今年の残り時間</a>のカウントダウンをライブで見られます。<a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-ja&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">Leftを入手</a>すると、iPhoneのホーム画面とロック画面でも見られます。</p>
     <p class="tools-intro"><a href="/ja/" style="color:var(--accent);">Left</a>のチームが作る、ブラウザで使える80以上の無料の時間ツールです。日付までのカウントダウン、2つの瞬間の間の時間、出来事からの経過日数、営業日、登校日、睡眠、断食、一年の進み具合、タイムゾーン、Unixタイムスタンプなどを計算できます。iPhoneのウィジェット、習慣、ストリーク、これから・経過の日付、プランナーはLeftをダウンロードしてお使いください。</p>
     <p class="tools-intro">Leftはあなたのホーム画面にもこれらを置きます：<a href="/ja/countdown-widget" style="color:var(--accent);">カウントダウンウィジェット</a>、<a href="/ja/days-since-widget" style="color:var(--accent);">経過日数ウィジェット</a>、そして<a href="/ja/year-progress-widget" style="color:var(--accent);">年間の進捗ウィジェット</a>です。</p>
 
@@ -1075,6 +1076,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Cookieの同意">

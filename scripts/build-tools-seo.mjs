@@ -1477,6 +1477,7 @@ ${group.slugs.map(slug => {
 
   <main class="container tools-index">
     <h1>Free time tools</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong>Days left in <span data-year></span> after today: <span data-days></span>.</strong> </span>Watch the <a href="/tools/time-left-in-year-calculator" style="color:var(--accent);">time left in the year</a> count down live, or <a data-cta="inline" href="https://apps.apple.com/app/id6740155884" target="_blank" rel="noopener" style="color:var(--accent);">get Left</a> to see it on your iPhone Home Screen and Lock Screen.</p>
     <p class="tools-intro">Over 80 free time tools that run in your browser, from the team behind <a href="/" style="color:var(--accent);">Left</a>. Count down to dates, calculate time between moments, work out days since events, business days, school days, sleep, fasting, year progress, time zones, Unix timestamps, and more. For iPhone widgets, habits, streaks, Ahead dates, Since dates, and Planner, download Left.</p>
     <p class="tools-intro">Left puts these on your Home Screen too: see the <a href="/countdown-widget" style="color:var(--accent);">countdown widget</a>, the <a href="/days-since-widget" style="color:var(--accent);">days since widget</a> and the <a href="/year-progress-widget" style="color:var(--accent);">year progress widget</a>.</p>
 
@@ -1487,6 +1488,18 @@ ${group.slugs.map(slug => {
 
   ${footer()}
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 </body>
 </html>

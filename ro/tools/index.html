@@ -717,6 +717,7 @@
 
   <main class="container tools-index">
     <h1>Unelte gratuite de timp</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong>Zile rămase în <span data-year></span> după azi: <span data-days></span>.</strong> </span>Urmărește live numărătoarea pentru <a href="/ro/tools/time-left-in-year-calculator" style="color:var(--accent);">timpul rămas din an</a> sau <a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-ro&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">descarcă Left</a> ca să-l vezi pe ecranul principal și pe ecranul de blocare de pe iPhone.</p>
     <p class="tools-intro">Peste 80 de unelte gratuite pentru timp, care rulează în browser, de la echipa din spatele <a href="/ro/" style="color:var(--accent);">Left</a>. Numără invers până la date, calculează timpul dintre momente, află zilele de la evenimente, zilele lucrătoare, zilele de școală, somnul, postul, progresul anului, fusurile orare, marcajele Unix și altele. Pentru widgeturi iPhone, obiceiuri, serii, date Viitoare, date De la și Planificator, descarcă Left.</p>
     <p class="tools-intro">Left pune și acestea pe ecranul principal: vezi <a href="/ro/countdown-widget" style="color:var(--accent);">widget-ul de numărătoare</a>, <a href="/ro/days-since-widget" style="color:var(--accent);">widget de zile trecute</a> și <a href="/ro/year-progress-widget" style="color:var(--accent);">widget cu progresul anului</a>.</p>
 
@@ -1049,6 +1050,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Consimțământ cookie">

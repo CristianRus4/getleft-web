@@ -717,6 +717,7 @@
 
   <main class="container tools-index">
     <h1>Alat waktu gratis</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong>Sisa hari di <span data-year></span> setelah hari ini: <span data-days></span>.</strong> </span>Lihat <a href="/id/tools/time-left-in-year-calculator" style="color:var(--accent);">waktu tersisa dalam tahun ini</a> dihitung mundur secara langsung, atau <a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-id&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">unduh Left</a> untuk melihatnya di Layar Utama dan Layar Terkunci iPhone.</p>
     <p class="tools-intro">Lebih dari 80 alat waktu gratis yang berjalan di browsermu, dari tim di balik <a href="/id/" style="color:var(--accent);">Left</a>. Hitung mundur ke suatu tanggal, hitung selisih waktu antara dua momen, cari tahu berapa hari sejak suatu peristiwa, hari kerja, hari sekolah, tidur, puasa, progres tahun, zona waktu, stempel waktu Unix, dan lainnya. Untuk widget iPhone, kebiasaan, rentetan, tanggal Mendatang, tanggal Sejak, dan Perencana, unduh Left.</p>
     <p class="tools-intro">Left juga menampilkan ini di Layar Utama Anda: lihat <a href="/id/countdown-widget" style="color:var(--accent);">widget hitung mundur</a>, <a href="/id/days-since-widget" style="color:var(--accent);">widget hari sejak</a>, dan <a href="/id/year-progress-widget" style="color:var(--accent);">widget progres tahun</a>.</p>
 
@@ -1049,6 +1050,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Persetujuan cookie">

@@ -717,6 +717,7 @@
 
   <main class="container tools-index">
     <h1>मुफ़्त टाइम टूल्स</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong><span data-year></span> में आज के बाद बचे दिन: <span data-days></span>।</strong> </span><a href="/hi/tools/time-left-in-year-calculator" style="color:var(--accent);">साल में बचे समय</a> का लाइव काउंटडाउन देखें, या इसे अपने iPhone की होम स्क्रीन और लॉक स्क्रीन पर देखने के लिए <a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-hi&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">Left डाउनलोड करें</a>।</p>
     <p class="tools-intro"><a href="/hi/" style="color:var(--accent);">Left</a> बनाने वाली टीम के 80 से ज़्यादा मुफ़्त समय टूल, जो सीधे आपके ब्राउज़र में चलते हैं। तारीख़ों तक काउंटडाउन करें, दो पलों के बीच का समय निकालें, किसी घटना के बाद बीते दिन, कार्य दिवस, स्कूल दिन, नींद, उपवास, साल की प्रगति, टाइम ज़ोन और Unix टाइमस्टैम्प देखें, और भी बहुत कुछ। iPhone विजेट, आदतें, स्ट्रीक, आगामी तारीख़ें, शुरुआत से तारीख़ें और प्लानर के लिए Left डाउनलोड करें।</p>
     <p class="tools-intro">Left आपके होम स्क्रीन पर ये भी डालता है: <a href="/hi/countdown-widget" style="color:var(--accent);">काउंटडाउन विजेट</a>, <a href="/hi/days-since-widget" style="color:var(--accent);">कितने दिन हुए विजेट</a> और <a href="/hi/year-progress-widget" style="color:var(--accent);">वर्ष प्रगति विजेट</a>।</p>
 
@@ -1049,6 +1050,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="कुकी सहमति">

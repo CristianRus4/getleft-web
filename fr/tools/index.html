@@ -743,6 +743,7 @@
 
   <main class="container tools-index">
     <h1>Outils de temps gratuits</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong>Jours restants en <span data-year></span> après aujourd’hui : <span data-days></span>.</strong> </span>Regarde le <a href="/fr/tools/time-left-in-year-calculator" style="color:var(--accent);">temps restant dans l’année</a> défiler en direct, ou <a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-fr&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">télécharge Left</a> pour le voir sur l’écran d’accueil et l’écran verrouillé de ton iPhone.</p>
     <p class="tools-intro">Plus de 80 outils gratuits pour le temps, qui fonctionnent dans ton navigateur, créés par l’équipe de <a href="/fr/" style="color:var(--accent);">Left</a>. Fais un compte à rebours jusqu’à une date, calcule le temps entre deux moments, le nombre de jours depuis un événement, les jours ouvrés, les jours d’école, le sommeil, le jeûne, la progression de l’année, les fuseaux horaires, les timestamps Unix et plus encore. Pour les widgets iPhone, les habitudes, les séries, les dates À venir, les suivis Depuis et le Planificateur, télécharge Left.</p>
     <p class="tools-intro">Left met aussi ça sur ton écran d’accueil : le <a href="/fr/countdown-widget" style="color:var(--accent);">widget de compte à rebours</a>, le <a href="/fr/days-since-widget" style="color:var(--accent);">widget de jours écoulés</a> et le <a href="/fr/year-progress-widget" style="color:var(--accent);">widget de progression de l’année</a>.</p>
 
@@ -1072,6 +1073,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Consentement aux cookies">

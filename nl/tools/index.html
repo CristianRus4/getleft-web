@@ -717,6 +717,7 @@
 
   <main class="container tools-index">
     <h1>Gratis tijdtools</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong>Resterende dagen in <span data-year></span> na vandaag: <span data-days></span>.</strong> </span>Zie de <a href="/nl/tools/time-left-in-year-calculator" style="color:var(--accent);">resterende tijd van het jaar</a> live aftellen, of <a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-nl&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">download Left</a> om die op het beginscherm en toegangsscherm van je iPhone te zien.</p>
     <p class="tools-intro">Meer dan 80 gratis tijdtools die in je browser werken, van het team achter <a href="/nl/" style="color:var(--accent);">Left</a>. Tel af naar data, bereken de tijd tussen twee momenten, zie hoeveel dagen er voorbij zijn sinds een gebeurtenis, en reken met werkdagen, schooldagen, slaap, vasten, jaarvoortgang, tijdzones, Unix-timestamps en meer. Download Left voor iPhone-widgets, gewoonten, reeksen, data onder Komende, data onder Sinds en de Planner.</p>
     <p class="tools-intro">Left zet dit ook op je beginscherm: zie de <a href="/nl/countdown-widget" style="color:var(--accent);">aftelwidget</a>, de <a href="/nl/days-since-widget" style="color:var(--accent);">dagen-sinds-widget</a> en de <a href="/nl/year-progress-widget" style="color:var(--accent);">jaarvoortgangswidget</a>.</p>
 
@@ -1048,6 +1049,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Toestemming voor cookies">

@@ -717,6 +717,7 @@
 
   <main class="container tools-index">
     <h1>Darmowe narzędzia czasu</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong>Dni do końca <span data-year></span> roku po dzisiejszym: <span data-days></span>.</strong> </span>Zobacz, jak <a href="/pl/tools/time-left-in-year-calculator" style="color:var(--accent);">czas do końca roku</a> odlicza się na żywo, albo <a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-pl&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">pobierz Left</a>, żeby widzieć go na ekranie głównym i ekranie blokady iPhone’a.</p>
     <p class="tools-intro">Ponad 80 darmowych narzędzi do czasu, które działają w przeglądarce, od zespołu stojącego za <a href="/pl/" style="color:var(--accent);">Left</a>. Odliczaj do dat, licz czas między chwilami, sprawdzaj dni od wydarzeń, dni robocze, dni szkolne, sen, post, postęp roku, strefy czasowe, znaczniki czasu Unix i nie tylko. Widżety na iPhone’a, nawyki, passy, daty z sekcji Nadchodzące i Od oraz Planer znajdziesz w aplikacji Left.</p>
     <p class="tools-intro">Left umieszcza je też na ekranie głównym: zobacz <a href="/pl/countdown-widget" style="color:var(--accent);">widżet odliczania</a>, <a href="/pl/days-since-widget" style="color:var(--accent);">widżet dni od daty</a> i <a href="/pl/year-progress-widget" style="color:var(--accent);">widżet postępu roku</a>.</p>
 
@@ -1046,6 +1047,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Zgoda na pliki cookie">

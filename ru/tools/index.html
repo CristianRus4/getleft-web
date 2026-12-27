@@ -717,6 +717,7 @@
 
   <main class="container tools-index">
     <h1>Бесплатные инструменты времени</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong>Дней осталось в <span data-year></span> году после сегодняшнего: <span data-days></span>.</strong> </span>Следите за обратным отсчётом <a href="/ru/tools/time-left-in-year-calculator" style="color:var(--accent);">времени до конца года</a> в реальном времени или <a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-ru&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">скачайте Left</a>, чтобы видеть его на экране «Домой» и экране блокировки iPhone.</p>
     <p class="tools-intro">Более 80 бесплатных инструментов для работы со временем прямо в браузере от команды <a href="/ru/" style="color:var(--accent);">Left</a>. Считайте дни до дат, время между моментами, дни с событий, рабочие и учебные дни, сон, голодание, прогресс года, пояса, Unix-метки и другое. Для виджетов iPhone, привычек, серий, дат «Впереди», «С начала» и Планировщика скачайте Left.</p>
     <p class="tools-intro">Left также размещает это на вашем экране «Домой»: посмотрите на <a href="/ru/countdown-widget" style="color:var(--accent);">виджет обратного отсчета</a>, <a href="/ru/days-since-widget" style="color:var(--accent);">виджет счётчика дней</a> и <a href="/ru/year-progress-widget" style="color:var(--accent);">виджет прогресса года</a>.</p>
 
@@ -1049,6 +1050,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Согласие на использование cookie">

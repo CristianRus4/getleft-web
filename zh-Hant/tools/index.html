@@ -717,6 +717,7 @@
 
   <main class="container tools-index">
     <h1>免費時間工具</h1>
+    <p class="tools-intro" id="year-left"><span data-year-left hidden><strong><span data-year></span> 年今天之後的剩餘天數：<span data-days></span>。</strong></span>觀看<a href="/zh-Hant/tools/time-left-in-year-calculator" style="color:var(--accent);">今年剩餘時間</a>即時倒數，或<a data-cta="inline" href="https://apps.apple.com/app/apple-store/id6740155884?pt=127436485&amp;ct=w-tools-i-zh-Hant&amp;mt=8" target="_blank" rel="noopener" style="color:var(--accent);">下載 Left</a>，在 iPhone 的主畫面和鎖定畫面上查看。</p>
     <p class="tools-intro">由 <a href="/zh-Hant/" style="color:var(--accent);">Left</a> 團隊打造、可直接在瀏覽器中使用的 80 多個免費時間工具。可以倒數日期、計算兩個時刻之間的時間、算出事件已過幾天，也能計算工作天、上課日、睡眠、斷食、年度進度、時區、Unix 時間戳記等。想要 iPhone 小工具、習慣、連續紀錄、「即將到來」日期、「事件」日期和規劃功能，請下載 Left。</p>
     <p class="tools-intro">Left 還將這些放在你的主畫面上：包括 <a href="/zh-Hant/countdown-widget" style="color:var(--accent);">倒數計時器小工具</a>、<a href="/zh-Hant/days-since-widget" style="color:var(--accent);">已過天數小工具</a> 和 <a href="/zh-Hant/year-progress-widget" style="color:var(--accent);">年度進度小工具</a>。</p>
 
@@ -1047,6 +1048,18 @@
     </div>
   </footer>
 
+  <script>
+    // Days after today up to December 31 (the same count as /tools/weeks-left-in-year).
+    (function () {
+      var line = document.querySelector('[data-year-left]');
+      if (!line) return;
+      var now = new Date(), y = now.getFullYear();
+      var days = Math.round((Date.UTC(y, 11, 31) - Date.UTC(y, now.getMonth(), now.getDate())) / 864e5);
+      line.querySelector('[data-year]').textContent = y;
+      line.querySelector('[data-days]').textContent = days;
+      line.hidden = false;
+    })();
+  </script>
   <script defer src="/index.js"></script>
 <!-- left:consent:start -->
 <div class="left-consent" id="left-consent" hidden role="region" aria-label="Cookie 同意">
