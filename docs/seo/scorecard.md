@@ -67,6 +67,10 @@ reach. The 7 Mar targets are unchanged until the 5 Jan read.
 - From the 5 Jan read, pages indexed are judged against the 984-URL sitemap (en, es-419, fr, ja) instead of all
   languages: ≥ 500 of 984 by 5 Jan, ≥ 750 by 7 Mar. The English blog target stays as it is.
 
+**Decided by Cristian on 28 Dec 2026:** when the targets are reset at the 5 Jan read, the 7 Mar target for indexed pages of
+the English-first sitemap goes from ≥ 750 to ≥ 500. On 25 Dec 350 of 988 were indexed, and the gap is almost all
+translations (es-419 57, French 51 and Japanese 37 of 241 each).
+
 Changing a target needs Cristian's yes. The weekly check proposes a change when a target is clearly beaten or out of
 reach.
 
