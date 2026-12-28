@@ -204,6 +204,12 @@ New content now goes live gradually instead of all at once. The owner's policy:
 }
 ```
 
+**Paused since 28 Dec 2026 (owner).** No new blog posts and no translated copies of the newest posts go live until the owner says so. Don't date new pages, and don't treat a missing daily post as a missed run.
+- The 25 queued posts sit in `_paused.pages` in `i18n/publish-schedule.json`, which the build ignores, so no build or workflow run (scheduled or by hand) publishes them. The files stay in `scheduled/`.
+- `translationHold.until` went from 2027-01-05 to 2090-01-01, so posts dated 3 Dec 2026 or later stay English only. Keep it before June 2099: the self-test builds on those dates.
+- To resume: move entries from `_paused.pages` back to `pages` with new dates, one a day from today on (a past date publishes at once), and set `translationHold.until`. When the hold ends, every held translation publishes in one build.
+- The daily workflow stays on. It only refreshes generated files, such as the sitemap.
+
 **Translation lanes: push finished translations whenever you like.**
 - A locale copy of a `blog`, `tools` or `pages` page is published only when it is at least 90% translated **and** its release (`<family>/<locale>`) has a date on or before today.
 - With no date, the family/locale is **held**: no URL, no sitemap entry, no hreflang, no switcher entry, no links. It is held until Lane 0 schedules it, so pushing it is safe. Your report should say which family/locales are ready.

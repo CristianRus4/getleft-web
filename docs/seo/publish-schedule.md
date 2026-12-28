@@ -147,31 +147,6 @@ Dates are New Zealand dates. The daily publish workflow runs at 07:15 NZ time; s
 | 2026-12-26 | `blog/wedding-planning-timeline.html` | English page | live |
 | 2026-12-27 | `blog/how-to-track-fitness-progress.html` | English page | live |
 | 2026-12-28 | `blog/best-time-management-apps-students-iphone.html` | English page | live |
-| 2026-12-29 | `blog/how-many-weeks-are-in-an-academic-year.html` | English page | scheduled |
-| 2026-12-30 | `blog/assignment-tracker-app-iphone.html` | English page | scheduled |
-| 2026-12-31 | `blog/how-to-plan-your-week.html` | English page | scheduled |
-| 2027-01-01 | `blog/visual-timer-iphone.html` | English page | scheduled |
-| 2027-01-02 | `blog/how-to-use-time-blocking.html` | English page | scheduled |
-| 2027-01-03 | `blog/focus-time-tracker-iphone.html` | English page | scheduled |
-| 2027-01-04 | `blog/work-break-timer-iphone.html` | English page | scheduled |
-| 2027-01-05 | `blog/adhd-motivation-iphone.html` | English page | scheduled |
-| 2027-01-06 | `blog/group-goal-tracking-iphone.html` | English page | scheduled |
-| 2027-01-07 | `blog/tax-deadline-countdown.html` | English page | scheduled |
-| 2027-01-08 | `blog/calendar-management-tips.html` | English page | scheduled |
-| 2027-01-09 | `blog/how-to-build-accountability.html` | English page | scheduled |
-| 2027-01-10 | `blog/home-renovation-timeline.html` | English page | scheduled |
-| 2027-01-11 | `blog/executive-function-apps-iphone.html` | English page | scheduled |
-| 2027-01-12 | `blog/how-to-achieve-goals-faster.html` | English page | scheduled |
-| 2027-01-13 | `blog/car-maintenance-schedule-iphone.html` | English page | scheduled |
-| 2027-01-14 | `blog/how-to-stop-procrastinating.html` | English page | scheduled |
-| 2027-01-15 | `blog/how-to-manage-multiple-deadlines.html` | English page | scheduled |
-| 2027-01-16 | `blog/product-launch-timeline.html` | English page | scheduled |
-| 2027-01-17 | `blog/overcoming-executive-dysfunction.html` | English page | scheduled |
-| 2027-01-18 | `blog/project-deadline-tracker.html` | English page | scheduled |
-| 2027-01-19 | `blog/what-time-does-a-business-day-start.html` | English page | scheduled |
-| 2027-01-20 | `blog/adhd-home-organization.html` | English page | scheduled |
-| 2027-01-21 | `blog/job-application-tracker.html` | English page | scheduled |
-| 2027-01-22 | `blog/graduation-countdown-ideas.html` | English page | scheduled |
 
 ## Held translations
 
@@ -181,40 +156,64 @@ None.
 
 ## Translation hold
 
-New English pages dated 2026-12-03 or later publish in English only until 2027-01-05, so Google crawls the English pages first. Their translations then publish with the next build.
+New English pages dated 2026-12-03 or later publish in English only until 2090-01-01, so Google crawls the English pages first. Their translations then publish with the next build.
 
-- `blog/apple-watch-goal-tracker.html`: English only until 2027-01-05
-- `blog/best-focus-apps-iphone.html`: English only until 2027-01-05
-- `blog/best-productivity-apps-iphone.html`: English only until 2027-01-05
-- `blog/best-time-management-apps-students-iphone.html`: English only until 2027-01-05
-- `blog/date-calculator-app-iphone.html`: English only until 2027-01-05
-- `blog/event-countdown-app-iphone.html`: English only until 2027-01-05
-- `blog/fun-retirement-party-ideas.html`: English only until 2027-01-05
-- `blog/game-release-countdown-iphone.html`: English only until 2027-01-05
-- `blog/habit-building-app-iphone.html`: English only until 2027-01-05
-- `blog/habit-reminder-app-iphone.html`: English only until 2027-01-05
-- `blog/habit-tracker-adhd.html`: English only until 2027-01-05
-- `blog/habit-tracker-apple-watch.html`: English only until 2027-01-05
-- `blog/how-long-is-a-million-hours.html`: English only until 2027-01-05
-- `blog/how-to-customize-iphone-home-screen.html`: English only until 2027-01-05
-- `blog/how-to-manage-exam-stress.html`: English only until 2027-01-05
-- `blog/how-to-track-fitness-progress.html`: English only until 2027-01-05
-- `blog/iphone-widget-themes.html`: English only until 2027-01-05
-- `blog/long-term-goal-tracker-iphone.html`: English only until 2027-01-05
-- `blog/marathon-training-timeline.html`: English only until 2027-01-05
-- `blog/planning-50th-birthday-party.html`: English only until 2027-01-05
-- `blog/simple-countdown-app-iphone.html`: English only until 2027-01-05
-- `blog/study-countdown-timer-iphone.html`: English only until 2027-01-05
-- `blog/time-management-adhd.html`: English only until 2027-01-05
-- `blog/travel-planning-timeline.html`: English only until 2027-01-05
-- `blog/wedding-planning-timeline.html`: English only until 2027-01-05
-- `blog/welcome-home-party-ideas.html`: English only until 2027-01-05
+- `blog/apple-watch-goal-tracker.html`: English only until 2090-01-01
+- `blog/best-focus-apps-iphone.html`: English only until 2090-01-01
+- `blog/best-productivity-apps-iphone.html`: English only until 2090-01-01
+- `blog/best-time-management-apps-students-iphone.html`: English only until 2090-01-01
+- `blog/date-calculator-app-iphone.html`: English only until 2090-01-01
+- `blog/event-countdown-app-iphone.html`: English only until 2090-01-01
+- `blog/fun-retirement-party-ideas.html`: English only until 2090-01-01
+- `blog/game-release-countdown-iphone.html`: English only until 2090-01-01
+- `blog/habit-building-app-iphone.html`: English only until 2090-01-01
+- `blog/habit-reminder-app-iphone.html`: English only until 2090-01-01
+- `blog/habit-tracker-adhd.html`: English only until 2090-01-01
+- `blog/habit-tracker-apple-watch.html`: English only until 2090-01-01
+- `blog/how-long-is-a-million-hours.html`: English only until 2090-01-01
+- `blog/how-to-customize-iphone-home-screen.html`: English only until 2090-01-01
+- `blog/how-to-manage-exam-stress.html`: English only until 2090-01-01
+- `blog/how-to-track-fitness-progress.html`: English only until 2090-01-01
+- `blog/iphone-widget-themes.html`: English only until 2090-01-01
+- `blog/long-term-goal-tracker-iphone.html`: English only until 2090-01-01
+- `blog/marathon-training-timeline.html`: English only until 2090-01-01
+- `blog/planning-50th-birthday-party.html`: English only until 2090-01-01
+- `blog/simple-countdown-app-iphone.html`: English only until 2090-01-01
+- `blog/study-countdown-timer-iphone.html`: English only until 2090-01-01
+- `blog/time-management-adhd.html`: English only until 2090-01-01
+- `blog/travel-planning-timeline.html`: English only until 2090-01-01
+- `blog/wedding-planning-timeline.html`: English only until 2090-01-01
+- `blog/welcome-home-party-ideas.html`: English only until 2090-01-01
 
 ## Undated pages in `scheduled/`
 
 These wait until they get a date in `pages`.
 
-None.
+- `scheduled/blog/adhd-home-organization.html`
+- `scheduled/blog/adhd-motivation-iphone.html`
+- `scheduled/blog/assignment-tracker-app-iphone.html`
+- `scheduled/blog/calendar-management-tips.html`
+- `scheduled/blog/car-maintenance-schedule-iphone.html`
+- `scheduled/blog/executive-function-apps-iphone.html`
+- `scheduled/blog/focus-time-tracker-iphone.html`
+- `scheduled/blog/graduation-countdown-ideas.html`
+- `scheduled/blog/group-goal-tracking-iphone.html`
+- `scheduled/blog/home-renovation-timeline.html`
+- `scheduled/blog/how-many-weeks-are-in-an-academic-year.html`
+- `scheduled/blog/how-to-achieve-goals-faster.html`
+- `scheduled/blog/how-to-build-accountability.html`
+- `scheduled/blog/how-to-manage-multiple-deadlines.html`
+- `scheduled/blog/how-to-plan-your-week.html`
+- `scheduled/blog/how-to-stop-procrastinating.html`
+- `scheduled/blog/how-to-use-time-blocking.html`
+- `scheduled/blog/job-application-tracker.html`
+- `scheduled/blog/overcoming-executive-dysfunction.html`
+- `scheduled/blog/product-launch-timeline.html`
+- `scheduled/blog/project-deadline-tracker.html`
+- `scheduled/blog/tax-deadline-countdown.html`
+- `scheduled/blog/visual-timer-iphone.html`
+- `scheduled/blog/what-time-does-a-business-day-start.html`
+- `scheduled/blog/work-break-timer-iphone.html`
 
 ## Links to restore when the target goes live
 
