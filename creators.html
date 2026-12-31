@@ -145,6 +145,7 @@
     .cr-group legend { float: left; width: 100%; padding: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
     .cr-step { color: var(--accent); margin-right: 4px; font-variant-numeric: tabular-nums; }
     .cr-field { min-width: 0; }
+    .cr-field input, .cr-field select { scroll-margin-top: calc(var(--nav-h) + 96px); }
     .cr-field > label:not(.cr-check), .cr-label { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
     .cr-req { color: var(--accent); }
     .cr-hint { display: block; margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
@@ -160,7 +161,7 @@
       background-position: calc(100% - 23px) 50%, calc(100% - 17px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
     .cr-field ::placeholder { color: var(--text-secondary); opacity: 0.8; }
     .cr-field input:focus-visible, .cr-field select:focus-visible, .cr-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; border-radius: 14px; }
-    .cr-field [aria-invalid="true"]:not([type="checkbox"]) { border-color: #D92D20; }
+    .cr-form .cr-field [aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]) { border-color: #D92D20; }
     .cr-error { margin: 8px 0 0; font-size: 14px; font-weight: 600; line-height: 1.45; color: #D92D20; }
     .cr-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .cr-pill { position: relative; cursor: pointer; }
@@ -175,14 +176,14 @@
     .cr-send .dl-btn { border: 0; min-width: 200px; height: 52px; font-family: inherit; font-size: 16px; }
     .cr-send .dl-btn:disabled { opacity: 0.5; cursor: default; }
     .cr-send p { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
-    .cr-send a, .cr-alert a { color: var(--accent); font-weight: 600; }
+    .cr-send a, .cr-alert a, .cr-done a { color: var(--accent); font-weight: 600; }
     .cr-alert { margin: 24px 0 0; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, #D92D20 10%, transparent); font-size: 16px; line-height: 1.5; }
     .cr-alert[hidden], .cr-done[hidden], .cr-form form[hidden] { display: none; }
     .cr-done h3 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin-bottom: 12px; }
     .cr-done p { margin: 0 0 12px; color: var(--text-secondary); font-size: 17px; overflow-wrap: anywhere; }
     .cr-done:focus { outline: none; }
     .cr-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    @media (prefers-color-scheme: dark) { .cr-error { color: #FF7A6E; } .cr-field [aria-invalid="true"]:not([type="checkbox"]) { border-color: #FF7A6E; } }
+    @media (prefers-color-scheme: dark) { .cr-error { color: #FF7A6E; } .cr-form .cr-field [aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]) { border-color: #FF7A6E; } }
     @media (max-width: 1000px) { .cr-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 900px) { .cr-hero .hero-image-wrap { display: none; } }
     @media (max-width: 560px) { .cr-perks { grid-template-columns: 1fr; } .cr-send .dl-btn { width: 100%; } }
@@ -379,7 +380,7 @@
         <div class="section-head">
           <span class="eyebrow">What you get</span>
           <h2>More than a thank you.</h2>
-          <p>Every creator in the program gets all four, whatever the size of their audience.</p>
+          <p>The same for every creator in the program, whatever the size of their audience.</p>
         </div>
         <ul class="cr-perks">
           <li class="card">
