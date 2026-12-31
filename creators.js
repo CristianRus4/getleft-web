@@ -63,24 +63,25 @@
 
   // ───────── Validation ─────────
 
+  // In page order: the first one that fails gets the focus.
   var RULES = [
-    ['cr-name', function () { return value('name') ? '' : 'Add your name.'; }],
-    ['cr-email', function () {
-      if (!value('email')) return 'Add your email address.';
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('email')) ? '' : 'Check the email address, for example you@example.com.';
-    }],
-    ['cr-country', function () { return value('country') ? '' : 'Add your country.'; }],
-    ['cr-device', function () { return value('device') ? '' : 'Choose your phone.'; }],
-    ['cr-handle', function () { return value('handle') ? '' : 'Add the handle for your main channel.'; }],
-    ['cr-niche', function () { return value('niche') ? '' : 'Choose a niche.'; }],
     ['cr-post', function () {
-      if (!value('post')) return 'Add a link to a post.';
-      return postUrl() ? '' : 'Check the link. It should look like https://…';
+      if (!value('post')) return 'Paste a link to one of your posts.';
+      return postUrl() ? '' : 'That link does not look right. It should start with https://';
     }],
-    ['cr-source', function () { return value('source') ? '' : 'Choose how you found us.'; }],
-    ['cr-group', function () { return checked('group').length ? '' : 'Choose yes or no.'; }],
-    ['cr-adult', function () { return form.elements.adult.checked ? '' : 'You need to be 18 or older to apply.'; }],
-    ['cr-contact', function () { return form.elements.contact.checked ? '' : 'We need your OK to contact you about your application.'; }]
+    ['cr-niche', function () { return value('niche') ? '' : 'Pick the closest topic.'; }],
+    ['cr-handle', function () { return value('handle') ? '' : 'Tell us your username.'; }],
+    ['cr-source', function () { return value('source') ? '' : 'Pick where you heard about Left.'; }],
+    ['cr-device', function () { return value('device') ? '' : 'Pick iPhone or Android.'; }],
+    ['cr-name', function () { return value('name') ? '' : 'Tell us your name.'; }],
+    ['cr-email', function () {
+      if (!value('email')) return 'We need an email address to reply to.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value('email')) ? '' : 'That address does not look complete.';
+    }],
+    ['cr-country', function () { return value('country') ? '' : 'Tell us your country.'; }],
+    ['cr-group', function () { return checked('group').length ? '' : 'Pick one of the two.'; }],
+    ['cr-contact', function () { return form.elements.contact.checked ? '' : 'Without this we can’t reply to you.'; }],
+    ['cr-adult', function () { return form.elements.adult.checked ? '' : 'The program is for people aged 18 and over.'; }]
   ];
 
   function check(rule) {
@@ -110,22 +111,22 @@
 
   function applicationText() {
     return [
-      'CREATOR PROGRAM APPLICATION',
+      'CREATOR APPLICATION',
+      '',
+      'Post: ' + postUrl(),
+      'Topic: ' + value('niche'),
+      'Platforms: ' + (checked('channels').join(', ') || '-'),
+      'Username: ' + value('handle'),
+      '',
+      'Heard about Left: ' + value('source'),
+      'Phone: ' + value('device'),
+      'Why Left: ' + (value('why') || '-'),
       '',
       'Name: ' + value('name'),
       'Email: ' + value('email'),
       'Country: ' + value('country'),
-      'Phone: ' + value('device'),
-      '',
-      'Handle: ' + value('handle'),
-      'Posts on: ' + (checked('channels').join(', ') || '-'),
-      'Niche: ' + value('niche'),
-      'Post: ' + postUrl(),
-      '',
-      'Likes about Left: ' + (value('why') || '-'),
-      'Found us through: ' + value('source'),
       'WhatsApp group: ' + checked('group').join(''),
-      '18 or older: yes · OK to contact: yes'
+      'OK to contact: yes · 18 or older: yes'
     ].join('\n');
   }
 
@@ -155,10 +156,10 @@
 
   function showFailure(text) {
     alertBox.textContent = '';
-    alertBox.appendChild(document.createTextNode('Your application was not sent. Your answers are still here, so you can try again, or '));
+    alertBox.appendChild(document.createTextNode('That didn’t go through. Nothing you wrote is lost: try once more, or '));
     var link = document.createElement('a');
-    link.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent('Left Creator Program application') + '&body=' + encodeURIComponent(text);
-    link.textContent = 'send it by email';
+    link.href = 'mailto:' + INBOX + '?subject=' + encodeURIComponent('Left creator application') + '&body=' + encodeURIComponent(text);
+    link.textContent = 'email it';
     alertBox.appendChild(link);
     alertBox.appendChild(document.createTextNode(' to ' + INBOX + '.'));
     alertBox.hidden = false;
@@ -198,7 +199,7 @@
     }).finally(function () {
       sending = false;
       submit.disabled = false;
-      submit.textContent = 'Send application';
+      submit.textContent = 'Send it to us';
     });
   });
 
