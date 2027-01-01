@@ -8,6 +8,9 @@
 //   node scripts/indexnow.mjs --since <sha>  pages changed between <sha> and HEAD (the daily
 //                                            publish workflow; leaves the local ref alone)
 //
+// While "indexNowPaused" is true in site.config.json it submits nothing (docs/seo/LANE-NOTES.md,
+// "Paused since 28 Dec 2026"); --dry-run still lists the URLs.
+//
 // Run it after each push to main. The last submitted commit is stored in the local ref
 // refs/indexnow/submitted, which every worktree of this repo shares, so whoever runs it
 // next picks up from there.
@@ -45,7 +48,11 @@ async function waitForKeyFile(key) {
 }
 
 async function main() {
-  const { indexNowKey: key } = (await readJson('site.config.json', {})) || {};
+  const { indexNowKey: key, indexNowPaused: paused } = (await readJson('site.config.json', {})) || {};
+  if (paused && !dryRun) {
+    console.log('[indexnow] paused by the owner (indexNowPaused in site.config.json): nothing submitted.');
+    return;
+  }
   if (!key) throw new Error('site.config.json has no indexNowKey');
 
   if (sinceIdx >= 0 && !since) throw new Error('--since needs a commit');

@@ -210,6 +210,12 @@ New content now goes live gradually instead of all at once. The owner's policy:
 - To resume: move entries from `_paused.pages` back to `pages` with new dates, one a day from today on (a past date publishes at once), and set `translationHold.until`. When the hold ends, every held translation publishes in one build.
 - The daily workflow stays on. It only refreshes generated files, such as the sitemap.
 
+**Widened on 2 Jan 2027 (owner): no new pages and no indexing requests, until he says to resume.** Live pages stay up and indexable; nothing is removed or noindexed.
+- Don't publish a new page or translation, and don't make search-driven edits to live pages (titles, descriptions, new links). Fixing something broken is fine.
+- Don't use "Request indexing" in Search Console and don't resubmit the sitemap. `docs/seo/index-queue.md` is empty on purpose; the list waits in `docs/seo/index-queue-paused.md`.
+- `indexNowPaused: true` in `site.config.json` stops every IndexNow submission (the daily workflow, `publish-now.command`, runs by hand).
+- To resume, when the owner says so: set `indexNowPaused` to false, rebuild the index queue from a fresh list of pages not on Google (the paused list dates from 2 Dec 2026) and delete the paused copy, then follow the resume step above for the posts.
+
 **Translation lanes: push finished translations whenever you like.**
 - A locale copy of a `blog`, `tools` or `pages` page is published only when it is at least 90% translated **and** its release (`<family>/<locale>`) has a date on or before today.
 - With no date, the family/locale is **held**: no URL, no sitemap entry, no hreflang, no switcher entry, no links. It is held until Lane 0 schedules it, so pushing it is safe. Your report should say which family/locales are ready.
